@@ -29,18 +29,12 @@
     </p>
 
     <ul class="home-work-cta__stats" role="list">
+      {{- range site.Data.highlights.stats }}
       <li class="home-work-cta__stat">
-        <strong class="home-work-cta__stat-value">40+</strong>
-        <span class="home-work-cta__stat-label">Projects Delivered</span>
+        <strong class="home-work-cta__stat-value">{{ .value }}</strong>
+        <span class="home-work-cta__stat-label">{{ .label }}</span>
       </li>
-      <li class="home-work-cta__stat">
-        <strong class="home-work-cta__stat-value">8+</strong>
-        <span class="home-work-cta__stat-label">Years Experience</span>
-      </li>
-      <li class="home-work-cta__stat">
-        <strong class="home-work-cta__stat-value">100%</strong>
-        <span class="home-work-cta__stat-label">Client Satisfaction</span>
-      </li>
+      {{- end }}
     </ul>
 
     <span class="home-work-cta__btn" aria-hidden="true">Let&#8217;s Talk &#8594;</span>

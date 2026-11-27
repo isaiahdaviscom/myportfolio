@@ -1,0 +1,19 @@
+# Single source for headline totals shown on the home hero and the work-grid CTA card.
+# Every value must match an approved claim in the private evidence register; change it
+# here only, never in a template.
+#
+# Definitions (keep the label honest to the definition):
+#   years      Professional design and web work since Aug 2015 (Premier Design + Build
+#              Group), through S&C Electric Company today. Excludes retail work.
+#   projects   PENDING definition: unverified, conflicts with other counts on the site.
+#   industries PENDING definition: unverified, conflicts with other counts on the site.
+stats:
+  - key: years
+    value: '10+'
+    label: 'Years in design & web'
+  - key: projects
+    value: '40+'
+    label: 'Projects Delivered'
+  - key: industries
+    value: '12+'
+    label: 'Industries'

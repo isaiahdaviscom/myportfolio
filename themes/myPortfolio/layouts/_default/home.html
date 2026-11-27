@@ -58,23 +58,14 @@
 
   {{/* ── Stats band ── */}}
   <div class="home-hero__stats" aria-label="Quick stats">
-    <dl class="home-hero__stats-list">
+    {{- $stats := site.Data.highlights.stats }}
+    <dl class="home-hero__stats-list" style="--stat-count: {{ len $stats }}; --stat-cols-sm: {{ cond (eq (len $stats) 3) 3 2 }}">
+      {{- range $stats }}
       <div class="home-hero__stat">
-        <dd class="home-hero__stat-value">8+</dd>
-        <dt class="home-hero__stat-label">Years Experience</dt>
+        <dd class="home-hero__stat-value">{{ .value }}</dd>
+        <dt class="home-hero__stat-label">{{ .label }}</dt>
       </div>
-      <div class="home-hero__stat">
-        <dd class="home-hero__stat-value">40+</dd>
-        <dt class="home-hero__stat-label">Projects Delivered</dt>
-      </div>
-      <div class="home-hero__stat">
-        <dd class="home-hero__stat-value">12+</dd>
-        <dt class="home-hero__stat-label">Industries</dt>
-      </div>
-      <div class="home-hero__stat">
-        <dd class="home-hero__stat-value">100%</dd>
-        <dt class="home-hero__stat-label">Client Satisfaction</dt>
-      </div>
+      {{- end }}
     </dl>
   </div>
 
