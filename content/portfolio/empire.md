@@ -1,13 +1,13 @@
 ﻿---
 title: "Empire Magazine"
-description: "Editorial web redesign and UX optimization that increased session duration by 48 seconds and newsletter conversion by 138%."
+description: "Academic project: an editorial web redesign concept with a modular article layout system and a typography-led reading experience."
 date: 2019-01-01T00:00:00Z
 draft: false
 weight: 80
-role: "Multidisciplinary"
+engagement_type: "academic"
+role: "Editorial Web Design"
 year: "2019"
 client: "Empire Magazine"
-project_url: "https://www.empireonline.com"
 featured_image: "/images/514/empire-cover.jpg"
 categories:
   - editorial
@@ -15,69 +15,54 @@ tags:
   - Editorial Design
   - Typography
 technologies:
-  - Liquid
-  - CSS3
-  - JavaScript
-  - CMS
+  - Figma
   - Typography
-  - A/B Testing
+  - CSS Grid
+  - HTML5
+  - Editorial Layout Systems
 
-metrics:
-  - value: "+48s"
-    label: "Longer sessions"
-    detail: "Session duration increase post-launch"
-  - value: "25%"
-    label: "Lower bounce rate"
-    detail: "Article pages: 68% → 51%"
-  - value: "138%"
-    label: "Signup lift"
-    detail: "Newsletter conversion: 0.8% → 1.9%"
-  - value: "6wk"
-    label: "Full delivery"
-    detail: "All page designs, mobile + desktop"
+# Academic work: no business-outcome metrics (nothing was launched or measured).
 
 stack:
   - Figma
   - CSS Grid
   - HTML5
   - Newsletter HTML
-  - CMS Templates
 
 timeline:
   - phase: "Discovery"
-    desc: "Audited 3 years of editorial content, benchmarked competitor publications, and mapped reader journeys to identify the highest-leverage layout changes."
+    desc: "Reviewed the publication's existing articles, benchmarked other editorial sites and mapped reader journeys to find the layout changes with the most leverage."
   - phase: "Design"
-    desc: "Defined a modular article layout system — feature, photo essay, and quick-hit — with a shared typography and color foundation that worked across all editorial formats."
-  - phase: "Handoff"
-    desc: "Delivered developer-ready specs with annotated Figma files, responsive breakpoints documented, and CMS field mapping for every template variant."
-  - phase: "QA & Launch"
-    desc: "Ran a two-week QA pass with the backend team, addressed rendering bugs found on real content, and coordinated launch timing with the editorial calendar."
-  - phase: "Measurement"
-    desc: "Tracked session duration and bounce rate weekly for 90 days post-launch, confirming both targets were exceeded within the measurement window."
+    desc: "Defined a modular article layout system (feature, photo essay and quick-hit) on a shared typography and colour foundation that works across every editorial format."
+  - phase: "Specification"
+    desc: "Annotated the Figma files with responsive breakpoints and the content fields each template would need from a CMS."
 
 lessons:
-  - insight: "Editorial hierarchy is a performance tool"
-    detail: "Every layout decision that made articles easier to scan also kept readers longer. Clear hierarchy and generous whitespace reduced bounce rate more than any technical optimization."
+  - insight: "Editorial hierarchy is a usability tool"
+    detail: "Layouts that make articles easier to scan are also the ones that invite a reader to keep going."
   - insight: "Modular systems prevent template sprawl"
-    detail: "Designing three article templates instead of one per story type let the editorial team move fast without requesting custom layouts — the real measure of a reusable system."
-  - insight: "Measure what matters before you start"
-    detail: "Setting the 30-second session-duration and 15% bounce-rate targets before design began meant every decision had a clear success criterion to evaluate against."
+    detail: "Three article templates that cover every story type scale better than a custom layout per story."
+  - insight: "Decide how success would be measured before designing"
+    detail: "Writing down the reader behaviours the redesign should change gave each layout decision a criterion to test against."
 ---
 
-Empire Magazine is a cultural publication covering music, style, and creative entrepreneurship — a voice for artists who build their own lanes. When I worked with the Empire team between 2019 and 2021, the challenge was making a digitally-native magazine feel as intentional and curated as a print publication.
+This is an **academic project**: an editorial web redesign concept for Empire Magazine, completed as
+coursework. It was not commissioned by, delivered to or affiliated with the publication, and nothing in
+it was launched or measured.
 
-## The Challenge
+## The Brief
 
-The goal was specific: redesign and rebuild the editorial web experience to increase average session duration by at least **30 seconds** and reduce bounce rate on article pages by **15%** — both measured over a 90-day post-launch window. The site needed to feel editorial-grade on every screen size without sacrificing the fast-load behavior readers expected.
+Make a digitally native magazine feel as intentional and curated as print, on every screen size,
+without sacrificing fast loading.
 
 ## My Role
 
-As **Web Designer**, I owned the visual direction of every reader-facing page — article layouts, category pages, the homepage editorial grid, and the newsletter capture experience. I worked alongside editorial and the backend team to ensure designs were developer-handoff-ready and CMS-friendly from day one.
+I owned the whole concept: the visual direction for article layouts, category pages, the homepage
+editorial grid and a newsletter sign-up unit, specified so that a developer could build it on a CMS.
 
-## What We Achieved
+## What I Delivered
 
-- Average session duration increased by **48 seconds** post-launch, exceeding the 30-second target
-- Bounce rate on article pages dropped from **68% → 51%** — a 25% reduction against a 15% goal
-- Designed a **modular article layout system** accommodating long-form features, photo essays, and quick-hit news without template sprawl
-- Newsletter signup conversion on article pages improved from **0.8% → 1.9%** with a redesigned inline capture unit
-- All page designs delivered at both mobile and desktop fidelity within **6 weeks** of kickoff
+- A modular article layout system covering long-form features, photo essays and quick-hit news
+- Homepage and category page designs at mobile and desktop sizes
+- A redesigned inline newsletter sign-up unit
+- Annotated, developer-ready specifications with responsive breakpoints and CMS field mapping

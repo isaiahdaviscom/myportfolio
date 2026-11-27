@@ -1,0 +1,23 @@
+{{- /*
+  engagement-label.html — returns the human label for a case study's engagement_type.
+  Usage: {{ $label := partial "engagement-label.html" . }}  (empty string when unset)
+
+  engagement_type values:
+    employment  full- or part-time job          → "Employment"
+    freelance   paid freelance / own practice   → "Freelance"
+    personal    self-initiated project          → "Personal project"
+    academic    coursework                      → "Academic project"
+    conceptual  unsolicited concept / spec work → "Concept"
+
+  Academic and conceptual work is not client work: templates use
+  partial "engagement-is-client-work.html" to keep it out of the print CV's
+  Experience list and out of structured-data "sponsor" fields.
+*/ -}}
+{{- $labels := dict
+  "employment" "Employment"
+  "freelance" "Freelance"
+  "personal" "Personal project"
+  "academic" "Academic project"
+  "conceptual" "Concept"
+-}}
+{{- return (index $labels (.Params.engagement_type | default "")) | default "" -}}

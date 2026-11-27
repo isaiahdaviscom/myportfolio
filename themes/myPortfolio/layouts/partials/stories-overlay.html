@@ -219,20 +219,15 @@
           <span class="stories-status-indicator" style="background: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,0.3);"></span>
           Portfolio
         </span>
-        <h2 class="stories-headline">9+ projects<br />shipped.</h2>
+        {{- /* Values come from data/highlights.yaml (single source). */}}
+        <h2 class="stories-headline">{{ len (where site.RegularPages "Section" "portfolio") }} case<br />studies.</h2>
         <div class="stories-stat-row" aria-label="Portfolio highlights">
+          {{- range site.Data.highlights.stats }}
           <div class="stories-stat">
-            <span class="stories-stat__value">9+</span>
-            <span class="stories-stat__label">Projects</span>
+            <span class="stories-stat__value">{{ partial "highlight-value.html" . }}</span>
+            <span class="stories-stat__label">{{ .label }}</span>
           </div>
-          <div class="stories-stat">
-            <span class="stories-stat__value">5+</span>
-            <span class="stories-stat__label">Industries</span>
-          </div>
-          <div class="stories-stat">
-            <span class="stories-stat__value">100</span>
-            <span class="stories-stat__label">Lighthouse</span>
-          </div>
+          {{- end }}
         </div>
         <a href="/portfolio" class="stories-cta">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">

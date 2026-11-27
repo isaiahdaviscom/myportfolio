@@ -1,9 +1,9 @@
 ---
 title: "@isaiahdaviscom"
-description: "Isaiah Davis — Frontend Developer & UI Engineer. Chicago, IL. Browse my work, read my writing, and get in touch."
+description: "Isaiah Davis — Frontend Developer. Chicago, IL. Browse my work, read my writing, and get in touch."
 url: "/links/"
 type: "links"
-tagline: "Frontend Developer · UI Engineer"
+tagline: "Frontend Developer · Chicago, IL"
 location: "Chicago, IL"
 plain_footer: true
 plain_layout: true
@@ -42,7 +42,6 @@ social:
 
 services:
   - "Frontend Development"
-  - "UI Engineering"
   - "Performance Optimization"
   - "Design Systems"
   - "Accessibility Audits"

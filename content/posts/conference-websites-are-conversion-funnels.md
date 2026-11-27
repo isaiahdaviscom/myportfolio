@@ -3,7 +3,10 @@ title: "Conference Websites Are Conversion Funnels — Design Them That Way"
 description: "How reframing a conference website redesign as a conversion problem — not a visual refresh — drove a 27% increase in early-bird registrations and a 35% drop in speaker info support emails."
 date: 2026-03-03T09:00:00-06:00
 lastmod: 2026-03-03T09:00:00-06:00
-draft: false
+# Unpublished 2026-11-27: Spark Conference was an academic project, so the launch results this
+# post reports (registrations, support emails, Lighthouse) did not happen. Rewrite as a design
+# essay without outcomes, or retire it.
+draft: true
 tags:
   - ux
   - information-architecture

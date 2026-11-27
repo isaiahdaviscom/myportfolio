@@ -5,8 +5,8 @@ theme = 'myPortfolio'
 
 [params]
   author = "Isaiah Davis"
-  description = "Isaiah Davis is a Chicago-based Frontend Developer and UI Engineer building fast, accessible, design-system-driven websites. Available for freelance, contract and full-time work, remote-friendly."
-  homeTitle = "Isaiah Davis | Frontend Developer & UI Engineer in Chicago"
+  description = "Isaiah Davis is a Chicago-based Frontend Developer building fast, accessible, design-system-driven websites. Open to full-time, contract and freelance work; remote-friendly."
+  homeTitle = "Isaiah Davis | Frontend Developer in Chicago"
   storybookBaseURL = ""
   keywords = ["Isaiah Davis", "frontend developer", "UI engineer", "Chicago", "design systems", "web accessibility", "web performance", "freelance web developer", "portfolio"]
   logo = "images/logo.png"

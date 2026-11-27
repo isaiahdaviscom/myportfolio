@@ -1,0 +1,11 @@
+{{- /*
+  highlight-value.html — value for one entry of data/highlights.yaml.
+  Entries with `computed: true` are derived from the site so they can never drift.
+*/ -}}
+{{- $v := .value -}}
+{{- if .computed -}}
+  {{- if eq .key "case_studies" -}}
+    {{- $v = len (where site.RegularPages "Section" "portfolio") -}}
+  {{- end -}}
+{{- end -}}
+{{- return (string $v) -}}

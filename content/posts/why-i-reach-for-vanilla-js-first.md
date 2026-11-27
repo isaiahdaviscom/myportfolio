@@ -14,10 +14,9 @@ categories:
   - engineering
 ---
 
-I've shipped production JavaScript in vanilla ES modules, React, TypeScript, and Node.js. I've
+I've shipped production JavaScript in vanilla ES modules, TypeScript, and Node.js. I've
 built a zero-dependency component library that survived four years of enterprise use without a
-single breaking dependency update. I've also shipped a React app that needed to be, and was better
-for it.
+single breaking dependency update.
 
 The "vanilla vs. framework" debate is usually conducted as religion. I find it more useful to treat
 it as an engineering decision with a small number of inputs.

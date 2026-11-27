@@ -1,19 +1,19 @@
-# Single source for headline totals shown on the home hero and the work-grid CTA card.
+# Single source for headline totals: home hero, work-grid CTA card and the stories panel.
 # Every value must match an approved claim in the private evidence register; change it
 # here only, never in a template.
 #
 # Definitions (keep the label honest to the definition):
-#   years      Professional design and web work since Aug 2015 (Premier Design + Build
-#              Group), through S&C Electric Company today. Excludes retail work.
-#   projects   PENDING definition: unverified, conflicts with other counts on the site.
-#   industries PENDING definition: unverified, conflicts with other counts on the site.
+#   years_design    Professional design and web work since Aug 2015 (Premier Design + Build
+#                   Group) through S&C Electric Company today. Excludes retail work.
+#   years_frontend  Frontend Developer at S&C Electric Company since Jun 2021.
+#   case_studies    computed: number of published case studies in content/portfolio/.
 stats:
-  - key: years
+  - key: years_design
     value: '10+'
     label: 'Years in design & web'
-  - key: projects
-    value: '40+'
-    label: 'Projects Delivered'
-  - key: industries
-    value: '12+'
-    label: 'Industries'
+  - key: years_frontend
+    value: '5+'
+    label: 'Years as a frontend developer'
+  - key: case_studies
+    computed: true
+    label: 'Case studies'

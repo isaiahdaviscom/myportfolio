@@ -1,13 +1,14 @@
 ﻿---
 title: "Isaiah Davis Designs"
-description: "A custom-built frontend studio showcasing design systems, performance optimization, and component architecture at scale."
-date: 2021-06-01T00:00:00Z
+description: "The site for my freelance practice, Isaiah Davis Designs, LLC: a Hugo build with a token-driven design system, Storybook component docs and automated quality gates."
+date: 2021-04-01T00:00:00Z
 draft: false
 weight: 40
-role: "Multidisciplinary"
-start_date: "2010-02"
+engagement_type: "freelance"
+role: "UX Developer"
+start_date: "2021-04"
 year: "2021"
-client: ""
+client: "Isaiah Davis Designs, LLC"
 project_url: "https://isaiahdavis.com"
 featured_image: "/images/514/isaiahdavis-cover.jpg"
 categories:
@@ -22,77 +23,80 @@ technologies:
   - Hugo
   - Tailwind CSS
   - PostCSS
+  - Vanilla JavaScript
+  - Storybook
   - Netlify
   - Figma
-  - Performance Optimization
-  - Accessibility
-  - Tailwind CSS
-  - PostCSS
-  - Netlify
-  - Figma
-  - Performance Optimization
-  - Accessibility
 
+# Every value below can be checked in the repository (counts as of 2026-11-27).
 metrics:
-  - value: "94"
-    label: "Lighthouse perf"
-    detail: "Mobile score at launch"
-  - value: "98"
-    label: "Accessibility"
-    detail: "Lighthouse a11y score at launch"
-  - value: "10wk"
-    label: "Time to launch"
-    detail: "First commit to live site — 2 weeks early"
-  - value: "20+"
-    label: "Reusable partials"
-    detail: "Component library powering every page"
+  - value: "0"
+    label: "Runtime dependencies"
+    detail: "No npm packages shipped to visitors; build tools only"
+  - value: "33"
+    label: "Hugo partials"
+    detail: "Reusable templates behind every page"
+  - value: "15"
+    label: "Storybook stories"
+    detail: "Components, layouts and pages documented"
+  - value: "5"
+    label: "CI quality jobs"
+    detail: "Lint/format, security, performance budget, accessibility, build"
 
 stack:
   - Hugo
   - Tailwind CSS v4
   - PostCSS
+  - Storybook
   - Netlify
-  - Figma
-  - Lighthouse CI
+  - GitHub Actions
 
 timeline:
   - phase: "Architecture"
-    desc: "Designed the full Hugo theme structure, CSS build pipeline, and content model before writing a single component — ensuring the system could grow without refactoring."
+    desc: "Planned the Hugo theme structure, CSS build pipeline and content model before building components, so the system could grow without structural refactoring."
   - phase: "Design System"
-    desc: "Built a token-driven design system in CSS custom properties with a Tailwind v4 configuration layer, enabling consistent tokens across all 20+ partials."
+    desc: "Built a token-driven design system in CSS custom properties with a Tailwind v4 configuration layer, shared across the site's partials."
   - phase: "Build"
-    desc: "Developed every page — home, portfolio, about, contact, case studies — with semantic HTML, accessible focus management, and lazy-loaded imagery throughout."
+    desc: "Developed every page (home, portfolio, about, contact, case studies) with semantic HTML, accessible focus management and lazy-loaded imagery."
   - phase: "Performance"
-    desc: "Ran iterative Lighthouse audits throughout development, optimizing images, deferring non-critical scripts, and tuning the CSS pipeline until all Core Web Vitals landed in the Good range."
-  - phase: "Launch & Iteration"
-    desc: "Deployed to Netlify with automated CI checks on every push. Site has been continuously improved since launch — the component library now drives every new client engagement."
+    desc: "Optimised images, deferred non-critical scripts and tuned the CSS pipeline, with a CSS size budget enforced in CI."
+  - phase: "Quality & Iteration"
+    desc: "Every push to develop or master runs formatting, linting, npm audit, a CSS performance budget, pa11y-ci and axe accessibility checks and a full build; CodeQL scans the JavaScript."
 
 lessons:
   - insight: "Building your own product teaches you what clients actually need"
-    detail: "Every pain point I encountered designing and building this site — unclear content hierarchy, slow iteration cycles, unclear token naming — directly improved how I approach client work."
-  - insight: "Lighthouse scores are a proxy for user respect"
-    detail: "Chasing 94 Performance wasn't about the number — it was about ensuring the site loads fast on a 4G connection in a coffee shop, which is where clients actually open links."
-  - insight: "A reusable component library is never finished — and that's the point"
-    detail: "The 20+ partials powering the site aren't a finished product; they're a living system. The willingness to keep extending it is what makes it valuable, not the initial build."
+    detail: "Every pain point in designing and building this site (content hierarchy, iteration speed, token naming) changed how I approach client work."
+  - insight: "Performance is a form of respect for the visitor"
+    detail: "A fast site matters most on a slow connection, which is often where a link gets opened."
+  - insight: "A component library is never finished, and that's the point"
+    detail: "The partials are a living system; the willingness to keep extending them is what makes them valuable."
 ---
 
-Isaiah Davis Designs is my personal design and development studio — the through-line connecting every client engagement, side project, and experiment I've shipped. Building it wasn't a single sprint; it's an ongoing commitment to practicing what I recommend to clients: performance-first architecture, accessible markup, and UI systems that are genuinely maintainable.
+Isaiah Davis Designs, LLC is my freelance UX and web practice, and this site is its home. It is also
+where I practise what I recommend: performance-first architecture, accessible markup and UI systems
+that stay maintainable.
 
-This site is built on Hugo, processed through a PostCSS/Tailwind v4 pipeline, and deployed to Netlify with Lighthouse CI checks on every push. The token-driven design system, component library, and content model were all designed before the first component was built — ensuring the system could grow without structural refactoring.
+The site is built on Hugo, processed through a PostCSS and Tailwind v4 pipeline, documented in
+Storybook and deployed to Netlify. GitHub Actions runs quality gates on every push.
 
 ## The Challenge
 
-The goal was specific: design and build a portfolio and studio site that achieves a Lighthouse performance score above 90 on mobile, passes all Core Web Vitals thresholds, and authentically represents my range of work — all within the first 3 months of launch. Beyond the metrics, the site needed to function as a living proof-of-concept for every technique I recommend to clients.
+Design and build a portfolio and studio site that is fast on mobile, accessible and honest about my
+range of work, and that works as a living proof of concept for the techniques I recommend.
 
 ## My Role
 
-As **Frontend Developer and sole owner**, I made every decision — information architecture, design system, Hugo theme architecture, CSS build pipeline, image optimization strategy, accessibility audit, and deployment setup on Netlify. Nothing was handed off or delegated. Every component, every token, every content model decision reflects deliberate choices made under real constraints.
+As **sole owner and developer**, I made every decision: information architecture, design system,
+Hugo theme architecture, CSS build pipeline, image strategy, accessibility checks and Netlify
+deployment.
 
-## What We Achieved
+## What I Built
 
-- Lighthouse mobile score: **94 Performance / 98 Accessibility / 100 Best Practices / 100 SEO** at launch
-- All Core Web Vitals (LCP, CLS, FID) in the **"Good"** range, verified by Lighthouse CI on every push
-- Site fully operational in **10 weeks** from first commit — 2 weeks ahead of target
-- Component library grew to **20+ reusable partials** powering every page with zero duplicate markup
-- Token-driven design system in CSS custom properties covers color, spacing, typography, radius, and shadow — a single source of truth across all 20+ components
-- Serves as the primary case study shared in every new client discovery call
+- A Hugo theme with **33 reusable partials** and **no runtime npm dependencies**
+- A token-driven design system in CSS custom properties covering colour, spacing, typography, radius
+  and shadow
+- **15 Storybook stories** documenting components, layouts and page templates, with the accessibility
+  add-on
+- **5 CI jobs** on every push (Prettier, Stylelint and ESLint; npm audit; a CSS performance budget;
+  pa11y-ci and axe; a full build) plus CodeQL analysis
+- Consent-gated analytics with a versioned consent record

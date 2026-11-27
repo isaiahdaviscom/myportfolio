@@ -4,6 +4,7 @@ description: "Design system unification for 18 independent grocer microsites, re
 date: 2019-01-01T00:00:00Z
 draft: false
 weight: 20
+engagement_type: "employment"
 role: "Web Designer"
 start_date: "2019-01"
 end_date: "2021-04"
@@ -19,13 +20,14 @@ tags:
   - Accessibility
   - Frontend
   - Figma
+# Confirmed by the owner's LinkedIn (IGA, Web Designer, 2019-2021). Add others only with evidence.
 technologies:
-  - Design Systems
-  - React
-  - Tailwind CSS
-  - Performance Optimization
-  - Accessibility
-  - Figma
+  - HubSpot CMS
+  - HTML5
+  - CSS3
+  - JavaScript (jQuery)
+  - Google Analytics
+  - Google Tag Manager
   - HubSpot
   - HTML/CSS
   - Responsive Design

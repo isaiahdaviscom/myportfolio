@@ -39,6 +39,8 @@
     <ol class="print-cv__list">
       {{- $pages := where site.RegularPages "Section" "portfolio" }}
       {{- $pages = where $pages "Params.role" "ne" nil }}
+      {{- /* Academic, conceptual and personal work is not employment history. */}}
+      {{- $pages = where $pages "Params.engagement_type" "not in" (slice "academic" "conceptual" "personal") }}
       {{- range sort $pages "Weight" "asc" }}
       {{- $when := partial "resume-dates.html" . }}
       <li class="print-cv__entry">

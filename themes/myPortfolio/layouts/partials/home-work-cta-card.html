@@ -31,7 +31,7 @@
     <ul class="home-work-cta__stats" role="list">
       {{- range site.Data.highlights.stats }}
       <li class="home-work-cta__stat">
-        <strong class="home-work-cta__stat-value">{{ .value }}</strong>
+        <strong class="home-work-cta__stat-value">{{ partial "highlight-value.html" . }}</strong>
         <span class="home-work-cta__stat-label">{{ .label }}</span>
       </li>
       {{- end }}
