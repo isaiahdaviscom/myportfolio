@@ -6,7 +6,7 @@ module.exports = {
     'static/**/*.html',
     'static/**/*.js'
   ],
-  css: ['C:\\Users\\IBlac\\OneDrive\\Desktop\\MyProjects\\myportfolio\\static\\css\\styles.css'],
+  css: ['static/css/styles.css'],
   safelist: {
     standard: [
       'hugo-*',
@@ -26,8 +26,8 @@ module.exports = {
       'group-hover\\:*',
       'group-focus\\:*'
     ],
-    deep: [{}, {}, {}, {}, {}, {}, {}, {}],
-    greedy: [{}, {}, {}, {}, {}, {}, {}, {}]
+    deep: [/^hljs-/, /^chroma/, /^highlight/, /^language-/, /^token/, /^theme-/, /^dark/, /^light/],
+    greedy: [/^hover:/, /^focus:/, /^group-/, /^sm:/, /^md:/, /^lg:/, /^xl:/, /^2xl:/]
   },
   keyframes: true,
   fontFace: true,
