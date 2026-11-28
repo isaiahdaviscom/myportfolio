@@ -1,0 +1,176 @@
+// @ts-check
+/**
+ * Smoke tests for the production build: the pages a recruiter or hiring manager
+ * opens first, the paths a keyboard user takes, and the behaviour that must not
+ * regress (navigation, contact form validation, search, résumé print).
+ */
+const { test, expect } = require('@playwright/test');
+
+const PAGES = [
+  { path: '/', h1: /Isaiah/ },
+  { path: '/portfolio/', h1: /./ },
+  { path: '/portfolio/sandc/', h1: /S&C Electric Company/ },
+  { path: '/posts/', h1: /./ },
+  { path: '/about/', h1: /./ },
+  { path: '/resume/', h1: /Isaiah Davis/ },
+  { path: '/contact/', h1: /./ }
+];
+
+/** Collect console errors and failed same-origin requests for one page. */
+function watchForErrors(page) {
+  const errors = [];
+  page.on('console', msg => {
+    if (msg.type() === 'error') errors.push(`console: ${msg.text()}`);
+  });
+  page.on('pageerror', err => errors.push(`pageerror: ${err.message}`));
+  page.on('response', res => {
+    const url = new URL(res.url());
+    if (url.hostname === '127.0.0.1' && res.status() >= 400)
+      errors.push(`${res.status()} ${url.pathname}`);
+  });
+  return errors;
+}
+
+/** Dismiss the cookie banner if it is showing, so it never covers controls. */
+async function dismissCookies(page) {
+  const decline = page.locator('.cookie-consent button, [data-cookie-banner] button').first();
+  if (await decline.isVisible().catch(() => false)) await decline.click();
+}
+
+test.describe('pages', () => {
+  for (const { path, h1 } of PAGES) {
+    test(`${path} loads cleanly`, async ({ page }) => {
+      const errors = watchForErrors(page);
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator('h1').first()).toHaveText(h1);
+      await expect(page).toHaveTitle(/Isaiah Davis/);
+      // Production never shows the development toolbar or feedback widget.
+      await expect(page.locator('.fb-devbar')).toHaveCount(0);
+      await page.waitForLoadState('networkidle');
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
+test.describe('navigation', () => {
+  test('main menu lists the approved sections, with Contact as the button', async ({
+    page,
+    isMobile
+  }) => {
+    await page.goto('/');
+    const nav = isMobile
+      ? page.locator('#mobile-nav .inline-menu')
+      : page.locator('.site-header .inline-menu').first();
+    if (isMobile) await page.locator('#nav-toggle').click();
+    await expect(nav.getByRole('link')).toHaveText([
+      'Work',
+      'Writing',
+      'About',
+      'Résumé',
+      'Contact'
+    ]);
+    await expect(nav.getByRole('link', { name: 'Contact' })).toHaveClass(/inline-menu__cta/);
+  });
+
+  test('Work stays current on a case study, and only there', async ({ page }) => {
+    await page.goto('/portfolio/sandc/');
+    await expect(page.locator('.inline-menu a[aria-current="page"]').first()).toHaveText('Work');
+    await page.goto('/posts/');
+    await expect(page.locator('.inline-menu a[aria-current="page"]').first()).toHaveText('Writing');
+  });
+
+  test('a case study links on to more work', async ({ page }) => {
+    await page.goto('/portfolio/sandc/');
+    const cards = page.locator('#cs-related .pf-card');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.first().locator('img')).toHaveAttribute('src', /\/images\//);
+  });
+});
+
+test.describe('keyboard', () => {
+  test('first Tab reaches the skip link, and it moves focus to the content', async ({
+    page,
+    isMobile
+  }) => {
+    test.skip(isMobile, 'keyboard path is a desktop check');
+    await page.goto('/');
+    await page.keyboard.press('Tab');
+    const skip = page.locator('a.skip-to-content');
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#main-content$/);
+  });
+
+  test('focused links show a visible focus ring', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'keyboard path is a desktop check');
+    await page.goto('/about/');
+    await dismissCookies(page);
+    const link = page.locator('.site-header .inline-menu a').first();
+    await link.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    const outline = await link.evaluate(el => getComputedStyle(el).outlineStyle);
+    expect(outline).not.toBe('none');
+  });
+});
+
+test.describe('contact form', () => {
+  test('empty submit shows accessible errors and sends nothing', async ({ page }) => {
+    await page.goto('/contact/');
+    await dismissCookies(page); // posts the cookie-consent event; not what we're checking
+    let posted = false;
+    page.on('request', req => {
+      if (req.method() === 'POST' && !/form-name=cookie-consent/.test(req.postData() || ''))
+        posted = true;
+    });
+    await page.locator('form button[type="submit"]').click();
+    const name = page.locator('form [name="name"]');
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#name-error')).toBeVisible();
+    await expect(page.locator('#email-error')).toBeVisible();
+    expect(posted).toBe(false);
+  });
+});
+
+test.describe('search', () => {
+  test('finds a case study by name', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'header search is the desktop control');
+    await page.goto('/');
+    await dismissCookies(page);
+    await page.locator('#header-search-btn').click();
+    await page.locator('#header-search-input').fill('Custom Fades');
+    await expect(page.locator('#header-search-results')).toContainText('Custom Fades');
+  });
+});
+
+test.describe('résumé', () => {
+  test('prints only the résumé', async ({ page }) => {
+    await page.goto('/resume/');
+    await expect(page.locator('[data-resume-print]')).toBeVisible();
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.resume-toolbar')).toBeHidden();
+    await expect(page.locator('.site-header')).toBeHidden();
+    await expect(page.locator('.print-cv--screen')).toBeVisible();
+    await expect(page.locator('.print-cv--screen .print-cv__section-title')).toHaveText([
+      'Summary',
+      'Experience',
+      /^Freelance/,
+      'Core skills',
+      'Certificates'
+    ]);
+  });
+
+  test('case-study links point at production', async ({ page }) => {
+    await page.goto('/resume/');
+    const hrefs = await page
+      .locator('.print-cv--screen .print-cv__link a')
+      .evaluateAll(as => as.map(a => a.href));
+    const caseStudies = hrefs.filter(h => h.includes('/portfolio/'));
+    expect(caseStudies.length).toBeGreaterThan(0);
+    for (const href of caseStudies)
+      expect(href).toMatch(/^https:\/\/isaiahdavis\.com\/portfolio\//);
+  });
+});

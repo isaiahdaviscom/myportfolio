@@ -68,3 +68,7 @@ static/css/styles.css
 static/css/styles.min.css
 static/js/main.js
 css-optimization-report.md
+
+# Playwright output
+playwright-report/
+test-results/
