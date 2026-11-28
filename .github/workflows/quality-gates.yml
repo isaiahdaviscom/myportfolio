@@ -32,6 +32,9 @@ jobs:
     
     - name: Lint JavaScript with ESLint
       run: npx eslint "themes/**/assets/js/**/*.js" "static/js/**/*.js"
+
+    - name: Type-check JavaScript (tsc, JSDoc)
+      run: npm run typecheck
     
     - name: Validate package.json
       run: |
