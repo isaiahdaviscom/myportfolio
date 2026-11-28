@@ -36,6 +36,17 @@ class BuildPipeline {
       // Step 5: Build Hugo site
       await this.buildHugo();
 
+      // Step 5b: Keep every non-production deploy out of search results
+      if (this.isNonProductionDeploy()) {
+        await this.markNonProduction();
+      } else {
+        // Production serves the hand-written policy (AI search allowed, training blocked).
+        fs.copyFileSync(
+          path.join(this.projectRoot, 'static', 'robots-prod.txt'),
+          path.join(this.projectRoot, 'public', 'robots.txt')
+        );
+      }
+
       // Step 6: Post-build validation
       await this.validate();
 
@@ -131,6 +142,51 @@ class BuildPipeline {
     } catch (error) {
       throw new Error(`JavaScript build failed: ${error.message}`);
     }
+  }
+
+  /**
+   * Netlify sets CONTEXT to production | deploy-preview | branch-deploy (the
+   * develop branch is a branch-deploy). Anything that is not the production
+   * context, or any development build, is treated as non-public.
+   */
+  isNonProductionDeploy() {
+    const context = process.env.CONTEXT;
+    if (context) return context !== 'production';
+    return this.environment !== 'production';
+  }
+
+  /**
+   * Done at build time instead of with `[headers.conditions] Context = ...` in
+   * netlify.toml: Netlify does not support a Context condition, so those rules
+   * applied to every deploy (develop was answering `X-Environment: production`).
+   * Only non-production builds write these files, so production is untouched.
+   */
+  async markNonProduction() {
+    console.log('\n🔒 Marking deploy as non-public...');
+    const publicPath = path.join(this.projectRoot, 'public');
+    const context = process.env.CONTEXT || 'local';
+
+    // 1. noindex header on every path (HTML, PDFs, images, Storybook, llms.txt).
+    const headers = [
+      '/*',
+      '  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex',
+      `  X-Environment: ${context}`,
+      ''
+    ].join('\n');
+    fs.writeFileSync(path.join(publicPath, '_headers'), headers);
+
+    // 2. robots.txt: search engines may crawl so they SEE the noindex; all else blocked.
+    fs.copyFileSync(
+      path.join(this.projectRoot, 'static', 'robots-dev.txt'),
+      path.join(publicPath, 'robots.txt')
+    );
+
+    // 3. No sitemap listing every non-production URL. (`pf sitemap` uses
+    //    `hugo server`, not this pipeline, so local sitemap previews still work.)
+    const sitemap = path.join(publicPath, 'sitemap.xml');
+    if (fs.existsSync(sitemap)) fs.unlinkSync(sitemap);
+
+    console.log(`   _headers (noindex), robots.txt, no sitemap — context: ${context}`);
   }
 
   async buildHugo() {

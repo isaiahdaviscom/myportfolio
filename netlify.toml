@@ -51,34 +51,10 @@
 [build.processing]
   skip_processing = ["node_modules/**"]
 
-# Environment-specific robots.txt redirects
-[[redirects]]
-  from = "/robots.txt"
-  to = "/robots-dev.txt"
-  status = 200
-  force = true
-  conditions = {Context = "develop"}
-
-[[redirects]]
-  from = "/robots.txt"
-  to = "/robots-dev.txt"
-  status = 200
-  force = true
-  conditions = {Context = "deploy-preview"}
-
-[[redirects]]
-  from = "/robots.txt"
-  to = "/robots-dev.txt"
-  status = 200
-  force = true
-  conditions = {Context = "branch-deploy"}
-
-[[redirects]]
-  from = "/robots.txt"
-  to = "/robots-prod.txt"
-  status = 200
-  force = true
-  conditions = {Context = "production"}
+# robots.txt per environment is handled at build time, not here:
+#   production      -> scripts/build-pipeline.js copies static/robots-prod.txt to /robots.txt
+#   everything else -> scripts/build-pipeline.js copies static/robots-dev.txt to /robots.txt
+# (Netlify redirect/header rules do not support a `Context` condition.)
 
 [[redirects]]
   from = "/admin/*"
@@ -103,55 +79,18 @@
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://identity.netlify.com https://cdn.acsbapp.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://identity.netlify.com https://api.netlify.com https://cdn.acsbapp.com; frame-src https://www.googletagmanager.com https://www.figma.com https://figma.com https://embed.figma.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.netlify.com; upgrade-insecure-requests;"
 
-# Development environment headers
-[[headers]]
-  for = "/*"
-  [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
-    X-Frame-Options = "DENY"
-    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex"
-    X-Environment = "development"
-  [headers.conditions]
-    Context = "develop"
+# Non-production noindex: scripts/build-pipeline.js writes public/_headers with
+# X-Robots-Tag: noindex on develop, deploy previews and branch deploys only.
+# Do NOT add `[headers.conditions] Context = ...` here: Netlify ignores it and
+# the rule then applies to every deploy, production included.
 
-# Storybook design system — override restrictive headers so the story-preview
-# iframe can load. Must come AFTER the "/*" develop rule to win on conflict.
+# Storybook design system: allow the story-preview iframe to load (same origin).
+# Storybook is only built on the develop deploy; on production /storybook/ is a 404.
 [[headers]]
   for = "/storybook/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' ws: wss:; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self';"
-  [headers.conditions]
-    Context = "develop"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
-    X-Frame-Options = "DENY"
-    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex"
-    X-Environment = "development"
-  [headers.conditions]
-    Context = "deploy-preview"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
-    X-Frame-Options = "DENY"
-    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex"
-    X-Environment = "development"
-  [headers.conditions]
-    Context = "branch-deploy"
-
-# Production environment headers
-[[headers]]
-  for = "/*"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-    X-Environment = "production"
-  [headers.conditions]
-    Context = "production"
 
 [[headers]]
   for = "/*.html"
