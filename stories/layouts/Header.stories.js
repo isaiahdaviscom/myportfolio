@@ -63,7 +63,7 @@ function renderHeader(args) {
             <ul>${navHtml}</ul>
           </nav>
         </div>
-        <nav aria-label="Social links" class="site-header__social">
+        <nav aria-label="Social profiles" class="site-header__social">
           <a href="https://www.linkedin.com/in/isaiahdavis/" target="_blank" rel="noopener noreferrer"
              aria-label="LinkedIn profile"
              class="site-header__social-link site-header__social-link--linkedin">

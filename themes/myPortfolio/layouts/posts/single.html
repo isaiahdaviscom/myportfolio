@@ -145,7 +145,7 @@
   {{- end -}}
   {{- $jump = $jump | append (dict "href" "#bs-author" "label" "Author") -}}
   {{- if or $prev $next $sPrev $sNext -}}
-    {{- $jump = $jump | append (dict "href" "#bs-more" "label" "More") -}}
+    {{- $jump = $jump | append (dict "href" "#bs-more" "label" "More posts") -}}
   {{- end -}}
   {{ partial "jumplinks.html" (dict
       "links" $jump

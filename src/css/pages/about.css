@@ -211,7 +211,9 @@
     background: #22c55e;
     flex-shrink: 0;
     box-shadow: 0 0 0 2px color-mix(in srgb, #22c55e 28%, transparent);
-    animation: about-status-pulse 2s ease-in-out infinite;
+
+    /* Two pulses (4 s), then still: WCAG 2.2.2. */
+    animation: about-status-pulse 2s ease-in-out 2;
   }
 
   @keyframes about-status-pulse {

@@ -7,7 +7,7 @@ type: "engineering"
 date: 2026-11-28
 lastmod: 2026-11-28
 limitations:
-  - "**No manual accessibility audit yet.** Automated checks pass (Lighthouse, axe, pa11y, Playwright keyboard checks), but automated tools catch only part of WCAG. A manual WCAG 2.2 AA pass with a keyboard, a screen reader, zoom and reduced motion is planned ([checklist](https://github.com/isaiahdaviscom/myportfolio/blob/develop/docs/accessibility/manual-wcag-review.md)); until then this site says *tested*, not *compliant*."
+  - "**Manual accessibility review not finished.** Keyboard, visual and motion checks are done; the screen-reader pass is not ([review notes](https://github.com/isaiahdaviscom/myportfolio/blob/develop/docs/accessibility/manual-wcag-review.md)). Until it is, this site says *tested*, not *compliant*."
   - "**Largest Contentful Paint is slow on simulated mobile** (see the lab results). Image sizing and loading on the home and portfolio pages are the next performance work."
   - "**Type checking is not strict yet.** `tsc` checks the JavaScript with `strict: false`; inline scripts inside Hugo templates are not type-checked or linted."
   - "**Lab data only.** There is no field data (Core Web Vitals from real visitors) yet."
@@ -52,7 +52,7 @@ The Playwright and Lighthouse reports are saved with each CI run.
 
 - **Automated:** Lighthouse accessibility runs on five pages and axe and pa11y on the home page for every pull request, and Playwright checks the skip link, visible focus and accessible form errors.
 - **Found and fixed by these checks:** white text on the light dark-mode accent (3.2:1, now 5.2:1 through a dedicated token), low-contrast footer text, a hidden mobile menu that was still in the Tab order, and invalid ARIA roles on cards.
-- **Not done yet:** a manual WCAG 2.2 AA review (see Known limitations).
+- **Manual review in progress:** keyboard, zoom, text spacing, contrast themes, motion and target-size checks are done and four issues were fixed (a duplicate main landmark, focus lost after closing search, endless decorative animation, duplicate navigation names). The screen-reader pass is still to do ([review notes](https://github.com/isaiahdaviscom/myportfolio/blob/develop/docs/accessibility/manual-wcag-review.md)).
 
 ## Security and privacy
 
