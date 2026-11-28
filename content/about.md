@@ -61,6 +61,8 @@ I'm comfortable owning the full frontend stack — from design-token-driven CSS 
 pipeline configuration — and I collaborate closely with designers, backend engineers, and stakeholders
 to deliver outcomes that matter to the business.
 
+**Résumé:** [view or print it](/resume/).
+
 **Currently:** Open to new full-time, contract, and freelance opportunities. Chicago-based;
 remote-friendly.
 
