@@ -1,6 +1,19 @@
 [build]
   command = "npm run build:prod"
   publish = "public"
+  # Free plan: every production deploy costs credits (15 of 300/month), and the
+  # develop site is its own project whose production branch is `develop`.
+  # Skip the build when a push changes nothing that affects the site (docs, CI
+  # config, README…). Exit 0 = skip, exit 1 = build. Manual redeploys of the same
+  # commit (or a first build with no cache) always build.
+  # To skip a build that would otherwise run, put [skip netlify] in the commit message.
+  ignore = """
+    if [ -z "$CACHED_COMMIT_REF" ] || [ "$CACHED_COMMIT_REF" = "$COMMIT_REF" ]; then exit 1; fi
+    git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
+      content data layouts themes static src assets i18n archetypes stories .storybook scripts \
+      hugo.toml config.development.toml config.production.toml netlify.toml \
+      package.json package-lock.json postcss.config.js tailwind.config.js purgecss.config.js
+  """
 
 [build.environment]
   HUGO_VERSION = "0.132.2"
@@ -23,9 +36,9 @@
   [context.develop.environment]
     HUGO_ENV = "development"
     NODE_ENV = "development"
-    HUGO_BASEURL = "https://myportfolio-develop.netlify.app"
+    HUGO_BASEURL = "https://develop--isaiahdavis.netlify.app"
     ROBOTS_DISALLOW = "true"
-    HUGO_PARAMS_STORYBOOKBASEURL = "https://myportfolio-develop.netlify.app/storybook"
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
 
 # Production environment (master branch)
 [context.production]
@@ -41,7 +54,7 @@
     HUGO_ENV = "preview"
     NODE_ENV = "development"
     # Previews don't build Storybook; the dev toolbar links to the develop deploy's copy.
-    HUGO_PARAMS_STORYBOOKBASEURL = "https://myportfolio-develop.netlify.app/storybook"
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
 
 # Branch deploys (any other branch)
 [context.branch-deploy]
@@ -49,7 +62,7 @@
   [context.branch-deploy.environment]
     HUGO_ENV = "staging"
     NODE_ENV = "development"
-    HUGO_PARAMS_STORYBOOKBASEURL = "https://myportfolio-develop.netlify.app/storybook"
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
 
 [build.processing]
   skip_processing = ["node_modules/**"]

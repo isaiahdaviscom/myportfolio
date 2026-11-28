@@ -157,13 +157,29 @@ class BuildPipeline {
   }
 
   /**
+   * Human label for where this build runs (dev toolbar, X-Environment header).
+   * The develop site is a branch deploy of the isaiahdavis project
+   * (develop--isaiahdavis.netlify.app): CONTEXT=branch-deploy, HEAD=develop.
+   * It used to be its own project with `develop` as its production branch
+   * (CONTEXT=production with a development build); both read "develop".
+   */
+  deployLabel() {
+    const context = process.env.CONTEXT;
+    const branch = process.env.HEAD || process.env.BRANCH;
+    if (!context) return 'local';
+    if (context === 'branch-deploy' && branch === 'develop') return 'develop';
+    if (context === 'production' && this.environment !== 'production') return 'develop';
+    return context;
+  }
+
+  /**
    * Public only when BOTH are true: a production build (build:prod) AND
    * Netlify's production context. Everything else is non-public.
    *
-   * Checking CONTEXT alone is not enough: myportfolio-develop is its own Netlify
-   * site whose production branch is `develop`, so it builds with
-   * CONTEXT=production while running `build:dev`. Netlify sets CONTEXT to
-   * production | deploy-preview | branch-deploy; local builds leave it unset.
+   * Checking CONTEXT alone is not enough: a separate project whose production
+   * branch is `develop` builds with CONTEXT=production while running
+   * `build:dev`. Netlify sets CONTEXT to production | deploy-preview |
+   * branch-deploy; local builds leave it unset.
    */
   isNonProductionDeploy() {
     const context = process.env.CONTEXT;
@@ -181,7 +197,7 @@ class BuildPipeline {
   async markNonProduction() {
     console.log('\n🔒 Marking deploy as non-public...');
     const publicPath = path.join(this.projectRoot, 'public');
-    const context = process.env.CONTEXT || 'local';
+    const context = this.deployLabel();
 
     // 1. noindex header on every path (HTML, PDFs, images, Storybook, llms.txt).
     const headers = [
@@ -222,7 +238,7 @@ class BuildPipeline {
         return '';
       }
     };
-    env.HUGO_PARAMS_BUILDCONTEXT = process.env.CONTEXT || 'local';
+    env.HUGO_PARAMS_BUILDCONTEXT = this.deployLabel();
     env.HUGO_PARAMS_BUILDBRANCH = process.env.HEAD || process.env.BRANCH || git('rev-parse --abbrev-ref HEAD');
     env.HUGO_PARAMS_BUILDCOMMIT = (process.env.COMMIT_REF || git('rev-parse HEAD')).slice(0, 7);
     return env;
