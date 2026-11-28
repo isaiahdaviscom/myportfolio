@@ -13,7 +13,13 @@ const config = {
     autodocs: 'tag'
   },
 
-  staticDirs: ['../static']
+  staticDirs: ['../static'],
+
+  // Vite copies its publicDir (default: ./public) into the build output. Here
+  // ./public is Hugo's output, so the whole site, its index.html included, was
+  // landing in public/storybook/ and replacing Storybook's own page.
+  // staticDirs above already serves the assets the stories need.
+  viteFinal: async viteConfig => ({ ...viteConfig, publicDir: false })
 };
 
 export default config;
