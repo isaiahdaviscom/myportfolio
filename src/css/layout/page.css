@@ -253,7 +253,9 @@
     border-radius: var(--radius-full);
     background: var(--color-success);
     display: inline-block;
-    animation: availability-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    /* Two pulses (4 s), then still: WCAG 2.2.2 (no endless motion without a pause control). */
+    animation: availability-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) 2;
     flex-shrink: 0;
   }
 

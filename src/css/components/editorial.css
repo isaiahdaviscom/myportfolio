@@ -336,7 +336,10 @@
     width: 100%;
     height: 100%;
     overflow: visible;
-    animation: hero-dial-spin 48s linear infinite;
+
+    /* Turns for 4.8 s (a tenth of a rotation) and rests: WCAG 2.2.2 allows motion that
+       starts on its own only if it stops within 5 s or can be paused. */
+    animation: hero-dial-spin 48s linear 0.1 forwards;
   }
 
   .hero-dial__ring text {

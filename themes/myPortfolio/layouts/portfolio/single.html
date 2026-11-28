@@ -157,7 +157,8 @@
   {{/* ════════════════════════════════════════════════════════════════════════
        2. PROSE — rendered markdown (Challenge / Role / Achievements)
        ════════════════════════════════════════════════════════════════════════ */}}
-  <main id="main-content">
+  {{/* Not a second <main>: baseof.html already provides <main id="main-content">. */}}
+  <div class="cs-main">
     {{- if .Content }}
     <section class="cs-section" aria-labelledby="cs-story-heading">
       <div class="cs-container cs-story-layout">
@@ -456,7 +457,7 @@
     </section>
     {{- end }}
 
-  </main>{{/* /#main-content */}}
+  </div>{{/* /.cs-main */}}
 
   {{/* ════════════════════════════════════════════════════════════════════════
        5. MORE CASE STUDIES

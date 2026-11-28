@@ -98,7 +98,7 @@ function renderFooter(args) {
               </p>
             </div>
             ${availHtml}
-            <nav aria-label="Social links" class="site-footer__social-nav">
+            <nav aria-label="Social profiles (footer)" class="site-footer__social-nav">
               ${socialLinks()}
             </nav>
           </div>

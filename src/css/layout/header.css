@@ -567,7 +567,8 @@
 
   /* ──────────────────────────────────────────────────────────────
      10. HEADER SEARCH
-     Open/close state: CSS :focus-within on .header-search (field, btn).
+     Open/close state: CSS :focus-within on .header-search (field, btn), except while
+     .is-dismissed (Esc closes the search and returns focus to the button).
      Panel visibility: .site-header:has(.header-search:focus-within)
        — panel lives as a direct .site-header child so position:absolute
          resolves to .site-header (sticky) for true full-width.
@@ -597,7 +598,7 @@
     transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .header-search:focus-within .header-search__field {
+  .header-search:focus-within:not(.is-dismissed) .header-search__field {
     width: min(300px, 40vw);
   }
 
@@ -630,7 +631,7 @@
     color: var(--color-text-muted);
   }
 
-  .header-search:focus-within .header-search__input {
+  .header-search:focus-within:not(.is-dismissed) .header-search__input {
     opacity: 1;
     pointer-events: auto;
   }
@@ -707,7 +708,7 @@
     border-radius: var(--radius-lg);
   }
 
-  .header-search:focus-within .header-search__btn,
+  .header-search:focus-within:not(.is-dismissed) .header-search__btn,
   .header-search__btn[aria-expanded='true'] {
     background-color: var(--color-accent-soft);
     color: var(--color-accent);
@@ -752,7 +753,7 @@
   }
 
   /* Show when search has focus — :has() with aria fallback */
-  .site-header:has(.header-search:focus-within) .header-search__panel,
+  .site-header:has(.header-search:focus-within:not(.is-dismissed)) .header-search__panel,
   .site-header:has(.header-search__btn[aria-expanded='true']) .header-search__panel {
     visibility: visible;
     opacity: 1;
