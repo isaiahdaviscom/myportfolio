@@ -32,6 +32,25 @@
   <input type="file" name="screenshot">
 </form>
 
+{{- /* Storybook: the develop deploy publishes it at /storybook/ (netlify.toml); locally
+       config.development.toml points at `npm run storybook` (localhost:6006). */ -}}
+{{- $storybook := site.Params.storybookBaseURL | default "" -}}
+<div class="fb-devbar" data-feedback-ui role="toolbar" aria-label="Development tools">
+  <span class="fb-devbar__env" title="Build context · branch · commit">
+    {{- with site.Params.buildcontext }}{{ . }}{{ else }}dev{{ end -}}
+    {{- with site.Params.buildbranch }} · {{ . }}{{ end -}}
+    {{- with site.Params.buildcommit }} · {{ . }}{{ end -}}
+  </span>
+  {{- with $storybook }}
+  <a class="fb-devbar__link" href="{{ strings.TrimSuffix "/" . }}/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M9 4v16M4 9h5"/></svg>
+    Storybook<span class="sr-only"> (opens in a new tab)</span>
+  </a>
+  {{- end }}
+  <a class="fb-devbar__link" href="{{ "kitchen-sink/" | relURL }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M12 21a3 3 0 0 1 0-6h1.5a2 2 0 0 0 0-4"/></svg>
+    Design system
+  </a>
 <button
   type="button"
   class="fb-trigger"
@@ -48,6 +67,7 @@
   </svg>
   Feedback
 </button>
+</div>
 
 <link rel="stylesheet" href="{{ "js/feedback/feedback.css" | relURL }}">
 <script type="module" src="{{ "js/feedback/feedback.js" | relURL }}"></script>

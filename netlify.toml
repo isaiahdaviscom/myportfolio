@@ -40,6 +40,8 @@
   [context.deploy-preview.environment]
     HUGO_ENV = "preview"
     NODE_ENV = "development"
+    # Previews don't build Storybook; the dev toolbar links to the develop deploy's copy.
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://myportfolio-develop.netlify.app/storybook"
 
 # Branch deploys (any other branch)
 [context.branch-deploy]
@@ -47,6 +49,7 @@
   [context.branch-deploy.environment]
     HUGO_ENV = "staging"
     NODE_ENV = "development"
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://myportfolio-develop.netlify.app/storybook"
 
 [build.processing]
   skip_processing = ["node_modules/**"]

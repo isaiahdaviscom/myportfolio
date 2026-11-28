@@ -1,48 +1,105 @@
 /* Development feedback widget. Bundled with feedback.js; never part of the site CSS. */
 
-.fb-trigger {
+/* ── Development toolbar: build info, Storybook, design system, feedback ── */
+.fb-devbar {
   position: fixed;
   left: var(--space-4, 1rem);
   bottom: var(--space-4, 1rem);
   z-index: 1180;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.85rem;
+  gap: 0.25rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.25rem;
   border: 1px solid var(--color-border, #d9ded9);
   border-radius: 999px;
   background: var(--color-surface, #fff);
   color: var(--color-text, #111);
   font-family: inherit;
   font-size: 0.8125rem;
-  font-weight: 600;
   line-height: 1.2;
   box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.12));
-  cursor: pointer;
 }
 
 /*
  * The cookie banner spans the bottom of the viewport (z-index 1200) and would
- * cover the button. While it is open, park the button mid-left instead of
+ * cover the toolbar. While it is open, park the toolbar mid-left instead of
  * raising it over the banner, which would hide the banner's own buttons.
  */
-body:has(.cookie-consent:not([hidden])) .fb-trigger {
+body:has(.cookie-consent:not([hidden])) .fb-devbar {
   top: 50%;
   bottom: auto;
   transform: translateY(-50%);
 }
 
-.fb-trigger:hover {
-  border-color: var(--color-accent, #0051e0);
+.fb-devbar__env {
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: var(--color-accent, #0051e0);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.fb-trigger:focus-visible,
+.fb-devbar__link,
+.fb-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fb-devbar__link:hover,
+.fb-trigger:hover {
+  background: var(--color-surface-subtle, #f2f3f0);
+  color: var(--color-accent, #0051e0);
+}
+
+.fb-devbar__link:active,
+.fb-trigger:active {
+  background: var(--color-border, #d9ded9);
+}
+
+.fb-devbar__link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.fb-devbar .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Small screens: keep the actions, drop the build label. */
+@media (width <= 30rem) {
+  .fb-devbar__env {
+    display: none;
+  }
+}
+
+/* Same focus ring as the site (tokens from tokens.css, with fallbacks). */
+.fb-devbar :focus-visible,
 .fb-btn:focus-visible,
 .fb-chip input:focus-visible + span,
 .fb-form textarea:focus-visible,
 .fb-form input[type='text']:focus-visible {
-  outline: 2px solid var(--color-accent, #0051e0);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--color-accent, #0051e0));
+  outline-offset: var(--focus-ring-offset, 3px);
 }
 
 .fb-trigger[aria-busy='true'] {
@@ -404,7 +461,7 @@ body:has(.cookie-consent:not([hidden])) .fb-trigger {
 }
 
 @media print {
-  .fb-trigger {
+  .fb-devbar {
     display: none;
   }
 }
