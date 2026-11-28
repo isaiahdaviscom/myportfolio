@@ -77,6 +77,12 @@ skills:
   - HTML / CSS
   - JavaScript
 
+# Accessibility level only: no third-party scores (owner decision, see the private register).
+metrics:
+  - value: "AA"
+    label: "WCAG level"
+    detail: "Accessibility work to reach WCAG AA across the site"
+
 stack:
   - Figma
   - Usercentrics

@@ -28,7 +28,7 @@ social:
     image: "/images/514/sandc-cover.jpg"
     label: "See my code"
   - name: Email
-    url: "mailto:isaiah@isaiahdavis.com"
+    url: "mailto:isaiah.davisx@gmail.com"
     icon: email
     label: "Email me directly"
   - name: Portfolio

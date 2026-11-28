@@ -439,7 +439,7 @@
   }
 
   .home-hero__stat {
-    text-align: start;
+    text-align: center;
     border-right-color: var(--color-border);
   }
 
@@ -461,9 +461,13 @@
     border-bottom: 1px solid var(--color-border);
   }
 
-  .home-work__header,
-  .home-posts__header {
+  .home-work__header {
     border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-5);
+  }
+
+  /* Blog header: no rule under the heading; the post cards carry their own top rules. */
+  .home-posts__header {
     padding-bottom: var(--space-5);
   }
 
@@ -554,6 +558,11 @@
     border-radius: 0;
     background: transparent;
     box-shadow: none;
+  }
+
+  /* Services list: rules only between items, none above the first. */
+  .home-service-card:first-child {
+    border-top: 0;
   }
 
   .home-service-card:hover,

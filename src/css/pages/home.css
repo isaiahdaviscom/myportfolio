@@ -850,7 +850,7 @@
   }
 
   .home-about__link {
-    align-self: start; /* grid equivalent of flex-start */
+    place-self: start; /* top of its row, and only as wide as its label (no stretch) */
     margin-top: 0.25rem;
   }
 
