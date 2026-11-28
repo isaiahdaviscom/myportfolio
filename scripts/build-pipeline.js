@@ -157,6 +157,19 @@ class BuildPipeline {
   }
 
   /**
+   * Human label for where this build runs (dev toolbar, X-Environment header).
+   * The develop site is its own Netlify project whose production branch is
+   * `develop`, so Netlify reports CONTEXT=production there; a development build
+   * in that context is labelled "develop" instead of "production".
+   */
+  deployLabel() {
+    const context = process.env.CONTEXT;
+    if (!context) return 'local';
+    if (context === 'production' && this.environment !== 'production') return 'develop';
+    return context;
+  }
+
+  /**
    * Public only when BOTH are true: a production build (build:prod) AND
    * Netlify's production context. Everything else is non-public.
    *
@@ -181,7 +194,7 @@ class BuildPipeline {
   async markNonProduction() {
     console.log('\n🔒 Marking deploy as non-public...');
     const publicPath = path.join(this.projectRoot, 'public');
-    const context = process.env.CONTEXT || 'local';
+    const context = this.deployLabel();
 
     // 1. noindex header on every path (HTML, PDFs, images, Storybook, llms.txt).
     const headers = [
@@ -222,7 +235,7 @@ class BuildPipeline {
         return '';
       }
     };
-    env.HUGO_PARAMS_BUILDCONTEXT = process.env.CONTEXT || 'local';
+    env.HUGO_PARAMS_BUILDCONTEXT = this.deployLabel();
     env.HUGO_PARAMS_BUILDBRANCH = process.env.HEAD || process.env.BRANCH || git('rev-parse --abbrev-ref HEAD');
     env.HUGO_PARAMS_BUILDCOMMIT = (process.env.COMMIT_REF || git('rev-parse HEAD')).slice(0, 7);
     return env;
