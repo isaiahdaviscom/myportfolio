@@ -53,6 +53,12 @@ html {
   /* Accent (brand blue) */
   --color-accent: #0051e0;
   --color-accent-hover: #003eb0;
+
+  /* Focus ring (keyboard focus). One style for every component; dark surfaces
+     override only --focus-ring-color where the accent lacks 3:1 contrast. */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --focus-ring-color: var(--color-accent);
   --color-accent-soft: #e8f0ff;
   --color-accent-border: #b7ccf5;
 

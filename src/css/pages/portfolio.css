@@ -101,13 +101,6 @@
     transform: translateY(-2px);
   }
 
-  .pf-split:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 3px var(--color-surface),
-      0 0 0 6px var(--color-accent);
-  }
-
   /* Two-column grid at desktop — uses the shared --grid-split token (57fr 43fr) */
   @media (min-width: 1024px) {
     .pf-split {
@@ -313,13 +306,6 @@
   .pf-card:hover {
     box-shadow: var(--shadow-lg);
     transform: translateY(-3px);
-  }
-
-  .pf-card:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 3px var(--color-surface),
-      0 0 0 6px var(--color-accent);
   }
 
   /* Title — white on overlay, shifts to accent-light on hover */

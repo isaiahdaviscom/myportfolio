@@ -156,14 +156,127 @@ collections:
       - { label: 'Client', name: 'client', widget: 'string', required: false }
       - { label: 'Project URL', name: 'project_url', widget: 'string', required: false }
       - { label: 'Year', name: 'year', widget: 'string' }
+      - {
+          label: 'Role',
+          name: 'role',
+          widget: 'string',
+          required: false,
+          hint: 'Title held for this work, e.g. Frontend Developer'
+        }
+      - label: 'Engagement type'
+        name: 'engagement_type'
+        widget: 'select'
+        required: false
+        hint: 'Shown as a label on the case study and cards. Academic/concept work is excluded from the print CV and JSON-LD sponsor.'
+        options:
+          - { label: 'Employment', value: 'employment' }
+          - { label: 'Freelance', value: 'freelance' }
+          - { label: 'Personal project', value: 'personal' }
+          - { label: 'Academic project', value: 'academic' }
+          - { label: 'Concept', value: 'conceptual' }
+      - {
+          label: 'Start (YYYY-MM)',
+          name: 'start_date',
+          widget: 'string',
+          required: false,
+          pattern: ['^\d{4}-\d{2}$', 'Use YYYY-MM']
+        }
+      - {
+          label: 'End (YYYY-MM)',
+          name: 'end_date',
+          widget: 'string',
+          required: false,
+          pattern: ['^\d{4}-\d{2}$', 'Use YYYY-MM']
+        }
 
-      - { label: 'Featured Image', name: 'featured_image', widget: 'image', required: false }
-      - label: 'Gallery Images'
-        name: 'gallery_images'
+      - label: 'Metrics'
+        name: 'metrics'
         widget: 'list'
         required: false
+        hint: 'Only verified figures (see the private evidence register). Shown as tiles in the hero.'
+        summary: '{{fields.value}} — {{fields.label}}'
+        fields:
+          - { label: 'Value', name: 'value', widget: 'string' }
+          - { label: 'Label', name: 'label', widget: 'string' }
+          - { label: 'Detail', name: 'detail', widget: 'string', required: false }
+      - { label: 'Stack (hero chips)', name: 'stack', widget: 'list', required: false }
+      - { label: 'Skills', name: 'skills', widget: 'list', required: false }
+      - { label: 'Constraints', name: 'constraints', widget: 'list', required: false }
+      - { label: 'Architecture flow', name: 'architecture_flow', widget: 'list', required: false }
+      - label: 'Component system'
+        name: 'component_system'
+        widget: 'list'
+        required: false
+        summary: '{{fields.title}}'
+        fields:
+          - { label: 'Title', name: 'title', widget: 'string' }
+          - { label: 'Copy', name: 'copy', widget: 'text' }
+      - label: 'Spotlight cards'
+        name: 'spotlight_cards'
+        widget: 'list'
+        required: false
+        summary: '{{fields.title}} — {{fields.headline}}'
+        fields:
+          - { label: 'Icon', name: 'icon', widget: 'string', required: false }
+          - { label: 'Title', name: 'title', widget: 'string' }
+          - { label: 'Headline', name: 'headline', widget: 'string' }
+          - { label: 'Copy', name: 'copy', widget: 'text' }
+          - { label: 'Link target', name: 'href', widget: 'string', required: false }
+          - { label: 'Link label', name: 'label', widget: 'string', required: false }
+      - label: 'Timeline'
+        name: 'timeline'
+        widget: 'list'
+        required: false
+        summary: '{{fields.phase}}'
+        fields:
+          - { label: 'Phase', name: 'phase', widget: 'string' }
+          - { label: 'Description', name: 'desc', widget: 'text' }
+      - label: 'Lessons'
+        name: 'lessons'
+        widget: 'list'
+        required: false
+        summary: '{{fields.insight}}'
+        fields:
+          - { label: 'Insight', name: 'insight', widget: 'string' }
+          - { label: 'Detail', name: 'detail', widget: 'text' }
+
+      - { label: 'Featured Image', name: 'featured_image', widget: 'image', required: false }
+      - { label: 'Key visual (16:7)', name: 'story_image', widget: 'image', required: false }
+      - { label: 'Key visual alt text', name: 'story_image_alt', widget: 'string', required: false }
+      - { label: 'Process image (16:7)', name: 'process_image', widget: 'image', required: false }
+      - {
+          label: 'Process image alt text',
+          name: 'process_image_alt',
+          widget: 'string',
+          required: false
+        }
+      - { label: 'Artifact image (16:7)', name: 'artifact_image', widget: 'image', required: false }
+      - {
+          label: 'Artifact image alt text',
+          name: 'artifact_image_alt',
+          widget: 'string',
+          required: false
+        }
+      - label: 'Full-bleed sections'
+        name: 'full_bleed_sections'
+        widget: 'list'
+        required: false
+        summary: '{{fields.eyebrow}} — {{fields.headline}}'
         fields:
           - { label: 'Image', name: 'image', widget: 'image' }
+          - { label: 'Alt text', name: 'alt', widget: 'string' }
+          - { label: 'Eyebrow', name: 'eyebrow', widget: 'string', required: false }
+          - { label: 'Headline', name: 'headline', widget: 'string', required: false }
+          - { label: 'Copy', name: 'copy', widget: 'text', required: false }
+      # Key must be "gallery" with "src": that is what portfolio/single.html and
+      # partials/image-gallery.html read (it was "gallery_images"/"image", which never rendered).
+      - label: 'Gallery'
+        name: 'gallery'
+        widget: 'list'
+        required: false
+        summary: '{{fields.caption}}'
+        fields:
+          - { label: 'Image', name: 'src', widget: 'image' }
           - { label: 'Alt Text', name: 'alt', widget: 'string' }
           - { label: 'Caption', name: 'caption', widget: 'string', required: false }
 
@@ -512,7 +625,7 @@ collections:
 
       - label: 'Portfolio Index'
         name: 'portfolio_index'
-        file: 'content/portfolio.md'
+        file: 'content/portfolio/_index.md'
         fields:
           - { label: 'Title', name: 'title', widget: 'string' }
           - { label: 'Date', name: 'date', widget: 'datetime' }
@@ -524,7 +637,8 @@ collections:
 # =============================================================================
 
 # Logo for the CMS interface
-logo_url: https://isaiahdavis.com/images/logo.png
+# Relative so it works on every deploy (images/logo.png never existed: broken image on the login screen).
+logo_url: /images/profile-branded.png
 
 # Custom preview styles (optional)
 # editor:

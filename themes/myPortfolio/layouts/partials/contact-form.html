@@ -58,7 +58,9 @@ Parameters:
         required
         class="form-input"
         placeholder="Your full name"
+        autocomplete="name"
       />
+      <p class="form-error" id="name-error" hidden></p>
     </div>
 
     {{- /* Email Field */ -}}
@@ -71,7 +73,9 @@ Parameters:
         required
         class="form-input"
         placeholder="your.email@example.com"
+        autocomplete="email"
       />
+      <p class="form-error" id="email-error" hidden></p>
     </div>
   </div>
 
@@ -102,6 +106,7 @@ Parameters:
       <option value="general">General Question</option>
       <option value="other">Other</option>
     </select>
+    <p class="form-error" id="subject-error" hidden></p>
   </div>
   {{- end }} {{- /* Message Field */ -}} {{- if $includeMessage }}
   <div class="form-group">
@@ -111,10 +116,13 @@ Parameters:
       name="message"
       rows="6"
       required
+      minlength="10"
+      aria-describedby="message-hint"
       class="form-textarea"
       placeholder="Tell me about your project or how I can help you..."
     ></textarea>
-    <p class="form-hint">Minimum 10 characters</p>
+    <p class="form-hint" id="message-hint">Minimum 10 characters</p>
+    <p class="form-error" id="message-error" hidden></p>
   </div>
   {{- end }} {{- /* Submit Button */ -}}
   <div class="form-group">
@@ -127,7 +135,7 @@ Parameters:
   </div>
 
   {{- /* Success/Error Messages */ -}}
-  <div id="form-messages" class="hidden">
+  <div id="form-messages" class="hidden" role="status" aria-live="polite">
     <div id="success-message" class="form-feedback form-feedback--success">
       <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -153,51 +161,71 @@ Parameters:
     const successMessage = document.getElementById('success-message');
     const errorMessage = document.getElementById('error-message');
 
-    // Form validation
-    const nameInput = document.getElementById('name');
-    const emailInput = document.getElementById('email');
-    const messageInput = document.getElementById('message');
+    // Validation: errors are shown as text next to the field (not colour alone),
+    // announced via aria-invalid + aria-describedby, and checked again on submit.
+    // Native validation stays on when JavaScript is unavailable.
+    form.noValidate = true;
+    const fields = ['name', 'email', 'subject', 'message']
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    const errorClass = function (field) {
+      return field.tagName === 'SELECT' ? 'form-select--error'
+        : field.tagName === 'TEXTAREA' ? 'form-textarea--error'
+        : 'form-input--error';
+    };
 
-    // Real-time validation
-    [nameInput, emailInput, messageInput].forEach(input => {
-      if (input) {
-        input.addEventListener('blur', validateField);
-        input.addEventListener('input', clearValidationError);
-      }
-    });
-
-    function validateField(e) {
-      const field = e.target;
+    function messageFor(field) {
       const value = field.value.trim();
-
-      field.classList.remove('form-input--error', 'form-select--error', 'form-textarea--error');
-
-      let isValid = true;
-
-      if (field.type === 'email' && value) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        isValid = emailRegex.test(value);
-      } else if (field.id === 'message' && value) {
-        isValid = value.length >= 10;
-      } else if (field.required && !value) {
-        isValid = false;
+      if (field.id === 'name' && !value) return 'Enter your name.';
+      if (field.id === 'email') {
+        if (!value) return 'Enter your email address.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Enter a valid email address, like name@example.com.';
       }
+      if (field.id === 'subject' && !value) return 'Choose a subject.';
+      if (field.id === 'message') {
+        if (!value) return 'Enter a message.';
+        if (value.length < 10) return 'Your message needs at least 10 characters.';
+      }
+      return '';
+    }
 
-      if (!isValid) {
-        const errorClass = field.tagName === 'SELECT' ? 'form-select--error'
-          : field.tagName === 'TEXTAREA' ? 'form-textarea--error'
-          : 'form-input--error';
-        field.classList.add(errorClass);
+    function showError(field, message) {
+      const error = document.getElementById(field.id + '-error');
+      const hint = field.id === 'message' ? 'message-hint' : '';
+      field.classList.toggle(errorClass(field), !!message);
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+      field.setAttribute('aria-describedby', [hint, message ? field.id + '-error' : ''].filter(Boolean).join(' '));
+      if (!field.getAttribute('aria-describedby')) field.removeAttribute('aria-describedby');
+      if (error) {
+        error.textContent = message;
+        error.hidden = !message;
       }
     }
 
-    function clearValidationError(e) {
-      e.target.classList.remove('form-input--error', 'form-select--error', 'form-textarea--error');
+    function validate(field) {
+      const message = messageFor(field);
+      showError(field, message);
+      return !message;
     }
+
+    fields.forEach(function (field) {
+      field.addEventListener('blur', function () { if (field.value.trim()) validate(field); });
+      field.addEventListener(field.tagName === 'SELECT' ? 'change' : 'input', function () {
+        // Once a field has been flagged, re-check as the visitor fixes it.
+        if (field.getAttribute('aria-invalid') === 'true') validate(field);
+      });
+    });
 
     // Form submission
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+
+      const invalid = fields.filter(function (field) { return !validate(field); });
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
 
       const label = submitButton.querySelector('.form-submit__label');
       const originalLabel = label ? label.textContent : '{{ $submitText }}';

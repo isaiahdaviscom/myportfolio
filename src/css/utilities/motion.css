@@ -77,12 +77,13 @@ html {
 }
 
 /* ── 5. FOCUS-VISIBLE RING ────────────────────────────────────────────────
-   Single canonical focus style. Replaces browser defaults + any scattered
-   outline: none rules. Uses the accent colour so focus is always brand-on. */
+   Single canonical focus style for every component (tokens in tokens.css).
+   Components should not draw their own focus rings; dark surfaces override
+   --focus-ring-color only. No border-radius here: the outline already follows
+   each element's own radius, and forcing one reshaped square elements. */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Strip outline for mouse/touch interactions; keep it for keyboard only.  */
