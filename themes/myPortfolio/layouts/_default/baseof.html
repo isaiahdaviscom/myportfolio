@@ -233,6 +233,11 @@
 
   {{ partial "cookie-consent.html" . }}
 
+  {{- /* Development-only feedback widget: never rendered on the live site. */ -}}
+  {{- if ne hugo.Environment "production" }}
+  {{ partial "feedback-widget.html" . }}
+  {{- end }}
+
   <!-- JavaScript Assets -->
   {{- if eq hugo.Environment "development" }}
   {{- /* Use regular partial in development to prevent caching */ -}}
