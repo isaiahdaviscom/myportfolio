@@ -145,14 +145,19 @@ class BuildPipeline {
   }
 
   /**
-   * Netlify sets CONTEXT to production | deploy-preview | branch-deploy (the
-   * develop branch is a branch-deploy). Anything that is not the production
-   * context, or any development build, is treated as non-public.
+   * Public only when BOTH are true: a production build (build:prod) AND
+   * Netlify's production context. Everything else is non-public.
+   *
+   * Checking CONTEXT alone is not enough: myportfolio-develop is its own Netlify
+   * site whose production branch is `develop`, so it builds with
+   * CONTEXT=production while running `build:dev`. Netlify sets CONTEXT to
+   * production | deploy-preview | branch-deploy; local builds leave it unset.
    */
   isNonProductionDeploy() {
     const context = process.env.CONTEXT;
-    if (context) return context !== 'production';
-    return this.environment !== 'production';
+    const productionBuild = this.environment === 'production';
+    const productionContext = !context || context === 'production';
+    return !(productionBuild && productionContext);
   }
 
   /**
