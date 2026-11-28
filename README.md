@@ -90,7 +90,7 @@ open http://localhost:1313
 
 ## 4. Customizing Layouts & Components (Theme)
 - **Main Layouts:**  `themes/myPortfolio/layouts/_default/`
-- **Homepage Layout:**  `themes/myPortfolio/layouts/_default/home.html`
+- **Homepage Layout:**  `layouts/home.html`
 - **Partials:**  `themes/myPortfolio/layouts/partials/`
 - **Shortcodes:**  `themes/myPortfolio/layouts/shortcodes/`
 
