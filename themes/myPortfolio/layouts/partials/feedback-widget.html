@@ -1,0 +1,35 @@
+{{- /*
+  feedback-widget.html — development-only feedback button + Netlify form.
+
+  Included from baseof.html only when hugo.Environment != "production", so the
+  live site never ships this markup, its script or its styles. The assets in
+  /js/feedback/ are built only by non-production builds (scripts/build-pipeline.js).
+
+  The hidden form exists so Netlify Forms detects "site-feedback" (with its file
+  field) at deploy time; feedback.js submits to it with fetch + FormData.
+  Submissions appear in the develop project's Forms tab.
+*/ -}}
+<form name="site-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden aria-hidden="true">
+  <input type="hidden" name="form-name" value="site-feedback">
+  <input name="bot-field">
+  <input name="category">
+  <textarea name="message"></textarea>
+  <input name="name">
+  <input name="page_url">
+  <input name="page_title">
+  <input name="viewport">
+  <input name="user_agent">
+  <input name="color_scheme">
+  <textarea name="marks"></textarea>
+  <input type="file" name="screenshot">
+</form>
+
+<button type="button" class="fb-trigger" data-feedback-trigger data-feedback-ui aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+  Feedback
+</button>
+
+<link rel="stylesheet" href="{{ "js/feedback/feedback.css" | relURL }}">
+<script type="module" src="{{ "js/feedback/feedback.js" | relURL }}"></script>

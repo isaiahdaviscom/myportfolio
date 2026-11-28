@@ -1,0 +1,280 @@
+/* Development feedback widget. Bundled with feedback.js; never part of the site CSS. */
+
+.fb-trigger {
+  position: fixed;
+  left: var(--space-4, 1rem);
+  bottom: var(--space-4, 1rem);
+  z-index: 1180;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--color-border, #d9ded9);
+  border-radius: 999px;
+  background: var(--color-surface, #fff);
+  color: var(--color-text, #111);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.12));
+  cursor: pointer;
+}
+
+.fb-trigger:hover {
+  border-color: var(--color-accent, #0051e0);
+}
+
+.fb-trigger:focus-visible,
+.fb-btn:focus-visible,
+.fb-chip input:focus-visible + span,
+.fb-form textarea:focus-visible,
+.fb-form input[type='text']:focus-visible {
+  outline: 2px solid var(--color-accent, #0051e0);
+  outline-offset: 2px;
+}
+
+.fb-trigger[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.fb-trigger svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ── Dialog ── */
+.fb-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto 1rem 1rem auto;
+  padding: 0;
+  border: 1px solid var(--color-border, #d9ded9);
+  border-radius: var(--radius-lg, 8px);
+  background: var(--color-surface, #fff);
+  color: var(--color-text, #111);
+  box-shadow: var(--shadow-lg, 0 8px 32px rgba(0, 0, 0, 0.15));
+  overflow: auto;
+}
+
+.fb-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.fb-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 0.5rem;
+}
+
+.fb-dialog__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.fb-badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-accent, #0051e0);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fb-form {
+  display: grid;
+  gap: 1rem;
+  padding: 0.5rem 1.25rem 1.25rem;
+}
+
+.fb-field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.fb-label {
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.fb-form textarea,
+.fb-form input[type='text'] {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--color-border, #d9ded9);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-bg, #fff);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.fb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.fb-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fb-chip span {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border, #d9ded9);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.fb-chip input:checked + span {
+  border-color: var(--color-accent, #0051e0);
+  background: var(--color-accent, #0051e0);
+  color: #fff;
+}
+
+.fb-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.fb-preview {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.fb-preview__img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border, #d9ded9);
+  border-radius: var(--radius-md, 6px);
+}
+
+.fb-note {
+  margin: 0;
+  color: var(--color-text-secondary, #555);
+  font-size: 0.75rem;
+}
+
+.fb-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.8125rem;
+}
+
+.fb-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.fb-btn {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md, 6px);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.fb-btn--primary {
+  background: var(--color-accent, #0051e0);
+  color: #fff;
+}
+
+.fb-btn--primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.fb-btn--ghost,
+.fb-btn--tool {
+  border-color: var(--color-border, #d9ded9);
+  background: transparent;
+  color: inherit;
+}
+
+.fb-btn--tool[aria-pressed='true'] {
+  border-color: var(--color-accent, #0051e0);
+  box-shadow: inset 0 0 0 1px var(--color-accent, #0051e0);
+}
+
+/* ── Annotation editor ── */
+.fb-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: rgba(10, 12, 12, 0.92);
+  color: #fff;
+}
+
+.fb-editor__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #111;
+}
+
+.fb-editor__bar .fb-btn--ghost,
+.fb-editor__bar .fb-btn--tool {
+  border-color: #444;
+}
+
+.fb-editor__hint {
+  flex: 1;
+  color: #bbb;
+  font-size: 0.8125rem;
+}
+
+.fb-editor__stage {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.fb-editor__canvas {
+  max-width: 100%;
+  max-height: calc(100vh - 6rem);
+  cursor: crosshair;
+  touch-action: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fb-trigger,
+  .fb-btn {
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      opacity 0.15s ease;
+  }
+}
+
+@media print {
+  .fb-trigger {
+    display: none;
+  }
+}

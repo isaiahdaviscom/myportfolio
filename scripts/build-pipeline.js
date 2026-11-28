@@ -64,7 +64,8 @@ class BuildPipeline {
       'public',
       'static/css/styles.css',
       'static/css/styles.min.css',
-      'static/js/main.js'
+      'static/js/main.js',
+      'static/js/feedback'
     ];
 
     for (const target of cleanTargets) {
@@ -136,6 +137,17 @@ class BuildPipeline {
 
         const jsStats = fs.statSync(path.join(this.projectRoot, 'static/js/main.js'));
         console.log(`   JavaScript built successfully (${this.formatBytes(jsStats.size)})`);
+
+        // Development-only feedback widget: built for every non-production build,
+        // never for production (the partial is not rendered there either).
+        if (this.environment !== 'production') {
+          const entry = path.join(this.projectRoot, 'themes/myPortfolio/assets/js/feedback/feedback.js');
+          execSync(
+            `npx esbuild ${entry} --bundle --format=esm --splitting --minify --outdir=static/js/feedback --chunk-names=[name]-[hash]`,
+            { stdio: this.verbose ? 'inherit' : 'pipe' }
+          );
+          console.log('   Feedback widget built (development only)');
+        }
       } else {
         console.log('   No JavaScript source found, skipping');
       }
