@@ -11,10 +11,10 @@ plain_layout: true
 stats:
   - value: "10+"
     label: "Years exp."
-  - value: "72%"
-    label: "Faster page loads"
-  - value: "20+"
-    label: "Projects"
+  - value: "5+"
+    label: "Years frontend"
+  - value: "2"
+    label: "Certificates"
 
 social:
   - name: LinkedIn

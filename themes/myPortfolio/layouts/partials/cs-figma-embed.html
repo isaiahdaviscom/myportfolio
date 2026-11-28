@@ -18,10 +18,10 @@
   Placement: inserted between the hero header and the prose body section.
 */}}
 {{- with .Params.figma_embed }}
-{{- $title  := $.Params.figma_title  | default (printf "%s — Figma Prototype" $.Title) }}
+{{- $title  := $.Params.figma_title  | default (printf "%s — Figma design file" $.Title) }}
 {{- $height := $.Params.figma_height | default 640 }}
 
-<section class="cs-section cs-figma" aria-label="Live Prototype">
+<section class="cs-section cs-figma" aria-label="Figma design files">
   <div class="cs-container">
 
     <details class="cs-figma__details" data-figma-lazy data-figma-src="{{ . }}">
@@ -39,7 +39,7 @@
               <path d="M0 28.5C0 33.75 4.25 38 9.5 38H19V19H9.5C4.25 19 0 23.25 0 28.5Z" fill="#A259FF"/>
             </svg>
           </span>
-          <span class="cs-figma__label">Live Prototype</span>
+          <span class="cs-figma__label">Design files</span>
           <span class="cs-figma__badge">Figma</span>
         </span>
         <span class="cs-figma__summary-right">
@@ -75,7 +75,7 @@
             <path d="M0 9.5C0 14.75 4.25 19 9.5 19H19V0H9.5C4.25 0 0 4.25 0 9.5Z" fill="#F24E1E"/>
             <path d="M0 28.5C0 33.75 4.25 38 9.5 38H19V19H9.5C4.25 19 0 23.25 0 28.5Z" fill="#A259FF"/>
           </svg>
-          <span>Loading prototype…</span>
+          <span>Loading Figma file…</span>
         </div>
       </div>
 
@@ -83,7 +83,7 @@
       <noscript>
         <p class="cs-figma__noscript">
           <a href="{{ . }}" target="_blank" rel="noopener noreferrer">
-            Open prototype in Figma ↗
+            Open the design file in Figma ↗
           </a>
         </p>
       </noscript>

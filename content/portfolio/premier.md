@@ -1,17 +1,20 @@
 ﻿---
 title: "Premier Design + Build Group"
 description: "Brand identity and digital marketing strategy that generated 32% more inbound leads and established 1,200+ social followers in the first year."
-date: 2018-01-01T00:00:00Z
+date: 2015-08-01T00:00:00Z
 draft: false
 weight: 30
 engagement_type: "employment"
 role: "Graphic Designer + Marketing Specialist"
-start_date: "2018-06"
+start_date: "2015-08"
 end_date: "2018-12"
-year: "2018"
+year: "2015"
 client: "Premier Design + Build Group"
 project_url: "https://www.pdbgroup.com"
 featured_image: "/images/514/pdbgroup-cover.jpg"
+# Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).
+figma_embed: "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FCeNN3PNWqtTcW1rpFEgJKM%2Fpdbgroup.com%3Ftype%3Ddesign%26node-id%3D0%253A1%26mode%3Ddesign%26t%3DlVTeuBD17YdTRk9R-1"
+figma_title: "Premier Design + Build Group design files in Figma"
 categories:
   - branding
 tags:

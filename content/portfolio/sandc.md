@@ -1,6 +1,6 @@
 ﻿---
 title: "S&C Electric Company"
-description: "Frontend modernization and design systems implementation for three VPN-dependent internal dashboards, improving performance and accessibility while reducing development cycles."
+description: "Frontend Developer on S&C's marketing web team: leading the design system and its governance, leading the Usercentrics consent rollout, working toward WCAG AA, and building reporting that helps marketing benchmark its key pages and initiatives."
 date: 2021-06-01T00:00:00Z
 draft: false
 weight: 10
@@ -11,214 +11,127 @@ year: "2021"
 client: "S&C Electric Company"
 project_url: "https://www.sandc.com"
 featured_image: "/images/514/sandc-cover.jpg"
+# Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).
+figma_embed: "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2Fjp9sFTAo1uQ9ZkikVpwgyn%2Fsandc.com%3Ftype%3Ddesign%26node-id%3D0%253A1%26mode%3Ddesign%26t%3DsluC9ojkQaIqAOhO-1"
+figma_title: "S&C Electric Company design files in Figma"
 categories:
   - ux
 tags:
   - Design Systems
   - Frontend
-  - Performance
   - Accessibility
-  - TypeScript
+  - Figma
+  - Marketing Technology
 technologies:
-  - TypeScript
   - Design Systems
-  - Performance Optimization
-  - Accessibility
-  - Testing
+  - Figma
+  - Accessibility (WCAG AA)
+  - Usercentrics
+  - Marketing Automation
+  - Adobe Workfront
 constraints:
-  - "VPN-dependent usage across multiple facilities"
-  - "No framework dependencies due to IT review overhead"
-  - "Security and deployment governance requirements"
+  - "Privacy law requires consent before marketing and analytics tags run"
+  - "Many contributors: the design system had to be teachable, not just documented"
+  - "Marketing needed performance data it could act on without waiting on developers"
 architecture_flow:
-  - "CMS (Optimizely)"
-  - "Component System (Vanilla JS + CSS Tokens)"
-  - "Frontend UI (Dashboards)"
-  - "Analytics (GTM + GA4)"
-  - "Marketing / Business Insights"
+  - "Design system (Figma)"
+  - "Components and templates (CMS)"
+  - "Marketing pages and campaigns"
+  - "Consent management (Usercentrics)"
+  - "Reporting dashboards for marketing"
 component_system:
-  - title: "Design Tokens"
-    copy: "Centralized spacing, typography, and color primitives to enforce visual consistency and reduce one-off styling across dashboards."
-  - title: "Reusable UI Components"
-    copy: "Built repeatable UI patterns in vanilla JS and CSS custom properties so new features could be assembled faster with less regression risk."
-  - title: "Accessibility Contracts"
-    copy: "Embedded WCAG 2.1 AA interaction and semantic requirements into component behavior to scale compliance by default."
-  - title: "Instrumentation Layer"
-    copy: "Standardized GTM/GA4 event mapping at the component level so analytics remained consistent as pages evolved."
+  - title: "Design system"
+    copy: "Led its design and governance: the components, the rules for using them, and how changes are proposed and reviewed."
+  - title: "Developer training"
+    copy: "Trained fellow developers to use the design system and to work from Figma files, so designs carry through to code consistently."
+  - title: "Accessibility"
+    copy: "Worked toward WCAG AA conformance, treating accessibility as part of how components are built rather than a final check."
+  - title: "Consent management"
+    copy: "Led the Usercentrics implementation so marketing and analytics tags respect visitor consent and meet legal requirements."
 spotlight_cards:
-  - icon: "⚡"
-    title: "Situation"
-    headline: "Three critical dashboards were slow and fragmented"
-    copy: "Teams were navigating inconsistent patterns and VPN-heavy load times that slowed daily decisions."
-    href: "#cs-problem-heading"
-    label: "See Problem"
-  - icon: "🏗"
-    title: "Decision"
-    headline: "Build a governed component system, not one-off fixes"
-    copy: "A dependency-light architecture in vanilla JS and CSS tokens fit enterprise constraints and improved maintainability."
+  - icon: "🧩"
+    title: "Design system"
+    headline: "One shared system, with someone accountable for it"
+    copy: "I led the design and governance of the design system and trained developers on it and on Figma."
+    href: "#cs-components-heading"
+    label: "See Components"
+  - icon: "🔒"
+    title: "Compliance"
+    headline: "Consent and accessibility built into the platform"
+    copy: "I led the Usercentrics rollout for legal compliance and worked on reaching WCAG AA."
     href: "#cs-architecture-heading"
     label: "See Architecture"
-  - icon: "📈"
-    title: "Outcome"
-    headline: "Performance and stability improved across the platform"
-    copy: "Load times dropped, support tickets decreased, and teams gained a reusable foundation for future dashboard growth."
+  - icon: "📊"
+    title: "Marketing data"
+    headline: "Benchmarks marketing can act on"
+    copy: "Reporting dashboards give marketing teams the data to benchmark and understand how key pages and initiatives perform."
     href: "#cs-story-heading"
-    label: "See Outcomes"
+    label: "See the Work"
 skills:
-  - Optimizely CMS
-  - TypeScript
-  - Vanilla JS
+  - Design Systems
+  - Figma
+  - Accessibility (WCAG AA)
+  - Usercentrics
+  - Marketing Automation
+  - Adobe Workfront
   - HTML / CSS
-  - Usercentrics
-  - Accessibility (WCAG 2.1)
-  - Performance Optimization
-  - Analytics & Reporting
+  - JavaScript
 
-# ── Design-system data ────────────────────────────────────────────────────────
-# Displayed as metric tiles in the case study hero section.
-metrics:
-  - value: "72%"
-    label: "Faster page loads"
-    detail: "6 s → 1.7 s on all three dashboards"
-  - value: "41%"
-    label: "Smaller assets"
-    detail: "Uncompressed weight reduction"
-  - value: "30%"
-    label: "Fewer UI tickets"
-    detail: "Quarter following component launch"
-  - value: "AA"
-    label: "WCAG 2.1"
-    detail: "Full compliance, every updated view"
-
-# Displayed as accent chips in the hero (separate from skill tags).
 stack:
-  - Optimizely CMS
-  - TypeScript
-  - CSS Custom Properties
-  - Vanilla JS
+  - Figma
   - Usercentrics
-  - Git / CI
+  - Adobe Workfront
+  - HTML / CSS
+  - JavaScript
 
-# Rendered as a vertical timeline under the prose body.
+# Workstreams, not a chronology.
 timeline:
-  - phase: "Audit"
-    desc: "Full codebase, dependency, and performance audit across all three dashboards — identified the heaviest rendering bottlenecks and catalogued accessibility gaps before writing a single line of new code."
-  - phase: "Architecture"
-    desc: "Designed a token-driven component library in vanilla JS and CSS custom properties. Zero framework dependencies was a hard requirement — every third-party addition triggered IT security review."
-  - phase: "Build"
-    desc: "Six-month iterative delivery with zero-downtime deploys over the corporate VPN. Each sprint shipped a measurable performance delta reviewed by engineering and business stakeholders."
+  - phase: "Design system"
+    desc: "Led the design and governance of the design system: what goes in, how components are used, and how changes are reviewed. Trained fellow developers on the system and on working from Figma."
+  - phase: "Consent management"
+    desc: "Led the implementation of Usercentrics to meet legal compliance, so marketing and analytics tags only run with the visitor's consent."
   - phase: "Accessibility"
-    desc: "Systematically addressed WCAG 2.1 AA requirements across all updated views — focus management, color contrast, ARIA labeling, keyboard navigation — treated as design constraints from day one, not post-launch fixes."
-  - phase: "CMS & Workflow"
-    desc: "Structured Optimizely CMS around reusable component blocks and standardized templates so marketing could publish new dashboard content without engineering intervention for routine updates."
-  - phase: "Launch & Handoff"
-    desc: "All three dashboards shipped on schedule with full engineering and stakeholder sign-off. Delivered team training, written component documentation, and a handoff kit the team continues to build from."
+    desc: "Worked on bringing the site to WCAG AA: semantic structure, keyboard access, focus states and color contrast in the components the team builds from."
+  - phase: "Marketing dashboards"
+    desc: "Built reporting that gives marketing teams the data to benchmark and understand how key marketing pages and initiatives are performing."
+  - phase: "Marketing automation"
+    desc: "Assisted with marketing automation setup: lead scoring and grading, campaign structure and organization, form creation and documentation."
+  - phase: "Adobe Workfront"
+    desc: "Assisted in setting up Adobe Workfront, the enterprise work management platform the marketing organization uses to plan and track work."
 
-# Displayed as insight cards in the Lessons Learned section.
 lessons:
-  - insight: "Constrained enterprise environments reward dependency discipline"
-    detail: "When each new dependency triggers security review, a vanilla-first architecture can outperform framework-heavy approaches in both delivery speed and long-term maintainability."
-  - insight: "Architecture decisions are easier to align when outcomes are measurable"
-    detail: "Quantified improvements in load time, asset weight, and support volume created cross-functional alignment faster than implementation detail alone."
-  - insight: "Accessibility must be a system-level requirement"
-    detail: "Embedding WCAG 2.1 AA standards into component contracts eliminated costly rework and improved consistency across all new dashboard experiences."
-  - insight: "Cross-functional governance is part of frontend ownership"
-    detail: "Sustainable platform delivery required continuous coordination across IT security, marketing, analytics, and business stakeholders, not isolated implementation work."
+  - insight: "A design system needs an owner and a teacher"
+    detail: "Components alone don't create consistency. Governance decides what belongs in the system, and training is what gets developers using it the same way."
+  - insight: "Compliance work is frontend work"
+    detail: "Consent management and accessibility both live in the markup and the tag setup. Leading them from the frontend kept them in the build instead of in a later review."
+  - insight: "Marketing data is only useful if marketing can read it"
+    detail: "Dashboards built around the questions marketing teams actually ask, how a page or initiative compares and what changed, get used. Raw analytics exports don't."
+  - insight: "Platform setup is part of delivery"
+    detail: "Automation rules, forms and work management tools shape how fast a marketing team can ship. Helping set them up up front saved repeated work later."
 ---
 
 ## Introduction
 
-S&C Electric Company builds technology used in critical power infrastructure. I led the frontend modernization of three internal dashboards into one cohesive platform used daily across four facilities.
+S&C Electric Company builds equipment and services for electric power systems. Since June 2021 I've been a Frontend Developer on the team behind its marketing web presence.
 
-The work spanned UI architecture, component standards, Optimizely CMS structure, and analytics instrumentation. Under strict enterprise constraints (VPN usage, security review overhead, controlled releases), we moved from fragmented screens to a faster, governed, and extensible system.
+My work sits where design, frontend engineering and marketing technology meet: the design system the site is built from, the consent and accessibility requirements every page has to meet, and the data marketing uses to judge its work.
 
-## The Challenge
+## What I led
 
-At the start, the dashboards were slow, inconsistent, and expensive to evolve. Teams were seeing around **6-second loads** on VPN, and each new feature repeated work that should have been shared.
+- **The design system.** I led its design and its governance: deciding what goes into the system, how components are used, and how changes are reviewed. I trained fellow developers on using the system and on working from Figma.
+- **Consent management.** I led the implementation of Usercentrics to meet legal compliance, so marketing and analytics tags respect each visitor's consent choices.
 
-The mandate was clear: get below 2 seconds, enforce WCAG 2.1 AA, and establish a maintainable architecture without introducing dependency overhead that would slow IT review.
+## What I worked on
 
-At the same time, stakeholders needed better analytics visibility and marketing needed a CMS workflow that reduced engineering handoffs.
+- **Accessibility.** I worked on achieving WCAG AA conformance across the site's components and pages.
+- **Marketing dashboards.** I built reporting that gives marketing teams the data to benchmark and understand how key marketing pages and initiatives are performing.
+- **Marketing automation.** I assisted with the setup: lead scoring and grading, campaign structure and organization, form creation and documentation.
+- **Adobe Workfront.** I assisted in setting up Adobe Workfront, the enterprise work management platform the marketing organization plans and tracks its work in.
 
-## System Ownership & Responsibilities
+## How the pieces fit
 
-I owned the system from audit through handoff, including:
+The design system is the foundation. When components carry accessibility and consent behavior with them, every new page starts compliant instead of being fixed afterwards. The dashboards close the loop: marketing can see how a page or initiative performs and decide what to do next.
 
-- Component-system architecture in vanilla JS + CSS custom properties
-- Optimizely structures using reusable blocks and templates
-- GTM + GA4 instrumentation aligned to reporting goals
-- WCAG 2.1 AA enforcement as a build-time requirement
-- Cross-functional delivery with IT, marketing, analytics, and business
-- Zero-downtime release coordination and handoff documentation
+## Limitations
 
-## What We Achieved
-
-| Metric | Before | After |
-| ------ | ------ | ----- |
-| Load Time | 6-8 s | ~1.7 s |
-| Asset Weight | Baseline | ↓ 41% |
-| Support Tickets | Baseline | ↓ 30% |
-
-- Achieved **WCAG 2.1 AA** compliance across all updated views and navigation patterns
-- Delivered all three dashboards on schedule within a six-month window
-- Shipped zero unplanned downtime across production deployments
-- Established a reusable component system the team continues to extend
-
-## Business Impact
-
-These outcomes changed day-to-day operations:
-
-- Less engineering time spent on repetitive UI fixes
-- Faster marketing iteration through reusable CMS patterns
-- Better employee experience through faster, more consistent dashboards
-- Lower operational risk through dependency discipline and early accessibility integration
-
-## Engineering Decisions & Tradeoffs
-
-Choosing vanilla JS was intentional. In this environment, framework adoption would have increased security-review and governance overhead.
-
-Key tradeoffs:
-
-- **Speed vs compliance:** faster delivery required designs that passed IT review cleanly
-- **Flexibility vs maintainability:** shared contracts reduced one-off freedom but improved long-term stability
-- **Tooling trend vs operational fit:** platform-native primitives proved more reliable in this context
-
-## Data, Analytics & Automation
-
-Analytics was treated as part of the product, not an afterthought:
-
-- GTM + GA4 instrumentation for high-value interactions
-- Standardized event taxonomy across dashboard surfaces
-- Looker Studio views for stakeholder visibility
-- Repeatable reporting workflows for imports and query refresh
-
-This made prioritization more objective by connecting product decisions to usage patterns and trends.
-
-## Marketing & CMS Integration
-
-Optimizely was organized around reusable blocks and templates instead of page-level customization.
-
-That shift enabled:
-
-- More autonomous publishing by marketing
-- Cleaner separation between content work and engineering releases
-- Better consistency in UI, accessibility, and analytics standards
-
-## Accessibility as a System-Level Constraint
-
-Accessibility was a system rule, not a final QA step.
-
-WCAG 2.1 AA requirements were built directly into shared components, including focus management, semantic structure, ARIA, keyboard navigation, and color contrast. This prevented late-stage remediation and allowed accessibility quality to scale with every release.
-
-The rollout unfolded in six phases: audit, architecture, build, accessibility integration, CMS workflow alignment, and launch handoff. Each phase shipped measurable progress and reduced downstream operational risk.
-
-Key lessons from the engagement are summarized in the lesson cards below, focused on dependency discipline, system contracts, accessibility-first architecture, and cross-functional alignment.
-
-## Scalability & Future State
-
-The platform now scales in three directions:
-
-- New components: token-driven patterns enable additional UI modules without re-architecting the system
-- New dashboards: shared architecture and standards accelerate rollout of future dashboard experiences
-- New teams: CMS and analytics standards support broader adoption beyond the original delivery scope
-
-Next-stage expansion includes deeper event modeling, expanded dashboard templates, and broader self-service publishing capabilities while preserving governance standards.
+This is employer work, so this page leaves out internal tools, data and figures. It describes my part as I'd explain it in an interview: what I led, and what I assisted with as part of a larger team.

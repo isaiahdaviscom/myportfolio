@@ -132,7 +132,7 @@
     {{- $jump = $jump | append (dict "href" "#cs-components-heading" "label" "Components") -}}
   {{- end -}}
   {{- with .Params.figma_embed -}}
-    {{- $jump = $jump | append (dict "href" "#cs-prototype-heading" "label" "Prototype") -}}
+    {{- $jump = $jump | append (dict "href" "#cs-prototype-heading" "label" "Design files") -}}
   {{- end -}}
   {{- with .Params.gallery -}}
     {{- $jump = $jump | append (dict "href" "#cs-gallery-heading" "label" "Gallery") -}}
@@ -243,11 +243,12 @@
     */}}
     {{- if $.Content }}
     <div class="cs-container">
-      {{- with $.Params.story_image }}
+      {{- if $.Params.story_image }}
       <figure class="cs-editorial-image cs-editorial-image--wide" aria-label="{{ $.Params.story_image_alt | default $.Title }}">
-        <img src="{{ . }}" alt="{{ $.Params.story_image_alt | default $.Title }}" loading="lazy">
+        <img src="{{ $.Params.story_image }}" alt="{{ $.Params.story_image_alt | default $.Title }}" loading="lazy">
       </figure>
-      {{- else }}
+      {{- else if ne hugo.Environment "production" }}
+      {{- /* Authoring hint: never rendered on the production site. */}}
       <figure class="cs-editorial-image cs-editorial-image--wide" aria-hidden="true">
         <div class="cs-editorial-image__placeholder">
           <span class="cs-editorial-image__icon" aria-hidden="true">🖼️</span>
@@ -289,14 +290,9 @@
 
     {{ partial "cs-architecture-block.html" . }}
 
-    {{- with .Params.figma_embed }}
-    <section class="cs-section" aria-labelledby="cs-prototype-heading">
-      <div class="cs-container">
-        <span class="cs-section__eyebrow">Prototype</span>
-        <h2 class="cs-section__heading" id="cs-prototype-heading">Interactive Walkthrough</h2>
-      </div>
-      {{- partial "cs-figma-embed.html" $ }}
-    </section>
+    {{- /* Design files: shown in the Process slot when there is a timeline, otherwise here. */}}
+    {{- if and .Params.figma_embed (not .Params.timeline) }}
+    {{- partial "cs-design-files.html" . }}
     {{- end }}
 
     {{ partial "cs-component-grid.html" . }}
@@ -315,7 +311,8 @@
       </figure>
     </div>
     {{- else }}
-    {{- if or .Params.component_system .Params.architecture_flow }}
+    {{- /* Authoring hint: never rendered on the production site. */}}
+    {{- if and (ne hugo.Environment "production") (or .Params.component_system .Params.architecture_flow) }}
     <div class="cs-container">
       <figure class="cs-editorial-image cs-editorial-image--wide" aria-hidden="true">
         <div class="cs-editorial-image__placeholder">
@@ -416,13 +413,16 @@
          iteration, or user journey map at 16:7 ratio. Documents how you got
          there and gives the timeline section visual context above it.
     */}}
-    {{- with $.Params.process_image }}
+    {{- if $.Params.process_image }}
     <div class="cs-container">
       <figure class="cs-editorial-image cs-editorial-image--wide" aria-label="{{ $.Params.process_image_alt | default $.Title }}">
-        <img src="{{ . }}" alt="{{ $.Params.process_image_alt | default $.Title }}" loading="lazy">
+        <img src="{{ $.Params.process_image }}" alt="{{ $.Params.process_image_alt | default $.Title }}" loading="lazy">
       </figure>
     </div>
-    {{- else }}
+    {{- else if $.Params.figma_embed }}
+    {{- partial "cs-design-files.html" $ }}
+    {{- else if ne hugo.Environment "production" }}
+    {{- /* Authoring hint: never rendered on the production site. */}}
     <div class="cs-container">
       <figure class="cs-editorial-image cs-editorial-image--wide" aria-hidden="true">
         <div class="cs-editorial-image__placeholder">

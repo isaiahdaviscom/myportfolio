@@ -9,6 +9,9 @@ role: "Campaign & Graphic Design"
 year: "2019"
 client: "Toms"
 featured_image: "/images/514/toms-cover.jpg"
+# Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).
+figma_embed: "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2Fr804fxozEWVHQ3uBm4JGpS%2Ftoms%3Ftype%3Ddesign%26node-id%3D0%253A1%26mode%3Ddesign%26t%3DBMGMXa6AX5sDviOc-1"
+figma_title: "TOMS design files in Figma"
 categories:
   - branding
 tags:
