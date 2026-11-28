@@ -68,7 +68,7 @@ html {
   --color-accent-border: #b7ccf5;
 
   /* Semantic */
-  --color-success: #059669;
+  --color-success: #047857; /* text on light surfaces 5.3:1 (#059669 was 3.7:1) */
   --color-success-soft: #ecfdf5;
   --color-warning: #d97706;
   --color-warning-soft: #fffbeb;
@@ -89,7 +89,7 @@ html {
 
   /* ── 2. TYPOGRAPHY ──────────────────────────────────────────────────────── */
   --font-sans:
-    'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto,
+    'Inter', 'Inter Fallback', system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto,
     'Helvetica Neue', arial, sans-serif;
   --font-serif: 'Georgia', 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', monospace;

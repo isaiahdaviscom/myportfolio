@@ -1,0 +1,18 @@
+# Facts for /engineering/. Every value here must be checkable in the repo or a CI run.
+# Lighthouse: copy from the `lighthouse-reports` artifact of the named run (median per page).
+facts:
+  - label: 'Runtime JavaScript dependencies'
+    value: '0'
+  - label: 'Component partials'
+    value: '40'
+  - label: 'Storybook stories'
+    value: '15'
+  - label: 'CI workflows'
+    value: '5'
+
+lighthouse:
+  version: ''
+  runs: 3
+  date: ''
+  run_url: ''
+  pages: []

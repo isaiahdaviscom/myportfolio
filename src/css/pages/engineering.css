@@ -1,0 +1,121 @@
+/*
+  ENGINEERING PAGE (/engineering/)
+  ============================================================
+  Hero with key facts, then long-form prose with tables.
+
+  Sections:
+    1. Layout
+    2. Facts strip
+    3. Tables
+*/
+
+@layer components {
+  /* -- 1. Layout ------------------------------------------------------------ */
+
+  /* .container sits in the content track of the site grid (layout/page.css), so the
+     body section joins that grid like .page-hero; the text column is capped for reading. */
+  .eng-body {
+    display: grid;
+    grid-template-columns: var(--grid-template);
+    padding-block: var(--space-10) var(--space-20);
+  }
+
+  .eng-container {
+    max-width: 60rem;
+  }
+
+  .eng-hero {
+    padding-block: var(--space-10) var(--space-8);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .eng-hero__title {
+    margin-top: var(--space-6);
+  }
+
+  .eng-hero__lede {
+    max-width: 62ch;
+    margin-top: var(--space-4);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  .eng-prose {
+    max-width: none;
+  }
+
+  .eng-prose h2 {
+    margin-top: var(--space-12);
+    scroll-margin-top: var(--space-20);
+  }
+
+  /* -- 2. Facts strip ------------------------------------------------------- */
+  .eng-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-8) 0 0;
+  }
+
+  .eng-facts__item {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .eng-facts__item dt {
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-widest);
+    color: var(--color-text-muted);
+  }
+
+  .eng-facts__item dd {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    line-height: 1.1;
+    color: var(--color-text-primary);
+  }
+
+  /* -- 3. Tables (prose markdown tables and the lab-results table) ---------- */
+  .eng-prose table,
+  .eng-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .eng-prose th,
+  .eng-prose td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .eng-prose thead th {
+    font-weight: var(--font-semibold);
+    color: var(--color-text-primary);
+    border-bottom-width: 2px;
+  }
+
+  .eng-table td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Wide tables scroll inside their own region on small screens. */
+  .eng-table-wrap,
+  .eng-prose table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .eng-table-wrap:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+}

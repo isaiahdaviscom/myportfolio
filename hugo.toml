@@ -74,12 +74,18 @@ theme = 'myPortfolio'
     noClasses   = false   # use CSS classes (chroma.css) instead of inline styles
 
 # Main navigation (plan 2.3, approved 2026-11-28): labels changed, URLs unchanged.
-# The avatar links home. Add Engineering (/engineering/) once that page exists.
+# The avatar links home.
 [[menus.main]]
 identifier = 'portfolio'
 name = 'Work'
 pageRef = '/portfolio'
 weight = 10
+
+[[menus.main]]
+identifier = 'engineering'
+name = 'Engineering'
+pageRef = '/engineering'
+weight = 15
 
 [[menus.main]]
 identifier = 'posts'
