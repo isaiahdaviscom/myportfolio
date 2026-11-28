@@ -1,33 +1,26 @@
-# Robots.txt for Development Environment
-# This file prevents search engines from crawling the development site
+# Robots.txt for NON-PRODUCTION deploys (develop, deploy previews, branch deploys)
+# Served as /robots.txt by scripts/build-pipeline.js on every non-production build.
+#
+# Every response on these deploys also carries `X-Robots-Tag: noindex` and a
+# noindex meta tag. Search engines are ALLOWED to crawl so they can read that
+# noindex and drop the pages: a `Disallow: /` would hide the noindex, and a
+# linked URL could still be listed in results without a description.
 
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: YandexBot
+User-agent: Applebot
+User-agent: Slurp
+Allow: /
+
+# Opt this content out of AI training that reuses the crawlers above.
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Disallow: /
+
+# Everyone else (AI crawlers, scrapers, social link-preview bots): blocked.
 User-agent: *
 Disallow: /
 
-# Block all major search engines specifically
-User-agent: Googlebot
-Disallow: /
-
-User-agent: Bingbot  
-Disallow: /
-
-User-agent: Slurp
-Disallow: /
-
-User-agent: DuckDuckBot
-Disallow: /
-
-User-agent: Baiduspider
-Disallow: /
-
-User-agent: YandexBot
-Disallow: /
-
-User-agent: facebookexternalhit
-Disallow: /
-
-User-agent: Twitterbot
-Disallow: /
-
-# No sitemap for development
-# Sitemap:
+# No sitemap for non-production deploys.
