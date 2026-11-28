@@ -82,7 +82,7 @@
     "@storybook/html": "^10.6.9",
     "@storybook/html-vite": "^10.6.9",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.10",
     "autoprefixer": "^10.7.0",
     "cssnano": "^7.0.7",
     "esbuild": "^0.28.2",
