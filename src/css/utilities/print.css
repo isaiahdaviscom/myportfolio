@@ -14,6 +14,11 @@
   .print-cv {
     display: none !important;
   }
+
+  /* The /resume/ page shows the same markup on screen (pages/resume.css). */
+  .print-cv.print-cv--screen {
+    display: block !important;
+  }
 }
 
 @media print {
@@ -144,6 +149,7 @@
   .print-cv__tagline {
     margin: 3pt 0 0;
     font-size: 11pt;
+    color: #333 !important; /* screen paragraph colors are too light on paper */
   }
 
   .print-cv__place {
@@ -223,6 +229,7 @@
 
   .print-cv__company {
     font-size: 10pt;
+    color: #333 !important;
   }
 
   .print-cv__muted,
@@ -270,5 +277,21 @@
 
   .print-cv__skillset dd {
     margin: 0;
+  }
+
+  .print-cv__certs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 9pt;
+    line-height: 1.6;
+  }
+
+  /* The /resume/ page prints exactly like the print CV. */
+  .print-cv--screen {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 }

@@ -8,13 +8,30 @@ can be read locally (or by Claude) without exporting a CSV.
 
 1. In Netlify, open **User settings → Applications → Personal access tokens** and
    create a token. Give it a description such as "feedback pull" and an expiry date.
-2. Store it for your Windows user, so new terminals pick it up:
+2. Store it for your Windows user in your own PowerShell window. This prompt hides
+   what you type and keeps the token out of your PowerShell history:
 
    ```powershell
-   [Environment]::SetEnvironmentVariable("NETLIFY_AUTH_TOKEN", "<paste token>", "User")
+   $t = Read-Host "Netlify token" -AsSecureString; [Environment]::SetEnvironmentVariable("NETLIFY_AUTH_TOKEN", [System.Net.NetworkCredential]::new("", $t).Password, "User"); Remove-Variable t
    ```
 
-   Then open a new terminal (or restart the app) so the variable is loaded.
+   Or use the GUI: Start → "environment variables" → **Edit environment variables
+   for your account** → **New…** under User variables.
+
+3. Restart every program that should see it: open new terminals, and restart the
+   Claude app (it reads environment variables only when it starts).
+
+4. Check that it's set, without printing it:
+
+   ```powershell
+   [bool][Environment]::GetEnvironmentVariable("NETLIFY_AUTH_TOKEN", "User")
+   ```
+
+Never paste the token into a chat, issue or commit. If it ends up anywhere like
+that, revoke it in Netlify and create a new one.
+
+To remove it later: revoke it in Netlify, then
+`[Environment]::SetEnvironmentVariable("NETLIFY_AUTH_TOKEN", $null, "User")`.
 
 Netlify personal access tokens can do anything your account can, so keep this one
 off shared machines and give it an expiry. The script only reads: it never changes,
@@ -42,6 +59,18 @@ private/feedback/
 ```
 
 A screenshot that fails to download is retried on the next run.
+
+## Troubleshooting
+
+- **`npm.ps1 cannot be loaded … not digitally signed`**: PowerShell's execution
+  policy blocks npm's PowerShell wrapper. Run `npm.cmd run feedback:pull` or
+  `node scripts/feedback-pull.js` instead. Optionally, allow local scripts for your
+  user only: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- **`needs a Netlify personal access token`**: the variable isn't visible to that
+  program. Restart it (terminal or Claude app) after setting the variable, and check
+  it with the command in step 4.
+- **`Netlify refused the token (401)`**: the token was revoked, expired or mistyped.
+  Create a new one and set it again.
 
 ## Where submissions come from
 

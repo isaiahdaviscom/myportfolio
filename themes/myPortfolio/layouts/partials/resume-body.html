@@ -1,0 +1,125 @@
+{{- /*
+  Résumé body — one markup for both résumé surfaces
+  ==================================================
+  • partials/print-cv.html wraps it in .print-cv (hidden on screen, the whole
+    printout on the portfolio overview and About pages).
+  • layouts/resume/single.html wraps it in .print-cv.print-cv--screen (the
+    visible /resume/ page; prints the same way).
+
+  Personal facts : data/resume.yaml (name, title, summary, certificates…)
+  Experience     : content/portfolio/*.md with a role, newest first:
+                     employment            -> "Experience"
+                     freelance             -> "Freelance · Isaiah Davis Designs, LLC"
+                     academic/conceptual/personal are left out (not work history)
+  Skills         : content/about.md front matter (skills)
+  Links always point at production (resume.yaml website), so a résumé printed
+  from develop or a deploy preview never hands out a non-public URL.
+*/ -}}
+{{- $r := site.Data.resume -}}
+{{- $about := site.GetPage "/about" -}}
+{{- $site := $r.website | default site.BaseURL | strings.TrimSuffix "/" -}}
+{{- $host := $site | replaceRE "^https?://(www\\.)?" "" -}}
+
+{{- $work := where site.RegularPages "Section" "portfolio" -}}
+{{- $work = where $work "Params.role" "ne" nil -}}
+{{- $employment := where $work "Params.engagement_type" "employment" -}}
+{{- $freelance := where $work "Params.engagement_type" "freelance" -}}
+
+<header class="print-cv__header">
+  <img class="print-cv__avatar" src="/images/profile-branded.png" alt="" width="72" height="72">
+  <div class="print-cv__identity">
+    <h1 class="print-cv__name" id="resume-name">{{ $r.name }}</h1>
+    <p class="print-cv__tagline">{{ $r.jobTitle }}</p>
+    <p class="print-cv__place">{{ $r.location.city }}, {{ $r.location.region }} &middot; {{ $r.workMode }}</p>
+  </div>
+  <ul class="print-cv__contact">
+    <li><a href="{{ $site }}/">{{ $host }}</a></li>
+    <li><a href="{{ $r.linkedin }}">{{ $r.linkedin | replaceRE "^https?://(www\\.)?" "" | strings.TrimSuffix "/" }}</a></li>
+    <li><a href="{{ $r.github }}">{{ $r.github | replaceRE "^https?://(www\\.)?" "" }}</a></li>
+    <li><a href="mailto:{{ $r.email }}">{{ $r.email }}</a></li>
+  </ul>
+</header>
+
+<section class="print-cv__section">
+  <h2 class="print-cv__section-title">Summary</h2>
+  <p class="print-cv__about">{{ $r.summary }}</p>
+</section>
+
+{{- define "partials/resume-entries.html" }}
+{{- $site := .site }}
+{{- $host := .host }}
+<ol class="print-cv__list">
+  {{- range sort .pages "Params.start_date" "desc" }}
+  {{- $when := partial "resume-dates.html" . }}
+  <li class="print-cv__entry">
+    <div class="print-cv__entry-icon" aria-hidden="true">{{ substr .Title 0 1 }}</div>
+    <div class="print-cv__entry-body">
+      <h3 class="print-cv__job-title">{{ .Params.role }}</h3>
+      <p class="print-cv__company">
+        {{- .Title -}}
+        {{- with .Params.employment_type }}<span class="print-cv__muted"> &middot; {{ . }}</span>{{ end -}}
+      </p>
+      {{- with $when.range }}
+      <p class="print-cv__dates">{{ . }}{{ with $when.duration }} &middot; {{ . }}{{ end }}</p>
+      {{- end }}
+      {{- with .Params.location }}<p class="print-cv__location">{{ . }}</p>{{ end }}
+      {{- with .Params.description }}<p class="print-cv__summary">{{ . }}</p>{{ end }}
+      {{- $skills := .Params.skills | default .Params.technologies | default .Params.tags }}
+      {{- with $skills }}
+      <p class="print-cv__skills"><strong>Skills:</strong> {{ delimit (first 6 .) " &middot; " | safeHTML }}</p>
+      {{- end }}
+      {{- $caseStudy := printf "%s%s" $site .RelPermalink }}
+      <p class="print-cv__link">Case study: <a href="{{ $caseStudy }}">{{ $caseStudy | replaceRE "^https?://(www\\.)?" "" }}</a></p>
+      {{- /* The live site, when the project has one of its own (not this portfolio). */}}
+      {{- with .Params.project_url }}
+      {{- $live := . | replaceRE "^https?://(www\\.)?" "" | strings.TrimSuffix "/" }}
+      {{- if not (strings.HasPrefix $live $host) }}
+      <p class="print-cv__link">Live site: <a href="{{ . }}">{{ $live }}</a></p>
+      {{- end }}
+      {{- end }}
+    </div>
+  </li>
+  {{- end }}
+</ol>
+{{- end }}
+
+{{- with $employment }}
+<section class="print-cv__section">
+  <h2 class="print-cv__section-title">Experience</h2>
+  {{ partial "resume-entries.html" (dict "pages" . "site" $site "host" $host) }}
+</section>
+{{- end }}
+
+{{- with $freelance }}
+<section class="print-cv__section">
+  <h2 class="print-cv__section-title">Freelance <span class="print-cv__muted">&middot; Isaiah Davis Designs, LLC</span></h2>
+  {{ partial "resume-entries.html" (dict "pages" . "site" $site "host" $host) }}
+</section>
+{{- end }}
+
+{{- with $about }}
+{{- with .Params.skills }}
+<section class="print-cv__section">
+  <h2 class="print-cv__section-title">Core skills</h2>
+  <dl class="print-cv__skillset">
+    {{- range $group, $items := . }}
+    <div>
+      <dt>{{ $group | title }}</dt>
+      <dd>{{ delimit $items " &middot; " | safeHTML }}</dd>
+    </div>
+    {{- end }}
+  </dl>
+</section>
+{{- end }}
+{{- end }}
+
+{{- with $r.certificates }}
+<section class="print-cv__section">
+  <h2 class="print-cv__section-title">Certificates</h2>
+  <ul class="print-cv__certs">
+    {{- range . }}
+    <li><strong>{{ .name }}</strong>{{ with .issuer }} <span class="print-cv__muted">&middot; {{ . }}</span>{{ end }}</li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

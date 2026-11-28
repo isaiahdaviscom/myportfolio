@@ -1,0 +1,30 @@
+{{/*
+  Résumé page (/resume/)
+  ──────────────────────────────────────────────────────────────────────────────
+  The same markup as the print CV (partials/resume-body.html), shown on screen.
+  .print-cv keeps the print styles; .print-cv--screen makes it visible and styles
+  it for the screen (pages/resume.css). The toolbar above it never prints.
+*/}}
+{{ define "main" }}
+<div class="resume-toolbar" role="region" aria-label="Résumé actions">
+  {{ partial "breadcrumb.html" . }}
+  <div class="resume-toolbar__actions">
+    <button type="button" class="btn-primary resume-toolbar__print" data-resume-print>
+      Print or save as PDF
+    </button>
+    <a class="btn-secondary" href="{{ site.Data.resume.linkedin }}" rel="noopener">LinkedIn profile</a>
+  </div>
+  <p class="resume-toolbar__note">
+    {{- with .Lastmod }}{{ if not .IsZero }}Updated {{ .Format "January 2006" }}. {{ end }}{{ end -}}
+    Case-study links go to isaiahdavis.com.
+  </p>
+</div>
+
+<article class="print-cv print-cv--screen" aria-labelledby="resume-name">
+  {{ partial "resume-body.html" . }}
+</article>
+
+<script>
+  document.querySelector('[data-resume-print]')?.addEventListener('click', () => window.print());
+</script>
+{{ end }}
