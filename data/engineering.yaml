@@ -1,0 +1,63 @@
+# Facts for /engineering/. Every value here must be checkable in the repo or a CI run.
+# Lighthouse: copy from the `lighthouse-reports` artifact of the named run (median per page).
+facts:
+  - label: 'Runtime JavaScript dependencies'
+    value: '0'
+  - label: 'Component partials'
+    value: '40'
+  - label: 'Storybook stories'
+    value: '15'
+  - label: 'CI workflows'
+    value: '5'
+
+lighthouse:
+  version: '12.6.1'
+  runs: 3
+  date: '28 November 2026'
+  run_url: 'https://github.com/isaiahdaviscom/myportfolio/actions/runs/46185726613'
+  pages:
+    - {
+        path: '/',
+        performance: 83,
+        accessibility: 100,
+        best_practices: 96,
+        seo: 100,
+        lcp: '4.5 s',
+        cls: '0.00'
+      }
+    - {
+        path: '/portfolio/',
+        performance: 77,
+        accessibility: 100,
+        best_practices: 96,
+        seo: 100,
+        lcp: '5.3 s',
+        cls: '0.03'
+      }
+    - {
+        path: '/portfolio/sandc/',
+        performance: 83,
+        accessibility: 100,
+        best_practices: 100,
+        seo: 100,
+        lcp: '4.5 s',
+        cls: '0.00'
+      }
+    - {
+        path: '/resume/',
+        performance: 89,
+        accessibility: 100,
+        best_practices: 100,
+        seo: 100,
+        lcp: '3.6 s',
+        cls: '0.00'
+      }
+    - {
+        path: '/contact/',
+        performance: 87,
+        accessibility: 100,
+        best_practices: 96,
+        seo: 100,
+        lcp: '3.8 s',
+        cls: '0.00'
+      }

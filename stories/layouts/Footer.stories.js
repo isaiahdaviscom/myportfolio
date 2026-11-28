@@ -47,7 +47,7 @@ function socialLinks() {
         <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
       </svg>
     </a>
-    <a href="mailto:isaiah@isaiahdavis.com" aria-label="Email me" class="site-footer__social-link">
+    <a href="mailto:isaiah.davisx@gmail.com" aria-label="Email me" class="site-footer__social-link">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
@@ -98,18 +98,21 @@ function renderFooter(args) {
               </p>
             </div>
             ${availHtml}
-            <nav aria-label="Social links" class="site-footer__social-nav">
+            <nav aria-label="Social profiles (footer)" class="site-footer__social-nav">
               ${socialLinks()}
             </nav>
           </div>
           <div>
             <h2 class="site-footer__col-heading">Navigate</h2>
             <ul class="site-footer__nav-list">
-              <li><a href="/"           class="footer-nav-link">Home</a></li>
-              <li><a href="/portfolio/" class="footer-nav-link">Portfolio</a></li>
-              <li><a href="/posts/"     class="footer-nav-link">Blog</a></li>
+              <li><a href="/portfolio/" class="footer-nav-link">Work</a></li>
+              <li><a href="/engineering/" class="footer-nav-link">Engineering</a></li>
+              <li><a href="/posts/"     class="footer-nav-link">Writing</a></li>
               <li><a href="/about/"     class="footer-nav-link">About</a></li>
+              <li><a href="/resume/"    class="footer-nav-link">Résumé</a></li>
               <li><a href="/contact/"   class="footer-nav-link">Contact</a></li>
+              <li><a href="/portfolio/isaiahdavisdesigns/" class="footer-nav-link">Freelance: Isaiah Davis Designs</a></li>
+              <li><a href="/links/"     class="footer-nav-link">Links</a></li>
             </ul>
           </div>
           <div>

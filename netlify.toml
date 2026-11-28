@@ -1,6 +1,19 @@
 [build]
   command = "npm run build:prod"
   publish = "public"
+  # Free plan: every production deploy costs credits (15 of 300/month), and the
+  # develop site is its own project whose production branch is `develop`.
+  # Skip the build when a push changes nothing that affects the site (docs, CI
+  # config, README…). Exit 0 = skip, exit 1 = build. Manual redeploys of the same
+  # commit (or a first build with no cache) always build.
+  # To skip a build that would otherwise run, put [skip netlify] in the commit message.
+  ignore = """
+    if [ -z "$CACHED_COMMIT_REF" ] || [ "$CACHED_COMMIT_REF" = "$COMMIT_REF" ]; then exit 1; fi
+    git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- \
+      content data layouts themes static src assets i18n archetypes stories .storybook scripts \
+      hugo.toml config.development.toml config.production.toml netlify.toml \
+      package.json package-lock.json postcss.config.js tailwind.config.js purgecss.config.js
+  """
 
 [build.environment]
   HUGO_VERSION = "0.132.2"
@@ -23,9 +36,11 @@
   [context.develop.environment]
     HUGO_ENV = "development"
     NODE_ENV = "development"
-    HUGO_BASEURL = "https://myportfolio-develop.netlify.app"
+    HUGO_BASEURL = "https://develop--isaiahdavis.netlify.app"
     ROBOTS_DISALLOW = "true"
-    HUGO_PARAMS_STORYBOOKBASEURL = "https://myportfolio-develop.netlify.app/storybook"
+    # Relative: the develop build includes Storybook, so this works on whichever
+    # host serves the develop site.
+    HUGO_PARAMS_STORYBOOKBASEURL = "/storybook"
 
 # Production environment (master branch)
 [context.production]
@@ -40,6 +55,8 @@
   [context.deploy-preview.environment]
     HUGO_ENV = "preview"
     NODE_ENV = "development"
+    # Previews don't build Storybook; the dev toolbar links to the develop deploy's copy.
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
 
 # Branch deploys (any other branch)
 [context.branch-deploy]
@@ -47,6 +64,8 @@
   [context.branch-deploy.environment]
     HUGO_ENV = "staging"
     NODE_ENV = "development"
+    # Other branches don't build Storybook; link to the develop deploy's copy.
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
 
 [build.processing]
   skip_processing = ["node_modules/**"]
@@ -55,6 +74,29 @@
 #   production      -> scripts/build-pipeline.js copies static/robots-prod.txt to /robots.txt
 #   everything else -> scripts/build-pipeline.js copies static/robots-dev.txt to /robots.txt
 # (Netlify redirect/header rules do not support a `Context` condition.)
+
+# Legacy portfolio URLs (the 2023 Vite/React site used /projects/<slug>):
+# keep old links, résumés and search results working.
+[[redirects]]
+  from = "/projects/lilac"
+  to = "/portfolio/loveislikeacandle/"
+  status = 301
+[[redirects]]
+  from = "/projects/macncheese"
+  to = "/portfolio/macncheesebar/"
+  status = 301
+[[redirects]]
+  from = "/projects/portfolio"
+  to = "/portfolio/isaiahdavisdesigns/"
+  status = 301
+[[redirects]]
+  from = "/projects/:slug"
+  to = "/portfolio/:slug/"
+  status = 301
+[[redirects]]
+  from = "/projects"
+  to = "/portfolio/"
+  status = 301
 
 [[redirects]]
   from = "/admin/*"
@@ -77,7 +119,7 @@
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://identity.netlify.com https://cdn.acsbapp.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://identity.netlify.com https://api.netlify.com https://cdn.acsbapp.com; frame-src https://www.googletagmanager.com https://www.figma.com https://figma.com https://embed.figma.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.netlify.com; upgrade-insecure-requests;"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://identity.netlify.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://identity.netlify.com https://api.netlify.com; frame-src https://www.googletagmanager.com https://www.figma.com https://figma.com https://embed.figma.com; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.netlify.com; upgrade-insecure-requests;"
 
 # Private job-tailored pages (content/for/): never index, archive or cache publicly.
 [[headers]]

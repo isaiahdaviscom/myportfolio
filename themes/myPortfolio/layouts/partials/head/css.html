@@ -1,3 +1,8 @@
+{{- /* Preload the two Inter files the first screen uses (body text, headings) so they
+       arrive before first paint; with the metric-matched Inter Fallback this keeps
+       the font swap from shifting the layout. */}}
+<link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 {{- with resources.Get "css/main.css" }} {{- if eq hugo.Environment "development" }}
 <link rel="stylesheet" href="{{ .RelPermalink }}?v={{ now.Unix }}" />
 {{- else }} {{- with . | minify | fingerprint }}

@@ -1,34 +1,27 @@
-{{/* Recursive menu walker for Hugo navigation menus. */}}
-<!-- Note: This Hugo template generates valid li elements within ul context -->
-{{- $page := .page }} {{- range .menuEntries }} {{- $isPortfolioSection := and (eq .Identifier "portfolio") (or
-$page.IsSection (eq $page.Section "portfolio")) }} {{- $isCurrent := or ($page.IsMenuCurrent .Menu .)
-$isPortfolioSection }} {{- $isAncestor := and (not $isCurrent) ($page.HasMenuCurrent .Menu .) }} {{- $name := .Name }}
-{{- with .Identifier }}{{- with T . }}{{- $name = . }}{{- end }}{{- end }}
-<li>
-  <a
-    href="{{ .URL }}"
-    {{-
-    if
-    $isCurrent
-    }}
-    class="active font-bold"
-    aria-current="page"
-    {{-
-    else
-    if
-    $isAncestor
-    }}
-    class="ancestor"
-    aria-current="true"
-    {{-
-    end
-    }}
-    >{{ $name }}</a
-  >
-  {{- with .Children }}
-  <ul>
-    {{ partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
-  </ul>
-  {{- end }}
-</li>
+{{- /*
+  Recursive menu walker for Hugo navigation menus.
+  Classes: .active (current page), .ancestor (current section),
+           .inline-menu__cta (entries with params.cta, e.g. Contact as a button).
+  Work (identifier "portfolio") stays current on every case-study page.
+*/ -}}
+{{- $page := .page }}
+{{- range .menuEntries }}
+  {{- $isPortfolioSection := and (eq .Identifier "portfolio") (eq $page.Section "portfolio") }}
+  {{- $isCurrent := or ($page.IsMenuCurrent .Menu .) $isPortfolioSection }}
+  {{- $isAncestor := and (not $isCurrent) ($page.HasMenuCurrent .Menu .) }}
+  {{- $classes := slice }}
+  {{- if $isCurrent }}{{ $classes = $classes | append "active" }}{{ else if $isAncestor }}{{ $classes = $classes | append "ancestor" }}{{ end }}
+  {{- if .Params.cta }}{{ $classes = $classes | append "inline-menu__cta" }}{{ end }}
+  <li>
+    <a href="{{ .URL }}"
+      {{- with $classes }} class="{{ delimit . " " }}"{{ end }}
+      {{- if $isCurrent }} aria-current="page"{{ else if $isAncestor }} aria-current="true"{{ end }}>
+      {{- .Name -}}
+    </a>
+    {{- with .Children }}
+    <ul>
+      {{ partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
+    </ul>
+    {{- end }}
+  </li>
 {{- end }}

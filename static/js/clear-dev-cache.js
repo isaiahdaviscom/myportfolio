@@ -33,4 +33,4 @@ console.log('✅ Cleared sessionStorage');
 
 // Force reload without cache
 console.log('🔄 Force reloading page...');
-window.location.reload(true);
+window.location.reload(); // forceGet (reload(true)) is non-standard; caches were cleared above

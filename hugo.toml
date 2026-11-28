@@ -8,7 +8,7 @@ theme = 'myPortfolio'
   description = "Isaiah Davis is a Chicago-based Frontend Developer building fast, accessible, design-system-driven websites. Open to full-time, contract and freelance work; remote-friendly."
   homeTitle = "Isaiah Davis | Frontend Developer in Chicago"
   storybookBaseURL = ""
-  keywords = ["Isaiah Davis", "frontend developer", "UI engineer", "Chicago", "design systems", "web accessibility", "web performance", "freelance web developer", "portfolio"]
+  keywords = ["Isaiah Davis", "frontend developer", "Chicago", "design systems", "web accessibility", "web performance", "freelance web developer", "portfolio"]
   logo = "images/logo.png"
   favicon = "images/favicon.ico"
   theme = "system"
@@ -73,28 +73,42 @@ theme = 'myPortfolio'
     guessSyntax = true    # auto-detect language when not specified
     noClasses   = false   # use CSS classes (chroma.css) instead of inline styles
 
+# Main navigation (plan 2.3, approved 2026-11-28): labels changed, URLs unchanged.
+# The avatar links home.
 [[menus.main]]
-# myportfolio\themes\myPortfolio\layouts\_default\home.html
-name = 'Home'
-pageRef = '/'
+identifier = 'portfolio'
+name = 'Work'
+pageRef = '/portfolio'
 weight = 10
 
 [[menus.main]]
-name = 'Portfolio'
-pageRef = '/portfolio'
+identifier = 'engineering'
+name = 'Engineering'
+pageRef = '/engineering'
 weight = 15
 
 [[menus.main]]
-name = 'Blog'
+identifier = 'posts'
+name = 'Writing'
 pageRef = '/posts'
 weight = 20
 
 [[menus.main]]
+identifier = 'about'
 name = 'About'
 pageRef = '/about'
 weight = 30
 
 [[menus.main]]
+identifier = 'resume'
+name = 'Résumé'
+pageRef = '/resume'
+weight = 40
+
+[[menus.main]]
+identifier = 'contact'
 name = 'Contact'
 pageRef = '/contact'
-weight = 40
+weight = 50
+  [menus.main.params]
+  cta = true

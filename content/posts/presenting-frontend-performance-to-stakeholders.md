@@ -3,7 +3,7 @@ title: "How to Present Frontend Performance Work to People Who Don't Write Code"
 description: "Technical wins disappear in a vacuum. Here's the stakeholder communication framework I use to make performance improvements visible, credible, and decision-ready — without turning every update into a lecture."
 date: 2026-03-05T09:00:00-06:00
 lastmod: 2026-03-05T09:00:00-06:00
-draft: false
+draft: true
 tags:
   - performance
   - communication

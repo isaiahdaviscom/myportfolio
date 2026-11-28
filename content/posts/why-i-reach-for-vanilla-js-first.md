@@ -14,9 +14,8 @@ categories:
   - engineering
 ---
 
-I've shipped production JavaScript in vanilla ES modules, TypeScript, and Node.js. I've
-built a zero-dependency component library that survived four years of enterprise use without a
-single breaking dependency update.
+I've shipped production JavaScript as vanilla ES modules and jQuery, and this portfolio runs with
+zero runtime JavaScript dependencies.
 
 The "vanilla vs. framework" debate is usually conducted as religion. I find it more useful to treat
 it as an engineering decision with a small number of inputs.
@@ -63,7 +62,7 @@ a problem the framework solved and you'll solve worse.
 **3. Are there security, compliance, or dependency constraints that would require review of every
 npm package added to the project?**
 
-If yes: vanilla. This was the constraint at S&C Electric, and it wasn't unusual — enterprise IT
+If yes: vanilla. This constraint isn't unusual — enterprise IT
 environments, government contracting, healthcare compliance, financial services. When every
 dependency is a security ticket, the lightest possible dependency surface is the correct
 architectural choice. The framework decision isn't a technical choice there; it's a procurement
@@ -113,15 +112,15 @@ For others, the ecosystem tool is genuinely better than what you'd build.
 
 ## The Component Library I'm Actually Proud Of
 
-The zero-dependency component library I built for S&C Electric used:
+This site is the example I can show you. Its component system uses:
 
-- CSS custom properties for all visual state (open/closed, active/inactive, theme tokens)
-- Vanilla ES modules — one file per component, no bundler required in isolation
-- `MutationObserver` for dynamic content accommodation
-- Native `<dialog>` for modal focus trapping (with polyfill for the one browser that needed it)
+- CSS custom properties for visual state and theme tokens
+- Hugo partials for markup, one per component
+- Vanilla JavaScript bundled with esbuild, and zero runtime dependencies
+- Storybook stories documenting the components
 
-It's still in production. Four years later. No dependency update has ever broken it. No framework
-migration has forced a rewrite. The team has extended it with zero framework knowledge required.
+There is no framework to upgrade and no runtime dependency that can break it. Anyone who knows
+HTML, CSS and JavaScript can extend it.
 
 That's not a proof that vanilla is always better. It's a proof that vanilla can produce a durable,
 maintainable outcome when the context fits. The context fit here because the constraints demanded

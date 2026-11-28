@@ -1,0 +1,79 @@
+{{/*
+  Engineering page (/engineering/)
+  ──────────────────────────────────────────────────────────────────────────────
+  How this site is built and checked. Prose: content/engineering.md.
+  Lab results: data/engineering.yaml (copied from a named CI run, never typed in
+  by hand from memory). Every claim on the page links to a file or a CI run.
+*/}}
+{{ define "main" }}
+{{- $e := site.Data.engineering -}}
+<section class="page-hero eng-hero">
+  <div class="container eng-container">
+    {{ partial "breadcrumb.html" . }}
+    <h1 class="page-h1 eng-hero__title">{{ .Params.heading | default .Title }}</h1>
+    {{- with .Description }}<p class="eng-hero__lede">{{ . }}</p>{{ end }}
+    {{- with $e.facts }}
+    <dl class="eng-facts">
+      {{- range . }}
+      <div class="eng-facts__item">
+        <dt>{{ .label }}</dt>
+        <dd>{{ .value }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+    {{- end }}
+  </div>
+</section>
+
+<section class="eng-body">
+  <div class="container eng-container">
+    <article class="prose eng-prose">
+      {{ .Content }}
+
+      {{- if $e.lighthouse.pages }}{{ with $e.lighthouse }}
+      <h2 id="lab-results">Latest lab results</h2>
+      <p>
+        Lighthouse {{ .version }}, simulated mobile, median of {{ .runs }} runs per page,
+        from <a href="{{ .run_url }}">CI run on {{ .date }}</a> (reports kept as a build artifact).
+        Lab data, not field data from real visitors.
+      </p>
+      <div class="eng-table-wrap" role="region" aria-label="Lighthouse results" tabindex="0">
+        <table class="eng-table">
+          <thead>
+            <tr>
+              <th scope="col">Page</th>
+              <th scope="col">Performance</th>
+              <th scope="col">Accessibility</th>
+              <th scope="col">Best practices</th>
+              <th scope="col">SEO</th>
+              <th scope="col">LCP</th>
+              <th scope="col">CLS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{- range .pages }}
+            <tr>
+              <th scope="row"><a href="{{ .path }}">{{ .path }}</a></th>
+              <td>{{ .performance }}</td>
+              <td>{{ .accessibility }}</td>
+              <td>{{ .best_practices }}</td>
+              <td>{{ .seo }}</td>
+              <td>{{ .lcp }}</td>
+              <td>{{ .cls }}</td>
+            </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+      {{- end }}{{ end }}
+
+      {{ with .Params.limitations }}
+      <h2 id="limitations">Known limitations</h2>
+      <ul>
+        {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ul>
+      {{ end }}
+    </article>
+  </div>
+</section>
+{{ end }}

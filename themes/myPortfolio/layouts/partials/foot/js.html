@@ -573,7 +573,7 @@
           const isOpen = siteHeader.classList.toggle('nav-open');
           navToggle.setAttribute('aria-expanded', String(isOpen));
           navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-          mobileNav.setAttribute('aria-hidden', String(!isOpen));
+          mobileNav.setAttribute('aria-hidden', String(!isOpen)); mobileNav.inert = !isOpen;
         });
 
         // Close on Escape key
@@ -582,7 +582,7 @@
             siteHeader.classList.remove('nav-open');
             navToggle.setAttribute('aria-expanded', 'false');
             navToggle.setAttribute('aria-label', 'Open navigation menu');
-            mobileNav.setAttribute('aria-hidden', 'true');
+            mobileNav.setAttribute('aria-hidden', 'true'); mobileNav.inert = true;
             navToggle.focus();
           }
         });
@@ -593,7 +593,7 @@
             siteHeader.classList.remove('nav-open');
             navToggle.setAttribute('aria-expanded', 'false');
             navToggle.setAttribute('aria-label', 'Open navigation menu');
-            mobileNav.setAttribute('aria-hidden', 'true');
+            mobileNav.setAttribute('aria-hidden', 'true'); mobileNav.inert = true;
           });
         });
 
@@ -604,7 +604,7 @@
             siteHeader.classList.remove('nav-open');
             navToggle.setAttribute('aria-expanded', 'false');
             navToggle.setAttribute('aria-label', 'Open navigation menu');
-            mobileNav.setAttribute('aria-hidden', 'true');
+            mobileNav.setAttribute('aria-hidden', 'true'); mobileNav.inert = true;
           }
         });
       }

@@ -6,8 +6,8 @@
 
   Sources:  all pages in the "portfolio" section
   Excludes: the current page
-  Order:    by .Weight (same as portfolio index), then shuffled
-            so repeat visits feel fresh
+  Order:    by .Weight (same as the portfolio index)
+  Markup:   the portfolio index's .pf-card, so both grids look the same.
   Usage:    {{ partial "related-projects.html" . }}
 */}}
 
@@ -17,44 +17,43 @@
 {{- $picks      := first 3 ($others.ByWeight) }}
 
 {{- if $picks }}
-<aside class="related-projects">
+<aside class="related-projects" aria-labelledby="cs-related-title">
   <div class="cs-related__header">
     <div>
       <p class="cs-related__label">More Work</p>
-      <h2 class="cs-related__title">Keep Exploring</h2>
+      <h2 class="cs-related__title" id="cs-related-title">Keep Exploring</h2>
     </div>
     <a href="/portfolio/" class="cs-related__link">
-      View All
+      View all work
       <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
       </svg>
     </a>
   </div>
 
-  <ul class="related-projects__grid" role="list">
+  <ul class="pf-card-grid related-projects__grid" role="list">
     {{- range $picks }}
+    {{- $project := . }}
+    {{- $image := $project.Params.featured_image | default $project.Params.cover }}
+    {{- $when := partial "resume-dates.html" $project }}
     <li>
-      <a href="{{ .RelPermalink }}" class="card related-projects__card" aria-label="View {{ .Title }}">
-        {{- with .Params.cover }}
-        <picture>
-          <img
-            src="{{ . }}"
-            alt="{{ $.Title }} cover"
-            width="600"
-            height="600"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-        {{- end }}
-        <div class="card-img-overlay">
-          {{- with partial "engagement-eyebrow.html" . }}
-          <p class="related-projects__role">{{ . }}</p>
+      <a href="{{ $project.RelPermalink }}" class="pf-card">
+        <div class="pf-card__image">
+          {{- with $image }}
+          <img src="{{ . }}" alt="" class="pf-card__img" width="514" height="385" loading="lazy" decoding="async">
+          {{- else }}
+          <div class="pf-card__fallback">
+            <span class="pf-card__fallback-letter">{{ substr $project.Title 0 1 }}</span>
+          </div>
           {{- end }}
-          <h3 class="related-projects__title">{{ .Title }}</h3>
-          {{- with .Params.dates }}
-          <p class="related-projects__dates">{{ . }}</p>
-          {{- end }}
+          <div class="pf-card__body">
+            <div class="pf-card__chips">
+              {{- with (partial "engagement-label.html" $project) }}<span class="pf-chip pf-chip--sm pf-chip--muted">{{ . }}</span>{{- end }}
+              {{- with $project.Params.role }}<span class="pf-chip pf-chip--sm">{{ . }}</span>{{- end }}
+            </div>
+            <h3 class="pf-card__title">{{ $project.Title }}</h3>
+            {{- with $when.range }}<p class="pf-card__dates">{{ . }}</p>{{- end }}
+          </div>
         </div>
       </a>
     </li>

@@ -1,0 +1,16 @@
+{{- /*
+  Design files — the project's Figma file, from the legacy portfolio.
+  Wraps cs-figma-embed.html (collapsed <details>; the iframe src is only set
+  when a visitor opens it, so Figma's ~400 kB embed never loads on page view).
+  Input: the page. Renders nothing without .Params.figma_embed.
+*/ -}}
+{{- with .Params.figma_embed }}
+<section class="cs-section cs-design-files" aria-labelledby="cs-prototype-heading">
+  <div class="cs-container">
+    <span class="cs-section__eyebrow">Design files</span>
+    <h2 class="cs-section__heading" id="cs-prototype-heading">From the Figma file</h2>
+    <p class="cs-design-files__note">Open to load the original Figma file. It loads only when opened, so it doesn't slow down this page.</p>
+  </div>
+  {{- partial "cs-figma-embed.html" $ }}
+</section>
+{{- end }}

@@ -11,6 +11,9 @@ year: "2021"
 client: "Isaiah Davis Designs, LLC"
 project_url: "https://isaiahdavis.com"
 featured_image: "/images/514/isaiahdavis-cover.jpg"
+# Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).
+figma_embed: "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2F1PYP1ndtRDptWy2nSuNlr3%2Fisaiahdavis.com%3Ftype%3Ddesign%26mode%3Ddesign%26t%3DlVTeuBD17YdTRk9R-1"
+figma_title: "Isaiah Davis Designs design files in Figma"
 categories:
   - web-design
 tags:

@@ -15,7 +15,9 @@ location:
   latitude: 41.8781
   longitude: -87.6298
 workMode: 'Remote-friendly'
-email: 'isaiah@isaiahdavis.com'
+# Production address: the print CV links here, never to the develop or preview host it was printed from.
+website: 'https://isaiahdavis.com'
+email: 'isaiah.davisx@gmail.com'
 linkedin: 'https://www.linkedin.com/in/isaiahdavis/'
 github: 'https://github.com/isaiahdaviscom'
 
@@ -30,6 +32,13 @@ summary: >-
   engineering. Certificates: Google Project Management (Coursera) and Google Tag Manager
   (LinkedIn Learning).
 
+# Shown on the résumé. Confirmed from the owner's LinkedIn (2026-11-27).
+certificates:
+  - name: 'Google Project Management Certificate'
+    issuer: 'Coursera'
+  - name: 'Google Tag Manager Certificate'
+    issuer: 'LinkedIn Learning'
+
 services:
   - 'Frontend development'
   - 'Design systems'
@@ -42,7 +51,6 @@ knowsAbout:
   - 'Design systems'
   - 'Accessibility'
   - 'Web performance'
-  - 'TypeScript'
   - 'JavaScript'
   - 'HTML5'
   - 'CSS'

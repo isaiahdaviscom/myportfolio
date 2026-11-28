@@ -18,25 +18,28 @@ export default {
     },
     activePage: {
       control: { type: 'select' },
-      options: ['home', 'portfolio', 'about', 'contact'],
+      options: ['none', 'portfolio', 'engineering', 'posts', 'about', 'resume', 'contact'],
       description: 'Active page — sets aria-current + .active class on nav link'
     }
   }
 };
 
 const NAV = [
-  { href: '/', label: 'Home', id: 'home' },
-  { href: '/portfolio/', label: 'Portfolio', id: 'portfolio' },
+  { href: '/portfolio/', label: 'Work', id: 'portfolio' },
+  { href: '/engineering/', label: 'Engineering', id: 'engineering' },
+  { href: '/posts/', label: 'Writing', id: 'posts' },
   { href: '/about/', label: 'About', id: 'about' },
-  { href: '/contact/', label: 'Contact', id: 'contact' }
+  { href: '/resume/', label: 'Résumé', id: 'resume' },
+  { href: '/contact/', label: 'Contact', id: 'contact', cta: true }
 ];
 
 function renderHeader(args) {
   const ringMod = args.available ? 'stories-ring--available' : 'stories-ring--away';
   const dotMod = args.available ? 'stories-dot--open' : 'stories-dot--closed';
-  const navHtml = NAV.map(({ href, label, id }) => {
+  const navHtml = NAV.map(({ href, label, id, cta }) => {
     const active = id === args.activePage;
-    return `<li><a href="${href}" class="${active ? 'active' : ''}" ${active ? 'aria-current="page"' : ''}>${label}</a></li>`;
+    const classes = [active && 'active', cta && 'inline-menu__cta'].filter(Boolean).join(' ');
+    return `<li><a href="${href}" class="${classes}" ${active ? 'aria-current="page"' : ''}>${label}</a></li>`;
   }).join('');
 
   return `
@@ -60,7 +63,7 @@ function renderHeader(args) {
             <ul>${navHtml}</ul>
           </nav>
         </div>
-        <nav aria-label="Social links" class="site-header__social">
+        <nav aria-label="Social profiles" class="site-header__social">
           <a href="https://www.linkedin.com/in/isaiahdavis/" target="_blank" rel="noopener noreferrer"
              aria-label="LinkedIn profile"
              class="site-header__social-link site-header__social-link--linkedin">
@@ -94,13 +97,13 @@ function renderHeader(args) {
 
 /** Available — business hours, gradient ring, green dot */
 export const Available = {
-  args: { available: true, activePage: 'home' },
+  args: { available: true, activePage: 'none' },
   render: renderHeader
 };
 
 /** Away — off-hours, grey ring, grey dot */
 export const Away = {
-  args: { available: false, activePage: 'home' },
+  args: { available: false, activePage: 'none' },
   render: renderHeader
 };
 

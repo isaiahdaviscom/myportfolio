@@ -1,12 +1,12 @@
 version: 2
 updates:
-  # npm packages: grouped weekly PRs into develop, released to master with the rest.
+  # npm packages: grouped monthly PRs into develop (each merge to develop is a paid
+  # Netlify deploy on the Free plan; see docs/deployment/netlify-credits.md).
   - package-ecosystem: "npm"
     directory: "/"
     target-branch: "develop"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:

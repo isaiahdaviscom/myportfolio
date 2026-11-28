@@ -1,6 +1,6 @@
 ---
 title: "Accessibility Is a Design Constraint, Not a Checklist"
-description: "After achieving WCAG 2.1 AA compliance across three enterprise dashboards, I changed how I think about accessibility — not as a remediation task but as a structural design constraint that produces better products for everyone."
+description: "Accessibility works best not as a remediation task but as a structural design constraint, one that produces better products for everyone."
 date: 2026-02-24T09:00:00-06:00
 lastmod: 2026-02-24T09:00:00-06:00
 draft: false
@@ -23,9 +23,9 @@ That version of accessibility is a checklist. It is also, in my experience, the 
 to do it.
 
 The alternative — treating accessibility as a structural constraint from the first design decision —
-is how the work I did at S&C Electric went. WCAG 2.1 AA compliance wasn't a phase at the end of
-the project. It was a load-bearing wall from day one. That decision changed the architecture, the
-component API, the design tokens, and ultimately the quality of what shipped.
+is how I approach it, including my work toward WCAG AA at S&C Electric. Accessibility shouldn't be a
+phase at the end of a project. Treated as a load-bearing wall from day one, it shapes the architecture,
+the component API, the design tokens, and ultimately the quality of what ships.
 
 ---
 
@@ -70,24 +70,24 @@ to return focus to the exact trigger element that opened it — not just "somewh
 are interaction design decisions, not compliance checkboxes, and they need to be made when the
 component is being designed, not when a screenreader user reports a bug.
 
-For the S&C dashboards, I designed focus management into every interactive component's API before
-writing a single line of JavaScript. The modal component received a `returnFocusTo` parameter. The
-navigation component managed its own focus state as a state machine, not an afterthought. This
-produced more code — but it produced code that couldn't ship a broken focus experience, because the
+In practice, that means designing focus management into every interactive component's API before
+writing a single line of JavaScript. A modal component gets a `returnFocusTo` parameter. A
+navigation component manages its own focus state as a state machine, not an afterthought. This
+produces more code — but it produces code that can't ship a broken focus experience, because the
 broken states weren't accessible in the API.
 
 ---
 
-## The Shift Worker Argument
+## The Real-World Conditions Argument
 
-Here is the business case that resonated most with stakeholders at S&C: the dashboards were used by
-shift workers across four facilities, many of whom worked under industrial lighting conditions that
-made standard-contrast interfaces genuinely difficult to read.
+Here is a business case that tends to land with stakeholders: people use software in conditions
+you do not design for. Bright sunlight, poor lighting, a cracked screen or a tired afternoon all make
+standard-contrast interfaces genuinely difficult to read.
 
 Accessibility isn't a legal compliance requirement with a population of edge-case users. It's a
 product quality dimension that affects everyone on a spectrum of situational and permanent
 conditions. A high-contrast token system improves readability for a color-blind engineer on a
-second monitor and for a shift worker checking a status display on an aging industrial terminal
+second monitor and for someone checking a status display on an aging screen
 under fluorescent lights.
 
 That argument landed in a way that "WCAG requires" never would have. When accessibility is framed
@@ -116,7 +116,7 @@ before calling it done. That documentation became part of the component's test c
 
 ---
 
-## What WCAG 2.1 AA Compliance Actually Looks Like in Production
+## What WCAG AA Conformance Looks Like in Practice
 
 It looks like a design system where the conformant choice is always easier than the non-conformant
 choice. It looks like keyboard interaction tests in the CI pipeline. It looks like HTML that a
@@ -125,11 +125,11 @@ browser, an assistive technology, and a future developer can all read and unders
 What it doesn't look like: a spreadsheet of checkboxes run the week before launch.
 
 The late-stage checklist approach produces compliant screenshots and non-compliant products. The
-constraint approach produces products that work — for the shift worker, the screenreader user, the
+constraint approach produces products that work — for someone squinting under harsh light, the screenreader user, the
 person on a high-brightness outdoor screen, and the engineer who inherits your codebase in two years.
 
 ---
 
-*WCAG 2.1 AA compliance was a core deliverable in my [S&C Electric case study](/portfolio/sandc/).
+*Accessibility is part of my work at S&C Electric; see the [case study](/portfolio/sandc/).
 If you're working through an accessibility retrofit or want to build compliant from the start, I'm
 available to consult — [get in touch](/contact/).*

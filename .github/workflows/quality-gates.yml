@@ -13,10 +13,10 @@ jobs:
     
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: '22'
         cache: 'npm'
@@ -32,6 +32,9 @@ jobs:
     
     - name: Lint JavaScript with ESLint
       run: npx eslint "themes/**/assets/js/**/*.js" "static/js/**/*.js"
+
+    - name: Type-check JavaScript (tsc, JSDoc)
+      run: npm run typecheck
     
     - name: Validate package.json
       run: |
@@ -50,10 +53,10 @@ jobs:
     
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: '22'
         cache: 'npm'
@@ -79,16 +82,16 @@ jobs:
     
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: '22'
         cache: 'npm'
     
     - name: Setup Hugo
-      uses: peaceiris/actions-hugo@v2
+      uses: peaceiris/actions-hugo@v3
       with:
         hugo-version: '0.132.2'
         extended: true
@@ -112,6 +115,8 @@ jobs:
             echo "❌ CSS bundle too large: ${css_kb}KB gzipped (limit: 100KB)"
             exit 1
           fi
+        else
+          echo "❌ static/css/styles.css missing after build"; exit 1
         fi
         
         # Check JS bundle size (limit: 50KB)
@@ -123,6 +128,8 @@ jobs:
             echo "❌ JS bundle too large: ${js_kb}KB (limit: 50KB)"
             exit 1
           fi
+        else
+          echo "❌ static/js/main.js missing after build"; exit 1
         fi
         
         # Check total build size
@@ -157,10 +164,10 @@ jobs:
     
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: '22'
         cache: 'npm'
@@ -169,7 +176,7 @@ jobs:
       run: npx browser-driver-manager install chrome
     
     - name: Setup Hugo
-      uses: peaceiris/actions-hugo@v2
+      uses: peaceiris/actions-hugo@v3
       with:
         hugo-version: '0.132.2'
         extended: true

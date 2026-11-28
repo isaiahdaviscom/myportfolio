@@ -276,8 +276,8 @@
   }
 
   .home-hero .btn-primary {
-    background: var(--color-accent);
-    border: 1px solid var(--color-accent);
+    background: var(--color-accent-solid);
+    border: 1px solid var(--color-accent-solid);
     color: #fff;
   }
 
@@ -336,7 +336,10 @@
     width: 100%;
     height: 100%;
     overflow: visible;
-    animation: hero-dial-spin 48s linear infinite;
+
+    /* Turns for 4.8 s (a tenth of a rotation) and rests: WCAG 2.2.2 allows motion that
+       starts on its own only if it stops within 5 s or can be paused. */
+    animation: hero-dial-spin 48s linear 0.1 forwards;
   }
 
   .hero-dial__ring text {
@@ -402,7 +405,7 @@
     inset-block-end: 2%;
     inset-inline-start: 0;
     padding: var(--space-1) var(--space-2);
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
     font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
     font-size: var(--text-xs);
@@ -439,7 +442,7 @@
   }
 
   .home-hero__stat {
-    text-align: start;
+    text-align: center;
     border-right-color: var(--color-border);
   }
 
@@ -461,9 +464,13 @@
     border-bottom: 1px solid var(--color-border);
   }
 
-  .home-work__header,
-  .home-posts__header {
+  .home-work__header {
     border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-5);
+  }
+
+  /* Blog header: no rule under the heading; the post cards carry their own top rules. */
+  .home-posts__header {
     padding-bottom: var(--space-5);
   }
 
@@ -556,6 +563,11 @@
     box-shadow: none;
   }
 
+  /* Services list: rules only between items, none above the first. */
+  .home-service-card:first-child {
+    border-top: 0;
+  }
+
   .home-service-card:hover,
   .home-post-card:hover {
     transform: none;
@@ -642,7 +654,7 @@
   }
 
   .pf-split__cta {
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
     border-radius: 2px;
   }
@@ -685,8 +697,8 @@
   }
 
   .pf-print-cta:hover {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
+    border-color: var(--color-accent-solid);
+    background: var(--color-accent-solid);
     color: #fff;
   }
 
@@ -772,7 +784,7 @@
 
   .stories-cta {
     border-radius: 2px;
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
     box-shadow: none;
   }
@@ -933,7 +945,7 @@
   .cta-strip__btn:hover {
     justify-self: start;
     margin-top: var(--space-4);
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
     border-radius: 2px;
   }
@@ -945,7 +957,7 @@
 
   [data-theme='dark'] .cta-strip__btn,
   [data-theme='dark'] .cta-strip__btn:hover {
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     border-color: transparent;
     color: #fff;
   }
@@ -1002,8 +1014,8 @@
   }
 
   .site-footer__cta-btn {
-    background: var(--color-accent);
-    border: 1px solid var(--color-accent);
+    background: var(--color-accent-solid);
+    border: 1px solid var(--color-accent-solid);
     color: #fff;
   }
 
@@ -1015,6 +1027,11 @@
   .site-footer__tech-label,
   .site-footer__bottom {
     color: var(--color-text-secondary);
+  }
+
+  /* Was the always-dark footer's #3d5a7a, which fails contrast on these surfaces. */
+  .site-footer__tech-desc {
+    color: var(--color-text-muted);
   }
 
   .site-footer__availability,
@@ -1129,6 +1146,34 @@
   .inline-menu a:focus:not(:focus-visible) {
     outline: none;
     box-shadow: none;
+  }
+
+  /* Contact as the header's one button (menu entry with params.cta). */
+  .inline-menu a.inline-menu__cta,
+  [data-theme='dark'] .inline-menu a.inline-menu__cta {
+    margin-inline-start: var(--space-2);
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-accent-solid);
+    border-radius: 4px;
+    background-color: var(--color-accent-solid);
+    color: #fff;
+    font-weight: var(--font-semibold);
+  }
+
+  .inline-menu a.inline-menu__cta::after {
+    content: none;
+  }
+
+  .inline-menu a.inline-menu__cta:hover,
+  [data-theme='dark'] .inline-menu a.inline-menu__cta:hover {
+    border-color: var(--color-accent-solid-hover);
+    background-color: var(--color-accent-solid-hover);
+    color: #fff;
+  }
+
+  .inline-menu a.inline-menu__cta:focus-visible {
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   .site-footer__bottom {

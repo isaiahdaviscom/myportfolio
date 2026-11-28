@@ -9,6 +9,9 @@ role: "Web & UX Design"
 year: "2020"
 client: "Spark Conference"
 featured_image: "/images/514/sparkconference-cover.jpg"
+# Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).
+figma_embed: "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2F7B36gRC1NobiiSEbzad8mG%2Fsparkconference%3Ftype%3Ddesign%26node-id%3D0%253A1%26mode%3Ddesign%26t%3DjI5AipjC3EuRHVmb-1"
+figma_title: "Spark Conference design files in Figma"
 categories:
   - web-design
 tags:

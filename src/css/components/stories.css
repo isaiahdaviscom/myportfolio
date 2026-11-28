@@ -179,6 +179,9 @@
   ───────────────────────────────────────── */
 
   .stories-overlay {
+    /* Dark panel: a white focus ring keeps 3:1+ contrast. */
+    --focus-ring-color: #fff;
+
     position: fixed;
     inset: 0;
     z-index: 500;

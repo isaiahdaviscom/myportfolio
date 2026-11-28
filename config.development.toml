@@ -1,7 +1,7 @@
 # Hugo configuration for development environment
 # This file overrides hugo.toml settings for development builds
 
-baseURL = "https://myportfolio-develop.netlify.app"
+baseURL = "https://develop--isaiahdavis.netlify.app"
 
 # Disable features for development
 disableKinds = ["robotsTXT", "RSS"]

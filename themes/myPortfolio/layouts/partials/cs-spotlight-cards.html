@@ -6,7 +6,7 @@
 
     <div class="cs-spotlight-grid" role="list">
       {{- range $card := . }}
-      <article class="cs-spotlight-card" role="listitem">
+      <div class="cs-spotlight-card" role="listitem">
         {{- with $card.icon }}
         <p class="cs-spotlight-card__icon" aria-hidden="true">{{ . }}</p>
         {{- end }}
@@ -16,7 +16,7 @@
         {{- with $card.href }}
         <a class="cs-spotlight-card__link" href="{{ . }}">{{ $card.label | default "Explore" }} <span aria-hidden="true">→</span></a>
         {{- end }}
-      </article>
+      </div>
       {{- end }}
     </div>
   </div>

@@ -9,6 +9,9 @@ role: "Editorial Web Design"
 year: "2019"
 client: "Empire Magazine"
 featured_image: "/images/514/empire-cover.jpg"
+# Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).
+figma_embed: "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FZXnzl2FszKKZS790BRniLE%2Fempireonline%3Ftype%3Ddesign%26node-id%3D0%253A1%26mode%3Ddesign%26t%3DCodXfeVcttHvZYeh-1"
+figma_title: "Empire Magazine design files in Figma"
 categories:
   - editorial
 tags:

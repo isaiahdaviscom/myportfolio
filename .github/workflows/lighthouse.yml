@@ -1,0 +1,52 @@
+name: Lighthouse CI
+
+# Lab scores for the production build with budgets that fail CI (plan 3.3).
+# Budgets: lighthouserc.cjs. Reports are kept as the `lighthouse-reports` artifact.
+# @lhci/cli runs through npx at a pinned version; it is not a devDependency
+# because its dependency tree carries high-severity advisories.
+
+on:
+  push:
+    branches: [master, develop]
+  pull_request:
+    branches: [master, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.132.2'
+          extended: true
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the production site
+        run: NODE_ENV=production npm run build:prod
+
+      - name: Run Lighthouse CI
+        run: npm run lighthouse
+
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/
+          retention-days: 90

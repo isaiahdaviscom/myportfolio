@@ -140,7 +140,7 @@ Stories overlay panel (2 slides) Business hours (All times Chicago / Central): A
     </div>
 
   {{/* ══ RIGHT: social icons ══ */}}
-  <nav id="social" aria-label="Social links" class="site-header__social">
+  <nav id="social" aria-label="Social profiles" class="site-header__social">
       {{ partial "cs-theme-toggle.html" . }}
       <a
         href="https://www.linkedin.com/in/isaiahdavis/"
@@ -192,9 +192,9 @@ Stories overlay panel (2 slides) Business hours (All times Chicago / Central): A
 {{/* ── Mobile navigation drawer — full-bleed row inside the site-header grid ──
      Hidden on desktop via CSS. Toggled by #nav-toggle button above.
      grid-column: 1 / -1 spans all 3 tracks edge-to-edge. */}}
-<div class="site-header__drawer" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+<div class="site-header__drawer" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true" inert>
   <div class="site-header__drawer-inner">
-    {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
+    {{ partial "menu.html" (dict "menuID" "main" "id" "main-mobile" "page" .) }}
     <div class="site-header__drawer-social">
       <a href="https://www.linkedin.com/in/isaiahdavis/" target="_blank" rel="noopener noreferrer"
          class="site-header__drawer-social-link">
@@ -371,7 +371,7 @@ Stories overlay panel (2 slides) Business hours (All times Chicago / Central): A
     var it = getItems();
     if (e.key === 'ArrowDown') { e.preventDefault(); activate(Math.min(currentIdx + 1, it.length - 1)); }
     if (e.key === 'ArrowUp')   { e.preventDefault(); activate(Math.max(currentIdx - 1, 0)); }
-    if (e.key === 'Escape')    { searchInput.blur(); }
+    if (e.key === 'Escape')    { closeSearch(); }
     if (e.key === 'Enter' && it.length) { it[0].click(); }
   });
 
@@ -383,12 +383,28 @@ Stories overlay panel (2 slides) Business hours (All times Chicago / Central): A
       if (fi <= 0) { currentIdx = -1; searchInput.focus({ preventScroll: true }); }
       else { activate(fi - 1); }
     }
-    if (e.key === 'Escape') { searchInput.blur(); }
+    if (e.key === 'Escape') { closeSearch(); }
   });
+
+  /* ── Esc: close and return focus to the search button (WCAG 2.1.1 / 2.4.3).
+     .is-dismissed keeps it closed while the button holds focus. ── */
+  function closeSearch() {
+    wrapper.classList.add('is-dismissed');
+    searchBtn.setAttribute('aria-expanded', 'false');
+    searchInput.value    = '';
+    clearBtn.hidden      = true;
+    resultBox.innerHTML  = '';
+    statusEl.textContent = '';
+    currentIdx           = -1;
+    searchBtn.focus({ preventScroll: true });
+  }
+  searchInput.addEventListener('focus', function () { wrapper.classList.remove('is-dismissed'); });
 
   /* ── Btn: focus the input to open (CSS :focus-within handles visuals) ── */
   searchBtn.addEventListener('click', function () {
-    if (searchInput === document.activeElement) {
+    if (wrapper.classList.contains('is-dismissed')) {
+      searchInput.focus({ preventScroll: true });
+    } else if (searchInput === document.activeElement) {
       searchInput.blur();
     } else {
       searchInput.focus({ preventScroll: true });
@@ -400,6 +416,7 @@ Stories overlay panel (2 slides) Business hours (All times Chicago / Central): A
 
   /* ── aria-expanded + warm index on focusin ── */
   wrapper.addEventListener('focusin', function () {
+    if (wrapper.classList.contains('is-dismissed')) return;
     searchBtn.setAttribute('aria-expanded', 'true');
     renderHint();
     withIndex(function () {});
@@ -408,6 +425,7 @@ Stories overlay panel (2 slides) Business hours (All times Chicago / Central): A
   /* ── Reset on focusout (only when focus leaves the whole wrapper) ── */
   wrapper.addEventListener('focusout', function (e) {
     if (wrapper.contains(e.relatedTarget)) return;
+    wrapper.classList.remove('is-dismissed');
     searchBtn.setAttribute('aria-expanded', 'false');
     searchInput.value    = '';
     clearBtn.hidden      = true;

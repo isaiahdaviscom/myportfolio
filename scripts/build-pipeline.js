@@ -64,7 +64,8 @@ class BuildPipeline {
       'public',
       'static/css/styles.css',
       'static/css/styles.min.css',
-      'static/js/main.js'
+      'static/js/main.js',
+      'static/js/feedback'
     ];
 
     for (const target of cleanTargets) {
@@ -136,6 +137,17 @@ class BuildPipeline {
 
         const jsStats = fs.statSync(path.join(this.projectRoot, 'static/js/main.js'));
         console.log(`   JavaScript built successfully (${this.formatBytes(jsStats.size)})`);
+
+        // Development-only feedback widget: built for every non-production build,
+        // never for production (the partial is not rendered there either).
+        if (this.environment !== 'production') {
+          const entry = path.join(this.projectRoot, 'themes/myPortfolio/assets/js/feedback/feedback.js');
+          execSync(
+            `npx esbuild ${entry} --bundle --format=esm --splitting --minify --outdir=static/js/feedback --chunk-names=[name]-[hash]`,
+            { stdio: this.verbose ? 'inherit' : 'pipe' }
+          );
+          console.log('   Feedback widget built (development only)');
+        }
       } else {
         console.log('   No JavaScript source found, skipping');
       }
@@ -145,13 +157,29 @@ class BuildPipeline {
   }
 
   /**
+   * Human label for where this build runs (dev toolbar, X-Environment header).
+   * The develop site is a branch deploy of the isaiahdavis project
+   * (develop--isaiahdavis.netlify.app): CONTEXT=branch-deploy, HEAD=develop.
+   * It used to be its own project with `develop` as its production branch
+   * (CONTEXT=production with a development build); both read "develop".
+   */
+  deployLabel() {
+    const context = process.env.CONTEXT;
+    const branch = process.env.HEAD || process.env.BRANCH;
+    if (!context) return 'local';
+    if (context === 'branch-deploy' && branch === 'develop') return 'develop';
+    if (context === 'production' && this.environment !== 'production') return 'develop';
+    return context;
+  }
+
+  /**
    * Public only when BOTH are true: a production build (build:prod) AND
    * Netlify's production context. Everything else is non-public.
    *
-   * Checking CONTEXT alone is not enough: myportfolio-develop is its own Netlify
-   * site whose production branch is `develop`, so it builds with
-   * CONTEXT=production while running `build:dev`. Netlify sets CONTEXT to
-   * production | deploy-preview | branch-deploy; local builds leave it unset.
+   * Checking CONTEXT alone is not enough: a separate project whose production
+   * branch is `develop` builds with CONTEXT=production while running
+   * `build:dev`. Netlify sets CONTEXT to production | deploy-preview |
+   * branch-deploy; local builds leave it unset.
    */
   isNonProductionDeploy() {
     const context = process.env.CONTEXT;
@@ -169,7 +197,7 @@ class BuildPipeline {
   async markNonProduction() {
     console.log('\n🔒 Marking deploy as non-public...');
     const publicPath = path.join(this.projectRoot, 'public');
-    const context = process.env.CONTEXT || 'local';
+    const context = this.deployLabel();
 
     // 1. noindex header on every path (HTML, PDFs, images, Storybook, llms.txt).
     const headers = [
@@ -194,6 +222,28 @@ class BuildPipeline {
     console.log(`   _headers (noindex), robots.txt, no sitemap — context: ${context}`);
   }
 
+  /**
+   * Environment for Hugo. Non-production builds expose the build's context,
+   * branch and commit as site params (site.Params.buildcontext / buildbranch /
+   * buildcommit) for the development feedback widget. Netlify provides CONTEXT,
+   * HEAD (branch) and COMMIT_REF; local builds fall back to git.
+   */
+  hugoEnv() {
+    const env = { ...process.env };
+    if (this.environment === 'production') return env;
+    const git = args => {
+      try {
+        return execSync(`git ${args}`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+      } catch {
+        return '';
+      }
+    };
+    env.HUGO_PARAMS_BUILDCONTEXT = this.deployLabel();
+    env.HUGO_PARAMS_BUILDBRANCH = process.env.HEAD || process.env.BRANCH || git('rev-parse --abbrev-ref HEAD');
+    env.HUGO_PARAMS_BUILDCOMMIT = (process.env.COMMIT_REF || git('rev-parse HEAD')).slice(0, 7);
+    return env;
+  }
+
   async buildHugo() {
     console.log('\n🏗️  Building Hugo site...');
 
@@ -206,7 +256,7 @@ class BuildPipeline {
         cmd += ' --config hugo.toml,config.production.toml';
       }
 
-      execSync(cmd, { stdio: this.verbose ? 'inherit' : 'pipe' });
+      execSync(cmd, { stdio: this.verbose ? 'inherit' : 'pipe', env: this.hugoEnv() });
 
       const publicPath = path.join(this.projectRoot, 'public');
       if (fs.existsSync(publicPath)) {

@@ -451,11 +451,7 @@
   }
 
   .home-work__view-all:focus-visible {
-    outline: none;
     border-radius: var(--radius-sm);
-    box-shadow:
-      0 0 0 2px var(--color-surface),
-      0 0 0 4px var(--color-accent);
   }
 
   /* Grid — 2-col default (2 items or >3); trio modifier for exactly 3 items */
@@ -508,11 +504,6 @@
   .home-work-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-xl);
-  }
-
-  .home-work-card:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
   }
 
   .home-work-card__img {
@@ -859,7 +850,7 @@
   }
 
   .home-about__link {
-    align-self: start; /* grid equivalent of flex-start */
+    place-self: start; /* top of its row, and only as wide as its label (no stretch) */
     margin-top: 0.25rem;
   }
 
@@ -976,11 +967,7 @@
   }
 
   .home-posts__view-all:focus-visible {
-    outline: none;
     border-radius: var(--radius-sm);
-    box-shadow:
-      0 0 0 2px var(--color-surface),
-      0 0 0 4px var(--color-accent);
   }
 
   .home-posts__grid {
@@ -1025,11 +1012,6 @@
     border-color: var(--color-accent-border);
     transform: translateY(-3px);
     box-shadow: var(--shadow-md);
-  }
-
-  .home-post-card:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
   }
 
   .home-post-card > * {
