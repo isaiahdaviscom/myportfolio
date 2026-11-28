@@ -171,7 +171,8 @@
             {{/* Body — positioned over gradient via CSS */}}
             <div class="pf-card__body">
               <div class="pf-card__chips">
-                {{- with $project.Params.client }}<span class="pf-chip pf-chip--sm">{{ . }}</span>{{- end }}
+                {{- with (partial "engagement-label.html" $project) }}<span class="pf-chip pf-chip--sm pf-chip--muted">{{ . }}</span>{{- end }}
+                {{- if partial "engagement-is-client-work.html" $project }}{{- with $project.Params.client }}<span class="pf-chip pf-chip--sm">{{ . }}</span>{{- end }}{{- end }}
                 {{- with $project.Params.year }}<span class="pf-chip pf-chip--sm pf-chip--muted">{{ . }}</span>{{- end }}
               </div>
               <h2 class="pf-card__title">{{ $project.Title }}</h2>

@@ -420,17 +420,6 @@
     gap: 0.625rem;
   }
 
-  /* "Handcrafted" caption — hidden on mobile */
-  .site-footer__crafted {
-    display: none;
-  }
-
-  @media (min-width: 640px) {
-    .site-footer__crafted {
-      display: block;
-    }
-  }
-
   /* Back-to-top pill button */
   .site-footer__back-to-top {
     display: inline-flex;

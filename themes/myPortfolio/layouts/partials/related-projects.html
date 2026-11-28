@@ -48,7 +48,7 @@
         </picture>
         {{- end }}
         <div class="card-img-overlay">
-          {{- with .Params.role }}
+          {{- with partial "engagement-eyebrow.html" . }}
           <p class="related-projects__role">{{ . }}</p>
           {{- end }}
           <h3 class="related-projects__title">{{ .Title }}</h3>

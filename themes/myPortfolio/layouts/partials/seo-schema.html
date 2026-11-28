@@ -139,7 +139,10 @@
     "mainEntityOfPage" (dict "@id" $pageID) }}
   {{- with .Params.year }}{{ $work = merge $work (dict "dateCreated" .) }}{{ end }}
   {{- with .Params.technologies }}{{ $work = merge $work (dict "keywords" (delimit . ", ")) }}{{ end }}
+  {{- /* Only real client work has a sponsor; academic/concept work names a brand it never worked for. */}}
+  {{- if partial "engagement-is-client-work.html" . }}
   {{- with .Params.client }}{{ $work = merge $work (dict "sponsor" (dict "@type" "Organization" "name" .)) }}{{ end }}
+  {{- end }}
   {{- $graph = $graph | append $work }}
 {{- else if and .IsSection (eq .Section "portfolio") }}
   {{- $items := slice }}

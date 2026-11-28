@@ -1,10 +1,10 @@
 ---
 title: "About"
-description: "Isaiah Davis is a Frontend Developer and UI Engineer based in Chicago, IL, specializing in performance-focused, accessible web experiences."
+description: "Isaiah Davis is a Frontend Developer based in Chicago, IL, specializing in performance-focused, accessible web experiences."
 url: "/about/"
 type: "about"
 heading: "Turning complex problems into clean, performant web experiences."
-tagline: "Frontend Developer · UI Engineer · Chicago, IL"
+tagline: "Frontend Developer · Chicago, IL"
 
 skills:
   frontend:
@@ -13,7 +13,6 @@ skills:
     - HTML5 / Semantic markup
     - CSS3 / Custom Properties
     - Tailwind CSS
-    - React
   tooling:
     - Hugo
     - PostCSS / PurgeCSS
@@ -35,11 +34,11 @@ skills:
 
 stats:
   - value: "5+"
-    label: "Years of frontend engineering"
+    label: "Years as a frontend developer"
   - value: "72%"
     label: "Fastest load time improvement"
-  - value: "20+"
-    label: "Projects shipped"
+  - value: "10+"
+    label: "Years in design & web"
 
 values:
   - icon: "⚡"
@@ -56,7 +55,7 @@ values:
     desc: "Ship small, measure impact, and improve continuously."
 ---
 
-Hello! I'm Isaiah Davis — a Frontend Developer and UI Engineer with deep experience building modern,
+Hello! I'm Isaiah Davis — a Frontend Developer with experience building modern,
 accessible, and performant web products. I've worked across internal enterprise tooling and
 consumer-facing applications, always with a focus on measurable results.
 

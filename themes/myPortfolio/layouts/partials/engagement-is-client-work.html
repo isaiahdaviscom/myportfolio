@@ -1,0 +1,5 @@
+{{- /*
+  engagement-is-client-work.html — true unless the case study is academic, conceptual
+  or personal work. Unset engagement_type counts as client work (legacy behaviour).
+*/ -}}
+{{- return (not (in (slice "academic" "conceptual" "personal") (.Params.engagement_type | default ""))) -}}

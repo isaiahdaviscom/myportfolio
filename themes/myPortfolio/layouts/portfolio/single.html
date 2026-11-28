@@ -44,8 +44,12 @@
     <div class="cs-container">
       <div class="cs-hero__layout">
         <div class="cs-hero__main">
-          {{- with .Params.role }}
+          {{- $engagement := partial "engagement-label.html" . }}
+          {{- with partial "engagement-eyebrow.html" . }}
           <span class="cs-hero__eyebrow">{{ . }}</span>
+          {{- end }}
+          {{- if and (not (partial "engagement-is-client-work.html" .)) .Params.client }}
+          <p class="cs-hero__disclaimer">{{ $engagement }}: not commissioned by or affiliated with {{ .Params.client }}.</p>
           {{- end }}
 
           <h1 class="cs-hero__title">{{ .Params.heading | default .Title }}</h1>
@@ -162,6 +166,12 @@
             <p class="cs-rail-card__eyebrow">At a Glance</p>
             <h2 class="cs-rail-card__heading" id="cs-rail-overview-heading">Project Overview</h2>
             <ul class="cs-rail-list" role="list">
+              {{- with (partial "engagement-label.html" .) }}
+              <li class="cs-rail-list__row">
+                <span class="cs-rail-list__label">Type</span>
+                <span class="cs-rail-list__value">{{ . }}</span>
+              </li>
+              {{- end }}
               {{- with .Params.role }}
               <li class="cs-rail-list__row">
                 <span class="cs-rail-list__label">Role</span>

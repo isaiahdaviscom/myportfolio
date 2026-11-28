@@ -319,12 +319,12 @@
   .home-hero__stats-list {
     grid-column: 2 / -2; /* content tracks of parent home-hero__stats grid */
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(var(--stat-cols-sm, 2), 1fr);
   }
 
   @media (min-width: 640px) {
     .home-hero__stats-list {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(var(--stat-count, 4), 1fr);
     }
   }
 

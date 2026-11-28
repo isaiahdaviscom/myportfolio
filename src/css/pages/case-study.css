@@ -160,6 +160,15 @@
   text-shadow: var(--cs-hero-text-shadow);
 }
 
+/* Shown on academic / concept work that names a real brand */
+.cs-hero__disclaimer {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-top: calc(-1 * var(--space-2));
+  margin-bottom: var(--space-4);
+  text-shadow: var(--cs-hero-text-shadow);
+}
+
 .cs-hero__title {
   font-size: clamp(
     var(--text-3xl),
@@ -781,7 +790,9 @@
   grid-column: 2;
   grid-row: 1;
   position: sticky;
-  top: calc(var(--header-h, 3.5rem) + var(--jumplinks-offset, var(--jumplinks-h, 3rem)) + var(--space-6));
+  top: calc(
+    var(--header-h, 3.5rem) + var(--jumplinks-offset, var(--jumplinks-h, 3rem)) + var(--space-6)
+  );
   display: grid;
   gap: var(--space-4);
 }

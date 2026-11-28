@@ -4,6 +4,7 @@ description: "Frontend modernization and design systems implementation for three
 date: 2021-06-01T00:00:00Z
 draft: false
 weight: 10
+engagement_type: "employment"
 role: "Frontend Developer"
 start_date: "2021-06"
 year: "2021"
@@ -19,7 +20,6 @@ tags:
   - Accessibility
   - TypeScript
 technologies:
-  - React
   - TypeScript
   - Design Systems
   - Performance Optimization
