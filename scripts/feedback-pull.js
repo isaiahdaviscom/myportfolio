@@ -54,7 +54,10 @@ async function api(pathname) {
 async function download(url, file) {
   // Netlify serves form uploads from signed URLs; retry with the token if refused.
   let res = await fetch(url);
-  if (!res.ok && new URL(url).hostname.endsWith('netlify.com')) {
+  // Only ever send the token to Netlify itself (exact host or a real subdomain).
+  const host = new URL(url).hostname;
+  const isNetlify = host === 'netlify.com' || host.endsWith('.netlify.com');
+  if (!res.ok && isNetlify) {
     res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
   }
   if (!res.ok) throw new Error(`download ${res.status}`);
@@ -129,7 +132,13 @@ function writeIndex() {
     .map(e => {
       const sub = JSON.parse(fs.readFileSync(path.join(OUT, e.name, 'submission.json'), 'utf8'));
       const d = sub.data || {};
-      const first = (d.message || '').trim().split(/\r?\n/)[0].slice(0, 90).replace(/\|/g, '\\|');
+      // Markdown table cell: escape backslashes first, then the pipe delimiter.
+      const first = (d.message || '')
+        .trim()
+        .split(/\r?\n/)[0]
+        .slice(0, 90)
+        .replace(/\\/g, '\\\\')
+        .replace(/\|/g, '\\|');
       return { key: sub.created_at || e.name, line: `| ${(sub.created_at || '').slice(0, 16).replace('T', ' ')} | ${d.category || ''} | ${d.priority || ''} | [${first || '(no message)'}](${e.name}/feedback.md) | ${d.page_url || ''} |` };
     })
     .sort((a, b) => (a.key < b.key ? 1 : -1));
