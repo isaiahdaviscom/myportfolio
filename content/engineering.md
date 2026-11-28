@@ -7,7 +7,7 @@ type: "engineering"
 date: 2026-11-28
 lastmod: 2026-11-28
 limitations:
-  - "**No manual accessibility audit yet.** Automated checks pass (Lighthouse, axe, pa11y, Playwright keyboard checks), but automated tools catch only part of WCAG. A manual WCAG 2.2 AA pass with a keyboard, a screen reader, zoom and reduced motion is planned; until then this site says *tested*, not *compliant*."
+  - "**No manual accessibility audit yet.** Automated checks pass (Lighthouse, axe, pa11y, Playwright keyboard checks), but automated tools catch only part of WCAG. A manual WCAG 2.2 AA pass with a keyboard, a screen reader, zoom and reduced motion is planned ([checklist](https://github.com/isaiahdaviscom/myportfolio/blob/develop/docs/accessibility/manual-wcag-review.md)); until then this site says *tested*, not *compliant*."
   - "**Largest Contentful Paint is slow on simulated mobile** (see the lab results). Image sizing and loading on the home and portfolio pages are the next performance work."
   - "**Type checking is not strict yet.** `tsc` checks the JavaScript with `strict: false`; inline scripts inside Hugo templates are not type-checked or linted."
   - "**Lab data only.** There is no field data (Core Web Vitals from real visitors) yet."
