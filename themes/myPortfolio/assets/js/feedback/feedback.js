@@ -880,9 +880,79 @@ function openEditor(ui) {
   toolbar.querySelector('[data-tool="highlight"]').focus();
 }
 
+/* ── toolbar placement + collapse ────────────────────────────────────────── */
+
+/**
+ * Keep the toolbar in the bottom-left corner, and raise it just above the
+ * cookie banner only while the banner is actually on screen (it is hidden via
+ * the hidden attribute and inline display:none, after its own script runs, so
+ * measure instead of guessing from markup).
+ */
+function dockDevbar(bar) {
+  const banner = document.querySelector('[data-cookie-banner]');
+  const gap = 16;
+  const place = () => {
+    let bottom = gap;
+    if (banner && !banner.hidden) {
+      const cs = getComputedStyle(banner);
+      const r = banner.getBoundingClientRect();
+      if (
+        cs.display !== 'none' &&
+        cs.visibility !== 'hidden' &&
+        r.height > 0 &&
+        r.top < window.innerHeight
+      ) {
+        bottom = Math.max(gap, Math.round(window.innerHeight - r.top + 12));
+      }
+    }
+    bar.style.setProperty('--fb-devbar-bottom', `${bottom}px`);
+  };
+  place();
+  window.addEventListener('resize', place);
+  if (banner) {
+    new MutationObserver(place).observe(banner, {
+      attributes: true,
+      attributeFilter: ['hidden', 'style', 'class']
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(banner);
+  }
+}
+
+/** The build chip collapses/expands the tools; the choice is remembered. */
+function collapsibleDevbar(bar) {
+  const toggle = bar.querySelector('[data-devbar-toggle]');
+  if (!toggle) return;
+  const KEY = 'fb-devbar-collapsed';
+  const apply = collapsed => {
+    bar.toggleAttribute('data-collapsed', collapsed);
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+  };
+  let stored = null;
+  try {
+    stored = localStorage.getItem(KEY);
+  } catch {
+    /* storage unavailable: start expanded */
+  }
+  apply(stored === '1');
+  toggle.addEventListener('click', () => {
+    const collapsed = !bar.hasAttribute('data-collapsed');
+    apply(collapsed);
+    try {
+      localStorage.setItem(KEY, collapsed ? '1' : '0');
+    } catch {
+      /* ignore */
+    }
+  });
+}
+
 /* ── boot ────────────────────────────────────────────────────────────────── */
 
 function init() {
+  const bar = document.querySelector('.fb-devbar');
+  if (bar) {
+    dockDevbar(bar);
+    collapsibleDevbar(bar);
+  }
   const trigger = document.querySelector('[data-feedback-trigger]');
   if (!trigger) return;
   let ui = null;
