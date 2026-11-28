@@ -32,15 +32,22 @@
   <input type="file" name="screenshot">
 </form>
 
-{{- /* Storybook: the develop deploy publishes it at /storybook/ (netlify.toml); locally
-       config.development.toml points at `npm run storybook` (localhost:6006). */ -}}
+{{- /* Storybook: the develop site builds it into /storybook/ and links relatively
+       (netlify.toml [context.develop]); previews and other branches link to the develop
+       site's copy; locally config.development.toml points at `npm run storybook`. */ -}}
 {{- $storybook := site.Params.storybookBaseURL | default "" -}}
 <div class="fb-devbar" data-feedback-ui role="toolbar" aria-label="Development tools">
-  <span class="fb-devbar__env" title="Build context · branch · commit">
-    {{- with site.Params.buildcontext }}{{ . }}{{ else }}dev{{ end -}}
-    {{- with site.Params.buildbranch }} · {{ . }}{{ end -}}
-    {{- with site.Params.buildcommit }} · {{ . }}{{ end -}}
-  </span>
+  {{- /* The build label doubles as the collapse toggle (state remembered per browser). */}}
+  <button type="button" class="fb-devbar__toggle" data-devbar-toggle aria-expanded="true" aria-controls="fb-devbar-tools" title="Build context · branch · commit. Click to collapse or expand.">
+    <span class="fb-devbar__env">
+      {{- with site.Params.buildcontext }}{{ . }}{{ else }}dev{{ end -}}
+      {{- with site.Params.buildbranch }} · {{ . }}{{ end -}}
+      {{- with site.Params.buildcommit }} · {{ . }}{{ end -}}
+    </span>
+    <svg class="fb-devbar__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    <span class="sr-only">Development tools</span>
+  </button>
+  <div class="fb-devbar__tools" id="fb-devbar-tools">
   {{- with $storybook }}
   <a class="fb-devbar__link" href="{{ strings.TrimSuffix "/" . }}/" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M9 4v16M4 9h5"/></svg>
@@ -67,6 +74,7 @@
   </svg>
   Feedback
 </button>
+  </div>
 </div>
 
 <link rel="stylesheet" href="{{ "js/feedback/feedback.css" | relURL }}">

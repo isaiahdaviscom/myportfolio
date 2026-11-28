@@ -38,7 +38,9 @@
     NODE_ENV = "development"
     HUGO_BASEURL = "https://develop--isaiahdavis.netlify.app"
     ROBOTS_DISALLOW = "true"
-    HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
+    # Relative: the develop build includes Storybook, so this works on whichever
+    # host serves the develop site.
+    HUGO_PARAMS_STORYBOOKBASEURL = "/storybook"
 
 # Production environment (master branch)
 [context.production]
@@ -62,6 +64,7 @@
   [context.branch-deploy.environment]
     HUGO_ENV = "staging"
     NODE_ENV = "development"
+    # Other branches don't build Storybook; link to the develop deploy's copy.
     HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
 
 [build.processing]
