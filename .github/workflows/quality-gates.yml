@@ -112,6 +112,8 @@ jobs:
             echo "❌ CSS bundle too large: ${css_kb}KB gzipped (limit: 100KB)"
             exit 1
           fi
+        else
+          echo "❌ static/css/styles.css missing after build"; exit 1
         fi
         
         # Check JS bundle size (limit: 50KB)
@@ -123,6 +125,8 @@ jobs:
             echo "❌ JS bundle too large: ${js_kb}KB (limit: 50KB)"
             exit 1
           fi
+        else
+          echo "❌ static/js/main.js missing after build"; exit 1
         fi
         
         # Check total build size
