@@ -5,7 +5,7 @@
 //
 // Export types (verified):
 //   @tailwindcss/postcss          -> require() returns function directly
-//   @fullhuman/postcss-purgecss   -> require().default is the factory function
+//   @fullhuman/postcss-purgecss   -> v9: require() returns the function (v7: require().default)
 //   autoprefixer                  -> require() returns function directly
 //   cssnano                       -> require() returns function directly
 
@@ -13,9 +13,13 @@ const isProduction = process.env.NODE_ENV === 'production';
 
 const plugins = [require('@tailwindcss/postcss')];
 
+// Accept both export shapes so a PurgeCSS major upgrade can't break the build again.
+const purgecssModule = require('@fullhuman/postcss-purgecss');
+const purgecss = purgecssModule.default || purgecssModule;
+
 if (isProduction) {
   plugins.push(
-    require('@fullhuman/postcss-purgecss').default({
+    purgecss({
       content: [
         './layouts/**/*.html',
         './themes/**/layouts/**/*.html',

@@ -1,79 +1,75 @@
 ﻿---
 title: "Spark Conference"
-cover: "/images/514/independent-grocers-alliance-cover.jpg"
-role: "Web Designer"
-dates: "Jan 2019 — Apr 2021"
-heading: "Redesigning the Spark Conference Website to Drive Registrations"
-bgcolor: "bg-white"
-figma_embed: ""  # Paste Figma embed URL: https://www.figma.com/embed?embed_host=share&url=...
-figma_title: "Spark Conference — Interactive Prototype"
-feature: true
+description: "Academic project: a conference-website redesign concept focused on the registration path, information architecture and a reusable design system."
+date: 2020-01-01T00:00:00Z
+draft: false
 weight: 90
-employment_type: "Contract"
-location: "Chicago, IL · Remote"
-skills:
-  - Event UX
+engagement_type: "academic"
+role: "Web & UX Design"
+year: "2020"
+client: "Spark Conference"
+featured_image: "/images/514/sparkconference-cover.jpg"
+categories:
+  - web-design
+tags:
+  - UX
+  - UI Design
   - Figma
-  - Registration Funnel Design
+  - HTML
+  - CSS
+technologies:
+  - UX/UI Design
+  - Figma
   - Information Architecture
-  - Webflow
+  - Registration Flow Design
+  - Design Tokens
 
-metrics:
-  - value: "27%"
-    label: "More registrations"
-    detail: "Early-bird tickets in first 30 days"
-  - value: "35%"
-    label: "Fewer support emails"
-    detail: "Speaker info questions post-redesign"
-  - value: "89"
-    label: "Lighthouse score"
-    detail: "Mobile: 54 → 89 after optimization"
-  - value: "4wk"
-    label: "Design system"
-    detail: "Full component library, tokens, type scale"
+# Academic work: no business-outcome metrics (nothing was launched or measured).
 
 stack:
   - Figma
-  - Webflow
   - Design Tokens
   - Information Architecture
   - UX Audit
 
 timeline:
   - phase: "UX Audit"
-    desc: "Analyzed the existing site's registration funnel drop-off, identified friction points through heuristic evaluation, and benchmarked against leading conference sites."
+    desc: "Reviewed the existing public site with a heuristic evaluation, traced the path to registration and benchmarked it against other conference sites."
   - phase: "Information Architecture"
-    desc: "Restructured the site map to prioritize registration, speakers, and schedule — the three most user-sought destinations — reducing average clicks-to-register from 4 to 2."
+    desc: "Proposed a site map that puts registration, speakers and schedule first, shortening the designed path to the registration page from four steps to two."
   - phase: "Design System"
-    desc: "Built a full component library in Figma — buttons, cards, schedule rows, speaker tiles, sponsor tiers — with a shared color token and type scale within 4 weeks."
+    desc: "Built a component library in Figma (buttons, cards, schedule rows, speaker tiles, sponsor tiers) on a shared colour-token set and type scale."
   - phase: "Page Design"
-    desc: "Designed all key page templates at desktop and mobile fidelity: homepage, speaker profiles, multi-track schedule, and sponsorship tier display."
-  - phase: "Handoff & QA"
-    desc: "Delivered annotated Figma specs to the dev team, ran two QA passes on the Webflow implementation, and monitored registration analytics for 30 days post-launch."
+    desc: "Designed the key templates at desktop and mobile sizes: homepage, speaker profile, multi-track schedule and sponsorship tiers."
 
 lessons:
-  - insight: "Registration funnels are conversion funnels — design them the same way"
-    detail: "Every page of a conference site is either moving someone toward buying a ticket or not. Treating the redesign as a conversion problem, not a visual refresh, is what drove the 27% registration lift."
-  - insight: "A design system built for content editors is more valuable than one built for designers"
-    detail: "The 4-week design system's real test was whether the events team could update it solo during launch week. They could — that's the measure of success, not the token documentation."
-  - insight: "Good information architecture reduces support volume"
-    detail: "The 35% drop in speaker support emails came entirely from better IA on the speaker profile pages — not redesigned visuals. Finding the right answer is a design problem."
+  - insight: "Treat a registration path like a conversion funnel"
+    detail: "Mapping every page by whether it moves a visitor toward registering gave each design decision a clear question to answer."
+  - insight: "Design the system for the people who will maintain it"
+    detail: "Components were sized and named so that a non-designer could assemble new pages from them without custom layouts."
+  - insight: "Information architecture answers questions before they are asked"
+    detail: "Putting speaker details where visitors look for them is a structural fix, not a visual one."
 ---
 
-Spark Conference is an annual gathering for creative professionals, entrepreneurs, and community builders — a space designed to ignite new ideas through talks, workshops, and curated networking. When I came on board the web team, the conference was growing fast but its digital presence hadn't kept pace.
+Spark Conference is an annual event for creative professionals, entrepreneurs and community builders.
+This is an **academic project**: a redesign concept completed as coursework. It was not commissioned by,
+delivered to or affiliated with the event's organisers, and nothing in it was launched or measured.
 
-## The Challenge
+## The Brief
 
-The specific challenge: redesign the conference website to drive a **20% increase in early-bird ticket registrations** within the first 30 days of the new site going live before the next event cycle. The redesign also needed to accommodate a speaker lineup of 40+ names, a multi-track schedule, and a sponsor tier display — all without creating a bloated, slow experience.
+Redesign the conference website so that registering is the most obvious next step, while
+accommodating a large speaker lineup, a multi-track schedule and sponsor tiers without a bloated
+or slow experience.
 
 ## My Role
 
-As **Web Designer**, I led the redesign from discovery to final handoff. I ran a UX audit of the previous site, mapped the registration funnel, and designed a system of page templates covering the homepage, speaker profiles, schedule, and sponsorship pages. I delivered full desktop and mobile designs and worked with developers to QA the final implementation.
+I worked through the full design process on my own: a UX audit of the existing public site, a
+proposed information architecture, a Figma design system and desktop and mobile page templates for
+the homepage, speaker profiles, schedule and sponsorship pages.
 
-## What We Achieved
+## What I Delivered
 
-- Early-bird ticket registrations increased **27%** in the first 30 days post-launch, exceeding the 20% target
-- Speaker profile page redesign reduced average "who is speaking" support emails by **~35%**
-- Designed schedule UI that handled **40+ sessions across 3 tracks** with zero layout breakpoints on mobile
-- Lighthouse performance score improved from **54 → 89** on mobile after design-led asset optimization
-- Full design system — components, color tokens, type scale — delivered in **4 weeks**, enabling rapid content updates by the events team through launch week
+- A heuristic UX audit of the registration path
+- A restructured site map with a two-step designed path to registration
+- A Figma component library with colour tokens and a type scale
+- Desktop and mobile templates for four page types, including a multi-track schedule layout

@@ -71,7 +71,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@fullhuman/postcss-purgecss": "^7.0.2",
+    "@fullhuman/postcss-purgecss": "^9.1.0",
     "@storybook/addon-a11y": "^10.2.13",
     "@storybook/addon-docs": "^10.2.13",
     "@storybook/html": "^10.2.13",
@@ -83,11 +83,11 @@
     "eslint": "^9.39.3",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-html": "^8.1.4",
-    "markdownlint-cli": "^0.47.0",
+    "markdownlint-cli": "^0.50.1",
     "postcss": "^8.5.3",
     "postcss-cli": "^11.0.1",
     "prettier": "^3.0.3",
-    "purgecss": "^7.0.2",
+    "purgecss": "^9.1.0",
     "storybook": "^10.2.13",
     "stylelint": "^17.3.0",
     "stylelint-config-recommended": "^18.0.0",
@@ -99,12 +99,7 @@
     "node": ">=18.0.0",
     "npm": ">=9.0.0"
   },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead",
-    "not ie 11"
-  ],
+  "browserslist": ["> 1%", "last 2 versions", "not dead", "not ie 11"],
   "overrides": {
     "minimatch": ">=10.2.1"
   },

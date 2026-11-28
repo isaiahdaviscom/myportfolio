@@ -264,7 +264,8 @@ class CSSTreeShaker {
         'static/**/*.html',
         'static/**/*.js'
       ],
-      css: [this.sourceCSS],
+      // Relative to the project root: keeps machine-specific paths out of the committed file.
+      css: [path.relative(this.projectRoot, this.sourceCSS).replace(/\\/g, '/')],
       safelist: {
         standard: this.safelist,
         deep: [
@@ -298,7 +299,15 @@ class CSSTreeShaker {
    * Generate PurgeCSS configuration file content
    */
   generatePurgeCSSConfig(config) {
-    return `module.exports = ${JSON.stringify(config, null, 2)};`;
+    // JSON.stringify turns RegExp into {}, which PurgeCSS 9 (it auto-loads this file)
+    // rejects. Emit regexes as literals instead.
+    const regexes = [];
+    const json = JSON.stringify(
+      config,
+      (key, value) => (value instanceof RegExp ? `__REGEX_${regexes.push(value) - 1}__` : value),
+      2
+    );
+    return `module.exports = ${json.replace(/"__REGEX_(\d+)__"/g, (_, i) => regexes[i].toString())};\n`;
   }
 
   /**

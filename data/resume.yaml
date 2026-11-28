@@ -1,0 +1,51 @@
+# Single source of truth for personal facts reused by the print résumé,
+# JSON-LD (Person / ProfessionalService), llms.txt and meta tags.
+name: 'Isaiah Davis'
+jobTitle: 'Frontend Developer'
+tagline: 'Frontend Developer · Designer'
+employer: 'S&C Electric Company'
+employerUrl: 'https://www.sandc.com'
+location:
+  city: 'Chicago'
+  region: 'IL'
+  regionName: 'Illinois'
+  country: 'US'
+  countryName: 'United States'
+  # City-centre coordinates only; this is a service-area business, not a street address.
+  latitude: 41.8781
+  longitude: -87.6298
+workMode: 'Remote-friendly'
+email: 'isaiah@isaiahdavis.com'
+linkedin: 'https://www.linkedin.com/in/isaiahdavis/'
+github: 'https://github.com/isaiahdaviscom'
+
+# Only facts confirmed by the owner (LinkedIn experience, 2026-11-27). Check the private
+# evidence register before adding anything here: this text feeds JSON-LD, llms.txt and the print CV.
+summary: >-
+  Frontend Developer at S&C Electric Company since 2021. Before that, Web Designer at Independent
+  Grocers Alliance (2019–2021), building HubSpot templates and modules, KPI reporting dashboards and
+  Google Analytics / Google Tag Manager integrations, and Graphic Designer & Marketing Specialist at
+  Premier Design + Build Group (2015–2018). Also runs Isaiah Davis Designs, LLC, a freelance UX and
+  web practice. More than ten years across design and web, combining visual design with frontend
+  engineering. Certificates: Google Project Management (Coursera) and Google Tag Manager
+  (LinkedIn Learning).
+
+services:
+  - 'Frontend development'
+  - 'Design systems'
+  - 'Web performance optimization'
+  - 'Accessibility (WCAG 2.1 AA)'
+  - 'UI and brand design'
+
+knowsAbout:
+  - 'Frontend development'
+  - 'Design systems'
+  - 'Accessibility'
+  - 'Web performance'
+  - 'TypeScript'
+  - 'JavaScript'
+  - 'HTML5'
+  - 'CSS'
+  - 'Hugo'
+  - 'Figma'
+  - 'Brand identity'

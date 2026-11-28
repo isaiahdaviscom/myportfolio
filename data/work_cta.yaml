@@ -11,12 +11,6 @@ headline: 'Got a project that deserves to stand out?'
 subline: >
   I work with brands and startups to ship fast, accessible, and beautifully
   crafted digital experiences — from design systems to full-stack deployments.
-stats:
-  - value: '40+'
-    label: 'Projects Delivered'
-  - value: '8+'
-    label: 'Years Experience'
-  - value: '100%'
-    label: 'Client Satisfaction'
+# Stats come from data/highlights.yaml (single source).
 cta_text: "Let's Talk"
 cta_url: '/contact/'

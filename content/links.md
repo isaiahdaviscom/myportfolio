@@ -1,18 +1,18 @@
 ---
 title: "@isaiahdaviscom"
-description: "Isaiah Davis — Frontend Developer & UI Engineer. Chicago, IL. Browse my work, read my writing, and get in touch."
+description: "Isaiah Davis — Frontend Developer. Chicago, IL. Browse my work, read my writing, and get in touch."
 url: "/links/"
 type: "links"
-tagline: "Frontend Developer · UI Engineer"
+tagline: "Frontend Developer · Chicago, IL"
 location: "Chicago, IL"
 plain_footer: true
 plain_layout: true
 
 stats:
-  - value: "5+"
+  - value: "10+"
     label: "Years exp."
   - value: "72%"
-    label: "Client satisfaction"
+    label: "Faster page loads"
   - value: "20+"
     label: "Projects"
 
@@ -20,10 +20,12 @@ social:
   - name: LinkedIn
     url: "https://www.linkedin.com/in/isaiahdavis/"
     icon: linkedin
+    image: "/images/profile-branded.png"
     label: "Connect on LinkedIn"
   - name: GitHub
     url: "https://github.com/isaiahdaviscom"
     icon: github
+    image: "/images/514/sandc-cover.jpg"
     label: "See my code"
   - name: Email
     url: "mailto:isaiah@isaiahdavis.com"
@@ -40,7 +42,6 @@ social:
 
 services:
   - "Frontend Development"
-  - "UI Engineering"
   - "Performance Optimization"
   - "Design Systems"
   - "Accessibility Audits"

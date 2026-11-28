@@ -8,7 +8,7 @@
 {{/* ═══════════════  PRE-FOOTER CTA STRIP  ═══════════════ */}}
 {{- $avail := site.Data.settings.availability_mode | default "auto" -}}
 {{- $isAvailable := or (eq $avail "available") (and (eq $avail "auto") (gt (now.Hour) 8) (lt (now.Hour) 18) (gt (now.Weekday) 0) (lt (now.Weekday) 6)) -}}
-{{- if not .Params.plain_footer }}
+{{- if not (or .Params.plain_footer (eq .Type "about") (eq .Type "contact")) }}
 <div class="site-footer__cta">
   <div class="site-footer__cta-inner">
     <div>
@@ -43,8 +43,8 @@
         <div>
           <a href="/" class="site-footer__brand-name">Isaiah Davis</a>
           <p class="site-footer__brand-tagline">
-            Frontend Developer &amp; UI Engineer<br>
-            Chicago, IL &middot; Available for freelance &amp; contract work
+            Frontend Developer<br>
+            Chicago, IL &middot; Open to full-time, contract &amp; freelance work
           </p>
         </div>
         <div class="site-footer__availability">
@@ -134,7 +134,6 @@
         &middot;
         {{- partial "version-badge.html" (dict "size" "xs" "href" "/badges/version.svg") }}
       </p>
-      <p class="site-footer__crafted">Handcrafted with care in Chicago &#127750;</p>
       <a href="#main-content" class="site-footer__back-to-top" aria-label="Back to top">
         Back to top
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"

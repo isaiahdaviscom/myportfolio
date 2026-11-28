@@ -1,0 +1,97 @@
+{{/*
+  Job-tailored page — /for/<role>-<random>/
+  Private by design: no nav, no footer, noindex meta, excluded from lists
+  (see content/for/_index.md and the $private branch in baseof.html).
+  Facts come from data/resume.yaml; requirement evidence comes from front matter.
+*/}}
+
+{{ define "main" }}
+{{- $r := site.Data.resume -}}
+{{- $reqs := .Params.requirements | default slice -}}
+{{- $statusLabel := dict "match" "Match" "adjacent" "Adjacent experience" "gap" "Growth area" -}}
+
+<div class="for-page">
+  <header class="for-masthead container">
+    <p class="for-masthead__eyebrow">
+      Prepared for {{ with .Params.company }}{{ . }} &middot; {{ end }}{{ .Params.role }}
+    </p>
+    <h1 class="for-masthead__title">{{ .Params.headline }}</h1>
+    <p class="for-masthead__intro">{{ .Params.intro }}</p>
+    <div class="for-masthead__actions" data-print>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / save as PDF</button>
+      <a class="btn btn-secondary" href="mailto:{{ $r.email }}?subject={{ .Params.role | urlquery }}">Email me</a>
+      {{- with .Params.job_url }}<a class="for-link" href="{{ . }}" rel="noopener noreferrer nofollow" target="_blank">View the posting <span aria-hidden="true">↗</span></a>{{ end }}
+    </div>
+  </header>
+
+  <section class="for-section container" aria-labelledby="for-fit">
+    <h2 class="for-section__title" id="for-fit">Fit against the posting</h2>
+    <p class="for-section__lede">
+      {{ len (where $reqs "status" "match") }} direct matches, {{ len (where $reqs "status" "adjacent") }} adjacent, {{ len (where $reqs "status" "gap") }} growth areas. Claims link to evidence where it exists.
+    </p>
+    <ul class="for-reqs">
+      {{- range $reqs }}
+      <li class="for-req for-req--{{ .status }}">
+        <p class="for-req__status"><span class="for-req__mark" aria-hidden="true"></span>{{ index $statusLabel .status }}</p>
+        <div class="for-req__body">
+          <h3 class="for-req__label">{{ .label }}</h3>
+          <p class="for-req__evidence">{{ .evidence }}</p>
+          {{- $label := .link_label | default "View evidence" }}
+          {{- with .link }}<a class="for-link" href="{{ . }}"{{ if hasPrefix . "http" }} rel="noopener noreferrer" target="_blank"{{ end }}>{{ $label }}</a>{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  {{- with .Params.highlights }}
+  <section class="for-section container" aria-labelledby="for-highlights">
+    <h2 class="for-section__title" id="for-highlights">Results that carry over</h2>
+    <ul class="for-highlights">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- with .Params.work }}
+  <section class="for-section container" aria-labelledby="for-work">
+    <h2 class="for-section__title" id="for-work">Relevant work</h2>
+    <ul class="for-work">
+      {{- range . }}
+      {{- with site.GetPage (printf "/portfolio/%s" .) }}
+      <li class="for-work__item">
+        <a href="{{ .RelPermalink }}">
+          <span class="for-work__role">{{ .Params.role }}</span>
+          <span class="for-work__title">{{ .Title }}</span>
+          <span class="for-work__desc">{{ .Params.description }}</span>
+        </a>
+      </li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- with .Params.approach }}
+  <section class="for-section container" aria-labelledby="for-approach">
+    <h2 class="for-section__title" id="for-approach">How I would start</h2>
+    <ol class="for-approach">
+      {{- range . }}
+      <li><h3>{{ .title }}</h3><p>{{ .copy }}</p></li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  <section class="for-section for-closing container" aria-labelledby="for-contact">
+    <h2 class="for-section__title" id="for-contact">Next step</h2>
+    <p class="for-section__lede">{{ .Params.closing }}</p>
+    <p class="for-closing__contact">
+      <a class="for-link" href="mailto:{{ $r.email }}">{{ $r.email }}</a>
+      &middot; <a class="for-link" href="{{ $r.linkedin }}" rel="noopener noreferrer nofollow">LinkedIn</a>
+      &middot; <a class="for-link" href="{{ $r.github }}" rel="noopener noreferrer nofollow">GitHub</a>
+    </p>
+    <p class="for-closing__note">{{ $r.name }} &middot; {{ $r.location.city }}, {{ $r.location.region }} &middot; {{ $r.workMode }}</p>
+  </section>
+</div>
+{{ end }}

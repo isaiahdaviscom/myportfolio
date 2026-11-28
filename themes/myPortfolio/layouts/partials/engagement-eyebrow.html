@@ -1,0 +1,8 @@
+{{- /*
+  engagement-eyebrow.html — "Academic project · Web & UX Design", or just the role
+  when engagement_type is unset. Returns "" when both are empty.
+*/ -}}
+{{- $parts := slice -}}
+{{- with partial "engagement-label.html" . }}{{ $parts = $parts | append . }}{{ end -}}
+{{- with .Params.role }}{{ $parts = $parts | append . }}{{ end -}}
+{{- return (delimit $parts " · ") -}}
