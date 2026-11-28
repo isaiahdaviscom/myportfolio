@@ -136,12 +136,7 @@ figcaption {
   transition: transform 700ms var(--spring-smooth);
 }
 
-/* ── Focus: clear, consistent ring ────────────────────────────────────── */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
+/* Focus ring: defined once in utilities/motion.css (tokens in theme/tokens.css). */
 
 /* ── Accessibility preferences ────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

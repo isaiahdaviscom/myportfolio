@@ -156,11 +156,7 @@
   }
 
   .blog-card__title-link:focus-visible {
-    outline: none;
     border-radius: var(--radius-sm);
-    box-shadow:
-      0 0 0 2px var(--color-surface),
-      0 0 0 4px var(--color-accent);
   }
 
   /* Date */
@@ -198,11 +194,7 @@
   }
 
   .blog-card__read-more:focus-visible {
-    outline: none;
     border-radius: var(--radius-sm);
-    box-shadow:
-      0 0 0 2px var(--color-surface),
-      0 0 0 4px var(--color-accent);
   }
 
   /* ────────────────────────────────────────────────────────────

@@ -140,11 +140,7 @@
   }
 
   .site-header__social-link:focus-visible {
-    outline: none;
     border-radius: var(--radius-lg);
-    box-shadow:
-      0 0 0 2px var(--color-surface),
-      0 0 0 4px var(--color-accent);
   }
 
   /* Per-service hover tints */
@@ -341,10 +337,6 @@
   }
 
   .site-header__nav-toggle:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 2px var(--color-surface),
-      0 0 0 4px var(--color-accent);
     border-radius: var(--radius-md);
   }
 
@@ -431,10 +423,6 @@
   }
 
   .site-header__drawer-social-link:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 2px var(--color-surface),
-      0 0 0 4px var(--color-accent);
     border-radius: var(--radius-lg);
   }
 
@@ -716,10 +704,6 @@
   }
 
   .header-search__btn:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 2px var(--color-surface),
-      0 0 0 4px var(--color-accent);
     border-radius: var(--radius-lg);
   }
 

@@ -142,11 +142,6 @@
   transform: translateY(-1px);
 }
 
-.cookie-btn:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
 .cookie-btn--primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
@@ -213,11 +208,6 @@
 
 .cookie-panel__close:hover {
   background: var(--color-surface);
-}
-
-.cookie-panel__close:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
 }
 
 .cookie-panel__title {
@@ -324,11 +314,6 @@
   font-weight: var(--font-semibold);
   box-shadow: var(--shadow-md);
   cursor: pointer;
-}
-
-.cookie-settings-fab:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
 }
 
 .cookie-settings-fab[hidden] {
