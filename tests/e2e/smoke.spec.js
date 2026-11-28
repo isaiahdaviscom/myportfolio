@@ -167,7 +167,7 @@ test.describe('résumé', () => {
     await page.goto('/resume/');
     const hrefs = await page
       .locator('.print-cv--screen .print-cv__link a')
-      .evaluateAll(as => as.map(a => a.href));
+      .evaluateAll(as => as.map(a => /** @type {HTMLAnchorElement} */ (a).href));
     const caseStudies = hrefs.filter(h => h.includes('/portfolio/'));
     expect(caseStudies.length).toBeGreaterThan(0);
     for (const href of caseStudies)

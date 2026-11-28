@@ -70,6 +70,8 @@ window.addEventListener('unhandledrejection', e =>
 const failedRequests = () =>
   performance
     .getEntriesByType('resource')
+    // responseStatus (Chromium/Firefox) is not in TypeScript's DOM types yet.
+    .map(r => /** @type {PerformanceResourceTiming & { responseStatus?: number }} */ (r))
     .filter(r => r.responseStatus >= 400)
     .slice(-LOG_LIMIT)
     .map(r => `${r.responseStatus} ${r.name}`);
@@ -889,7 +891,7 @@ function openEditor(ui) {
  * measure instead of guessing from markup).
  */
 function dockDevbar(bar) {
-  const banner = document.querySelector('[data-cookie-banner]');
+  const banner = /** @type {HTMLElement | null} */ (document.querySelector('[data-cookie-banner]'));
   const gap = 16;
   const place = () => {
     let bottom = gap;
@@ -953,7 +955,9 @@ function init() {
     dockDevbar(bar);
     collapsibleDevbar(bar);
   }
-  const trigger = document.querySelector('[data-feedback-trigger]');
+  const trigger = /** @type {HTMLButtonElement | null} */ (
+    document.querySelector('[data-feedback-trigger]')
+  );
   if (!trigger) return;
   let ui = null;
   let busy = false;
