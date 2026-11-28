@@ -106,6 +106,7 @@ function renderFooter(args) {
             <h2 class="site-footer__col-heading">Navigate</h2>
             <ul class="site-footer__nav-list">
               <li><a href="/portfolio/" class="footer-nav-link">Work</a></li>
+              <li><a href="/engineering/" class="footer-nav-link">Engineering</a></li>
               <li><a href="/posts/"     class="footer-nav-link">Writing</a></li>
               <li><a href="/about/"     class="footer-nav-link">About</a></li>
               <li><a href="/resume/"    class="footer-nav-link">Résumé</a></li>

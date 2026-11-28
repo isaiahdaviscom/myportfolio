@@ -10,6 +10,7 @@ const PAGES = [
   { path: '/', h1: /Isaiah/ },
   { path: '/portfolio/', h1: /./ },
   { path: '/portfolio/sandc/', h1: /S&C Electric Company/ },
+  { path: '/engineering/', h1: /How this site is built/ },
   { path: '/posts/', h1: /./ },
   { path: '/about/', h1: /./ },
   { path: '/resume/', h1: /Isaiah Davis/ },
@@ -65,6 +66,7 @@ test.describe('navigation', () => {
     if (isMobile) await page.locator('#nav-toggle').click();
     await expect(nav.getByRole('link')).toHaveText([
       'Work',
+      'Engineering',
       'Writing',
       'About',
       'Résumé',

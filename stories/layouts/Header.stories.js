@@ -18,7 +18,7 @@ export default {
     },
     activePage: {
       control: { type: 'select' },
-      options: ['none', 'portfolio', 'posts', 'about', 'resume', 'contact'],
+      options: ['none', 'portfolio', 'engineering', 'posts', 'about', 'resume', 'contact'],
       description: 'Active page — sets aria-current + .active class on nav link'
     }
   }
@@ -26,6 +26,7 @@ export default {
 
 const NAV = [
   { href: '/portfolio/', label: 'Work', id: 'portfolio' },
+  { href: '/engineering/', label: 'Engineering', id: 'engineering' },
   { href: '/posts/', label: 'Writing', id: 'posts' },
   { href: '/about/', label: 'About', id: 'about' },
   { href: '/resume/', label: 'Résumé', id: 'resume' },
