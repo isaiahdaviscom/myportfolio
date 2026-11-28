@@ -206,6 +206,28 @@ class BuildPipeline {
     console.log(`   _headers (noindex), robots.txt, no sitemap — context: ${context}`);
   }
 
+  /**
+   * Environment for Hugo. Non-production builds expose the build's context,
+   * branch and commit as site params (site.Params.buildcontext / buildbranch /
+   * buildcommit) for the development feedback widget. Netlify provides CONTEXT,
+   * HEAD (branch) and COMMIT_REF; local builds fall back to git.
+   */
+  hugoEnv() {
+    const env = { ...process.env };
+    if (this.environment === 'production') return env;
+    const git = args => {
+      try {
+        return execSync(`git ${args}`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+      } catch {
+        return '';
+      }
+    };
+    env.HUGO_PARAMS_BUILDCONTEXT = process.env.CONTEXT || 'local';
+    env.HUGO_PARAMS_BUILDBRANCH = process.env.HEAD || process.env.BRANCH || git('rev-parse --abbrev-ref HEAD');
+    env.HUGO_PARAMS_BUILDCOMMIT = (process.env.COMMIT_REF || git('rev-parse HEAD')).slice(0, 7);
+    return env;
+  }
+
   async buildHugo() {
     console.log('\n🏗️  Building Hugo site...');
 
@@ -218,7 +240,7 @@ class BuildPipeline {
         cmd += ' --config hugo.toml,config.production.toml';
       }
 
-      execSync(cmd, { stdio: this.verbose ? 'inherit' : 'pipe' });
+      execSync(cmd, { stdio: this.verbose ? 'inherit' : 'pipe', env: this.hugoEnv() });
 
       const publicPath = path.join(this.projectRoot, 'public');
       if (fs.existsSync(publicPath)) {

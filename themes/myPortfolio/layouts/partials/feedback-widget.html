@@ -3,7 +3,8 @@
 
   Included from baseof.html only when hugo.Environment != "production", so the
   live site never ships this markup, its script or its styles. The assets in
-  /js/feedback/ are built only by non-production builds (scripts/build-pipeline.js).
+  /js/feedback/ are built only by non-production builds (scripts/build-pipeline.js),
+  which also pass the build's context, branch and commit as site params.
 
   The hidden form exists so Netlify Forms detects "site-feedback" (with its file
   field) at deploy time; feedback.js submits to it with fetch + FormData.
@@ -13,18 +14,35 @@
   <input type="hidden" name="form-name" value="site-feedback">
   <input name="bot-field">
   <input name="category">
+  <input name="priority">
   <textarea name="message"></textarea>
   <input name="name">
   <input name="page_url">
   <input name="page_title">
   <input name="viewport">
+  <input name="scroll">
   <input name="user_agent">
   <input name="color_scheme">
+  <input name="build">
+  <textarea name="selections"></textarea>
+  <textarea name="elements"></textarea>
+  <textarea name="console"></textarea>
+  <textarea name="failed_requests"></textarea>
   <textarea name="marks"></textarea>
   <input type="file" name="screenshot">
 </form>
 
-<button type="button" class="fb-trigger" data-feedback-trigger data-feedback-ui aria-haspopup="dialog">
+<button
+  type="button"
+  class="fb-trigger"
+  data-feedback-trigger
+  data-feedback-ui
+  aria-haspopup="dialog"
+  aria-keyshortcuts="Alt+Shift+F"
+  title="Send feedback (Alt+Shift+F)"
+  {{- with site.Params.buildcontext }} data-build-context="{{ . }}"{{ end }}
+  {{- with site.Params.buildbranch }} data-build-branch="{{ . }}"{{ end }}
+  {{- with site.Params.buildcommit }} data-build-commit="{{ . }}"{{ end }}>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
   </svg>
