@@ -22,9 +22,10 @@
        e.g.  robots: "noindex"  in a page's front matter prevents indexing
        even when HUGO_ENV=production (used for transient pages like /contact/success/). */ -}}
   {{- $envDefault := cond (eq hugo.Environment "production") "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" "noindex, nofollow, noarchive, nosnippet, noimageindex" -}}
-  {{- $robotsContent := .Params.robots | default $envDefault -}}
+  {{- $private := eq .Params.private true -}}
+  {{- $robotsContent := cond $private "noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate" (.Params.robots | default $envDefault) -}}
   <meta name="robots" content="{{ $robotsContent }}">
-  {{- if and (eq hugo.Environment "production") (not .Params.robots) }}
+  {{- if and (eq hugo.Environment "production") (not .Params.robots) (not $private) }}
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="bingbot" content="index, follow">
   {{- else }}
@@ -34,6 +35,8 @@
   <meta name="description" content="{{ $seoDesc }}">
   <meta name="keywords" content="{{ delimit .Site.Params.keywords ", " }}">
 
+  {{- /* Private pages (e.g. content/for/) emit no canonical, social, geo, feed or structured-data signals. */ -}}
+  {{- if not $private }}
   <!-- Local / geo targeting -->
   {{- $loc := site.Data.resume.location }}
   <meta name="geo.region" content="{{ $loc.country }}-{{ $loc.region }}">
@@ -94,6 +97,7 @@
 
   <!-- Structured Data -->
   {{ partial "seo-schema.html" . }}
+  {{- end }}
 
   <!-- Head Partial -->
   {{ partial "head.html" . }}

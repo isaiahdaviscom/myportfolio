@@ -6335,6 +6335,184 @@ body.cookie-panel-open .cookie-consent, body.cookie-panel-open .cookie-settings-
     padding-left: 0;
   }
 }
+.for-page {
+  padding-block: var(--space-12, 4rem) var(--space-16, 6rem);
+}
+.for-masthead {
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-border-strong, var(--color-border));
+}
+.for-masthead__eyebrow, .for-req__status {
+  font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.for-masthead__title {
+  max-width: 22ch;
+  margin: var(--space-3) 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.for-masthead__intro {
+  max-width: 62ch;
+  font-size: var(--text-lg);
+}
+.for-masthead__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  margin-top: var(--space-6);
+}
+.for-section {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+.for-section__title {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.01em;
+}
+.for-section__lede {
+  max-width: 62ch;
+  color: var(--color-text-muted, inherit);
+}
+.for-link {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+.for-reqs, .for-highlights, .for-work, .for-approach {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.for-req {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) 3fr;
+  gap: var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+}
+.for-req__status {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  margin: 0;
+}
+.for-req__mark {
+  width: 0.6rem;
+  height: 0.6rem;
+  flex: none;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+}
+.for-req--match .for-req__mark {
+  background: var(--color-accent);
+}
+.for-req--adjacent .for-req__mark {
+  background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%);
+}
+.for-req--gap .for-req__status {
+  color: var(--color-text-muted, inherit);
+}
+.for-req--gap .for-req__mark {
+  border-color: currentcolor;
+}
+.for-req__label {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-base);
+}
+.for-req__evidence {
+  margin: 0 0 var(--space-2);
+  max-width: 62ch;
+}
+.for-highlights li {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+.for-work__item a {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) 3fr;
+  gap: var(--space-1) var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+  color: inherit;
+  text-decoration: none;
+}
+.for-work__role {
+  font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.for-work__title {
+  font-weight: 600;
+  grid-column: 2;
+}
+.for-work__desc {
+  grid-column: 2;
+  max-width: 62ch;
+}
+.for-work__item a:hover .for-work__title, .for-work__item a:focus-visible .for-work__title {
+  color: var(--color-accent);
+}
+.for-approach {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0;
+}
+.for-approach li {
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border-top: 1px solid var(--color-border-strong, var(--color-border));
+}
+.for-approach h3 {
+  font-size: var(--text-base);
+}
+.for-closing {
+  border-bottom: 0;
+}
+.for-closing__note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted, inherit);
+}
+@media (width <= 640px) {
+  .for-req, .for-work__item a {
+    grid-template-columns: 1fr;
+  }
+  .for-work__title, .for-work__desc {
+    grid-column: 1;
+  }
+}
+@media print {
+  .for-page {
+    padding: 0;
+  }
+  .for-masthead__title {
+    font-size: 20pt;
+  }
+  .for-masthead__eyebrow, .for-req__status, .for-work__role, .for-link {
+    color: #000 !important;
+  }
+  .for-req, .for-work__item, .for-approach li {
+    break-inside: avoid;
+  }
+  .for-req__mark {
+    border-color: #000;
+  }
+  .for-req--match .for-req__mark {
+    background: #000;
+  }
+  .for-req--adjacent .for-req__mark {
+    background: linear-gradient(90deg, #000 50%, transparent 50%);
+  }
+  .for-work__item a {
+    color: #000 !important;
+  }
+}
 @layer components {
   .blog-list {
     display: grid;
