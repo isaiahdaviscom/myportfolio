@@ -105,11 +105,13 @@ function renderFooter(args) {
           <div>
             <h2 class="site-footer__col-heading">Navigate</h2>
             <ul class="site-footer__nav-list">
-              <li><a href="/"           class="footer-nav-link">Home</a></li>
-              <li><a href="/portfolio/" class="footer-nav-link">Portfolio</a></li>
-              <li><a href="/posts/"     class="footer-nav-link">Blog</a></li>
+              <li><a href="/portfolio/" class="footer-nav-link">Work</a></li>
+              <li><a href="/posts/"     class="footer-nav-link">Writing</a></li>
               <li><a href="/about/"     class="footer-nav-link">About</a></li>
+              <li><a href="/resume/"    class="footer-nav-link">Résumé</a></li>
               <li><a href="/contact/"   class="footer-nav-link">Contact</a></li>
+              <li><a href="/portfolio/isaiahdavisdesigns/" class="footer-nav-link">Freelance: Isaiah Davis Designs</a></li>
+              <li><a href="/links/"     class="footer-nav-link">Links</a></li>
             </ul>
           </div>
           <div>

@@ -1140,6 +1140,34 @@
     box-shadow: none;
   }
 
+  /* Contact as the header's one button (menu entry with params.cta). */
+  .inline-menu a.inline-menu__cta,
+  [data-theme='dark'] .inline-menu a.inline-menu__cta {
+    margin-inline-start: var(--space-2);
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    background-color: var(--color-accent);
+    color: #fff;
+    font-weight: var(--font-semibold);
+  }
+
+  .inline-menu a.inline-menu__cta::after {
+    content: none;
+  }
+
+  .inline-menu a.inline-menu__cta:hover,
+  [data-theme='dark'] .inline-menu a.inline-menu__cta:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+    color: #fff;
+  }
+
+  .inline-menu a.inline-menu__cta:focus-visible {
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
   .site-footer__bottom {
     display: flex;
     flex-wrap: wrap;

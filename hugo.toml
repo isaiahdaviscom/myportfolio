@@ -73,28 +73,36 @@ theme = 'myPortfolio'
     guessSyntax = true    # auto-detect language when not specified
     noClasses   = false   # use CSS classes (chroma.css) instead of inline styles
 
+# Main navigation (plan 2.3, approved 2026-11-28): labels changed, URLs unchanged.
+# The avatar links home. Add Engineering (/engineering/) once that page exists.
 [[menus.main]]
-# myportfolio\themes\myPortfolio\layouts\_default\home.html
-name = 'Home'
-pageRef = '/'
+identifier = 'portfolio'
+name = 'Work'
+pageRef = '/portfolio'
 weight = 10
 
 [[menus.main]]
-name = 'Portfolio'
-pageRef = '/portfolio'
-weight = 15
-
-[[menus.main]]
-name = 'Blog'
+identifier = 'posts'
+name = 'Writing'
 pageRef = '/posts'
 weight = 20
 
 [[menus.main]]
+identifier = 'about'
 name = 'About'
 pageRef = '/about'
 weight = 30
 
 [[menus.main]]
+identifier = 'resume'
+name = 'Résumé'
+pageRef = '/resume'
+weight = 40
+
+[[menus.main]]
+identifier = 'contact'
 name = 'Contact'
 pageRef = '/contact'
-weight = 40
+weight = 50
+  [menus.main.params]
+  cta = true
