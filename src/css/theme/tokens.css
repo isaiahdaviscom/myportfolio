@@ -54,6 +54,11 @@ html {
   --color-accent: #0051e0;
   --color-accent-hover: #003eb0;
 
+  /* Filled controls with white text (buttons, badges). Same as the accent in light
+     mode; darker in dark mode, where the light accent gives white text only 3.2:1. */
+  --color-accent-solid: var(--color-accent);
+  --color-accent-solid-hover: var(--color-accent-hover);
+
   /* Focus ring (keyboard focus). One style for every component; dark surfaces
      override only --focus-ring-color where the accent lacks 3:1 contrast. */
   --focus-ring-width: 2px;
@@ -384,6 +389,8 @@ html {
   --color-text-invert: #0f172a;
   --color-accent: #4d8dff;
   --color-accent-hover: #3a7aee;
+  --color-accent-solid: #2563eb; /* white text 5.2:1 */
+  --color-accent-solid-hover: #1d4ed8; /* white text 6.7:1 */
   --color-accent-soft: #142442;
   --color-accent-border: #29436e;
   --color-success: #34d399;
@@ -432,6 +439,8 @@ html {
     --color-text-invert: #0f172a;
     --color-accent: #4d8dff;
     --color-accent-hover: #3a7aee;
+    --color-accent-solid: #2563eb; /* white text 5.2:1 */
+    --color-accent-solid-hover: #1d4ed8; /* white text 6.7:1 */
     --color-accent-soft: #142442;
     --color-accent-border: #29436e;
     --color-success: #34d399;

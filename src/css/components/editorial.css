@@ -276,8 +276,8 @@
   }
 
   .home-hero .btn-primary {
-    background: var(--color-accent);
-    border: 1px solid var(--color-accent);
+    background: var(--color-accent-solid);
+    border: 1px solid var(--color-accent-solid);
     color: #fff;
   }
 
@@ -402,7 +402,7 @@
     inset-block-end: 2%;
     inset-inline-start: 0;
     padding: var(--space-1) var(--space-2);
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
     font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
     font-size: var(--text-xs);
@@ -651,7 +651,7 @@
   }
 
   .pf-split__cta {
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
     border-radius: 2px;
   }
@@ -694,8 +694,8 @@
   }
 
   .pf-print-cta:hover {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
+    border-color: var(--color-accent-solid);
+    background: var(--color-accent-solid);
     color: #fff;
   }
 
@@ -781,7 +781,7 @@
 
   .stories-cta {
     border-radius: 2px;
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
     box-shadow: none;
   }
@@ -942,7 +942,7 @@
   .cta-strip__btn:hover {
     justify-self: start;
     margin-top: var(--space-4);
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
     border-radius: 2px;
   }
@@ -954,7 +954,7 @@
 
   [data-theme='dark'] .cta-strip__btn,
   [data-theme='dark'] .cta-strip__btn:hover {
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     border-color: transparent;
     color: #fff;
   }
@@ -1011,8 +1011,8 @@
   }
 
   .site-footer__cta-btn {
-    background: var(--color-accent);
-    border: 1px solid var(--color-accent);
+    background: var(--color-accent-solid);
+    border: 1px solid var(--color-accent-solid);
     color: #fff;
   }
 
@@ -1024,6 +1024,11 @@
   .site-footer__tech-label,
   .site-footer__bottom {
     color: var(--color-text-secondary);
+  }
+
+  /* Was the always-dark footer's #3d5a7a, which fails contrast on these surfaces. */
+  .site-footer__tech-desc {
+    color: var(--color-text-muted);
   }
 
   .site-footer__availability,
@@ -1145,9 +1150,9 @@
   [data-theme='dark'] .inline-menu a.inline-menu__cta {
     margin-inline-start: var(--space-2);
     padding-inline: var(--space-4);
-    border: 1px solid var(--color-accent);
+    border: 1px solid var(--color-accent-solid);
     border-radius: 4px;
-    background-color: var(--color-accent);
+    background-color: var(--color-accent-solid);
     color: #fff;
     font-weight: var(--font-semibold);
   }
@@ -1158,8 +1163,8 @@
 
   .inline-menu a.inline-menu__cta:hover,
   [data-theme='dark'] .inline-menu a.inline-menu__cta:hover {
-    border-color: var(--color-accent-hover);
-    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-solid-hover);
+    background-color: var(--color-accent-solid-hover);
     color: #fff;
   }
 

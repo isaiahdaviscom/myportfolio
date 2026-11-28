@@ -93,7 +93,7 @@
   }
 
   a.version-badge:hover .version-badge__value {
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     color: #fff;
     transition:
       background 0.15s ease,

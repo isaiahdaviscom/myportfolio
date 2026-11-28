@@ -443,8 +443,8 @@
 
   /* Accent chip — solid brand blue (Featured badge) */
   .pf-chip--accent {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    background: var(--color-accent-solid);
+    border-color: var(--color-accent-solid);
     color: #fff;
     font-weight: var(--font-semibold);
     backdrop-filter: none;

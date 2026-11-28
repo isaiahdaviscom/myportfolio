@@ -72,3 +72,7 @@ css-optimization-report.md
 # Playwright output
 playwright-report/
 test-results/
+
+# Lighthouse CI reports (CI artifact)
+lighthouse-reports/
+.lighthouseci/
