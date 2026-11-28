@@ -19,56 +19,46 @@ Sources: [Credit-based pricing plans](https://docs.netlify.com/manage/accounts-a
 [How credits work](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/),
 [Pro vs Free](https://www.netlify.com/pricing/pro-vs-free/).
 
-## How the projects are set up today
+## How the projects are set up (since 2026-11-28)
 
-| Netlify project | Production branch | What a push costs |
+| Where | Branch | What a push costs |
 | --- | --- | --- |
-| **isaiahdavis** (isaiahdavis.com) | `master` | 15 credits per push to `master` |
-| **myportfolio-develop** | `develop` | **15 credits per push to `develop`**, because it's that project's production branch |
-| PR deploy previews | — | free |
+| **isaiahdavis.com**: isaiahdavis project, production | `master` | 15 credits per production deploy |
+| **develop--isaiahdavis.netlify.app**: isaiahdavis project, branch deploy | `develop` | **free** |
+| PR deploy previews | PR branches | free |
+| myportfolio-develop project | — | builds stopped (kept for its old Forms data) |
 
-The develop site is the expensive part: every PR merged into `develop`, every Decap CMS
-publish (the CMS commits to `develop`) and every Dependabot merge is a paid production
-deploy, on top of real releases.
+The develop site used to be a separate project whose production branch was `develop`, so
+every PR merge, Decap CMS publish and Dependabot merge into `develop` was a paid production
+deploy. As a branch deploy of the isaiahdavis project it costs nothing, and the same
+`netlify.toml` settings apply (`[context.develop]` builds Storybook; the build marks it
+non-public: noindex headers, dev robots.txt, no sitemap).
 
-## What the repo already does
+Consequences of the move:
+
+- Feedback-widget submissions from the develop site arrive in the **isaiahdavis** project's
+  Forms tab.
+- The develop admin signs in with the isaiahdavis project's Identity (invite-only, verified
+  2026-11-28). The CMS still commits to `develop`.
+- PR deploy previews now come from the isaiahdavis project. Under **Build & deploy →
+  Branches and deploy contexts → Deploy Previews**, choose **Any pull request against your
+  production branch / branch deploy branches** so PRs into `develop` get previews.
+
+## What the repo does to save credits
 
 - **Skips builds that change nothing on the site.** `[build].ignore` in `netlify.toml`
   exits early when a push touches none of the site's paths (docs, CI config, README).
   Manual redeploys of the same commit always build.
 - **`[skip netlify]`** in a commit message skips that push's build entirely.
-- **Dependabot** opens grouped npm updates **monthly** (GitHub Actions monthly too), so
-  fewer merges.
+- **Dependabot** opens grouped npm updates **monthly** (GitHub Actions monthly too).
 - **Production publishing is locked** in the isaiahdavis project, so releases go live only
   when you publish them.
 
-## Recommended working rules
+## Working rules
 
-1. **Batch work on `develop`.** Merge several PRs in one sitting, or merge them into an
-   integration branch and merge that once. Each push to `develop` is one deploy.
-2. **Use deploy previews to review**, not the develop site. Previews are free and run the
-   same development build (dev toolbar, feedback, noindex).
-3. **Release deliberately.** Merge `develop` → `master` only for a release (about twice a
-   month leaves headroom). Test-and-rollback is fine: rollbacks are free.
-4. **Keep docs-only changes cheap.** They are skipped automatically; add `[skip netlify]`
-   for anything else that doesn't need a deploy.
-5. **CMS edits:** the editorial workflow (draft → ready → publish) means only the final
-   publish lands on `develop`. Publish several edits together.
-
-## Bigger saving (needs a Netlify settings change)
-
-Turn the develop site into a **free branch deploy** of the isaiahdavis project instead of
-a separate project that deploys `develop` to production:
-
-1. isaiahdavis → **Project configuration → Build & deploy → Branches and deploy contexts**
-   → Branch deploys → **Let me add individual branches** → add `develop`.
-   It then lives at `https://develop--isaiahdavis.netlify.app` (free, `CONTEXT=branch-deploy`).
-2. In this repo, point the develop URLs at that address (`[context.develop]`
-   `HUGO_BASEURL`, the Storybook URL params). The build already treats branch deploys as
-   non-public (noindex headers, dev robots.txt, no sitemap).
-3. In myportfolio-develop → **Build settings → Stop builds** (keep the project for its
-   existing Forms submissions, or export them first).
-
-Things to know before switching: feedback-widget submissions from the develop site would
-then arrive in the **isaiahdavis** project's Forms, and the develop admin would sign in with
-that project's Identity (invite-only, verified 2026-11-28).
+1. **`develop` is free now; `master` is not.** Merge to `develop` as often as you like.
+2. **Release deliberately.** Merge `develop` → `master` only for a release (about twice a
+   month leaves plenty of headroom). Test-and-rollback is fine: rollbacks are free.
+3. **Check Usage & billing before a release**, given the reported credit glitches.
+4. **Watch bandwidth on the live site.** Each GB served costs 20 credits; keep images
+   optimised (WebP) and pages light.

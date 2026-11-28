@@ -2,7 +2,7 @@
 
 [![Version](https://isaiahdavis.com/badges/version.svg)](CHANGELOG.md)
 [![Hugo](https://img.shields.io/badge/Hugo-0.132+-FF4088?style=flat-square&logo=hugo)](https://gohugo.io)
-[![Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?style=flat-square&logo=netlify)](https://myportfolio-develop.netlify.app)
+[![Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?style=flat-square&logo=netlify)](https://develop--isaiahdavis.netlify.app)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
 A modern, performance-optimized Hugo portfolio with comprehensive documentation and automated workflows.

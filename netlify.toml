@@ -36,9 +36,9 @@
   [context.develop.environment]
     HUGO_ENV = "development"
     NODE_ENV = "development"
-    HUGO_BASEURL = "https://myportfolio-develop.netlify.app"
+    HUGO_BASEURL = "https://develop--isaiahdavis.netlify.app"
     ROBOTS_DISALLOW = "true"
-    HUGO_PARAMS_STORYBOOKBASEURL = "https://myportfolio-develop.netlify.app/storybook"
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
 
 # Production environment (master branch)
 [context.production]
@@ -54,7 +54,7 @@
     HUGO_ENV = "preview"
     NODE_ENV = "development"
     # Previews don't build Storybook; the dev toolbar links to the develop deploy's copy.
-    HUGO_PARAMS_STORYBOOKBASEURL = "https://myportfolio-develop.netlify.app/storybook"
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
 
 # Branch deploys (any other branch)
 [context.branch-deploy]
@@ -62,7 +62,7 @@
   [context.branch-deploy.environment]
     HUGO_ENV = "staging"
     NODE_ENV = "development"
-    HUGO_PARAMS_STORYBOOKBASEURL = "https://myportfolio-develop.netlify.app/storybook"
+    HUGO_PARAMS_STORYBOOKBASEURL = "https://develop--isaiahdavis.netlify.app/storybook"
 
 [build.processing]
   skip_processing = ["node_modules/**"]

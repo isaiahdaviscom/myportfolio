@@ -158,13 +158,16 @@ class BuildPipeline {
 
   /**
    * Human label for where this build runs (dev toolbar, X-Environment header).
-   * The develop site is its own Netlify project whose production branch is
-   * `develop`, so Netlify reports CONTEXT=production there; a development build
-   * in that context is labelled "develop" instead of "production".
+   * The develop site is a branch deploy of the isaiahdavis project
+   * (develop--isaiahdavis.netlify.app): CONTEXT=branch-deploy, HEAD=develop.
+   * It used to be its own project with `develop` as its production branch
+   * (CONTEXT=production with a development build); both read "develop".
    */
   deployLabel() {
     const context = process.env.CONTEXT;
+    const branch = process.env.HEAD || process.env.BRANCH;
     if (!context) return 'local';
+    if (context === 'branch-deploy' && branch === 'develop') return 'develop';
     if (context === 'production' && this.environment !== 'production') return 'develop';
     return context;
   }
@@ -173,10 +176,10 @@ class BuildPipeline {
    * Public only when BOTH are true: a production build (build:prod) AND
    * Netlify's production context. Everything else is non-public.
    *
-   * Checking CONTEXT alone is not enough: myportfolio-develop is its own Netlify
-   * site whose production branch is `develop`, so it builds with
-   * CONTEXT=production while running `build:dev`. Netlify sets CONTEXT to
-   * production | deploy-preview | branch-deploy; local builds leave it unset.
+   * Checking CONTEXT alone is not enough: a separate project whose production
+   * branch is `develop` builds with CONTEXT=production while running
+   * `build:dev`. Netlify sets CONTEXT to production | deploy-preview |
+   * branch-deploy; local builds leave it unset.
    */
   isNonProductionDeploy() {
     const context = process.env.CONTEXT;

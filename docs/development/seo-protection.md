@@ -75,7 +75,7 @@ Command: npm run build:prod
 | Environment | URL | SEO Status | Protection Level |
 |-------------|-----|------------|------------------|
 | **Production** | `https://isaiahdavis.com` | ✅ **INDEXED** | 🟢 Public |
-| **Development** | `https://myportfolio-develop.netlify.app` | 🚫 **BLOCKED** | 🔴 Protected |
+| **Development** | `https://develop--isaiahdavis.netlify.app` | 🚫 **BLOCKED** | 🔴 Protected |
 | **Deploy Previews** | `https://deploy-preview-[PR#]-myportfolio.netlify.app` | 🚫 **BLOCKED** | 🔴 Protected |
 | **Feature Branches** | `https://[branch]-myportfolio.netlify.app` | 🚫 **BLOCKED** | 🔴 Protected |
 
@@ -110,19 +110,19 @@ Sitemap: https://isaiahdavis.com/sitemap.xml
 
 ### **1. Check Robots.txt (Development)**
 ```bash
-curl https://myportfolio-develop.netlify.app/robots.txt
+curl https://develop--isaiahdavis.netlify.app/robots.txt
 # Should return: User-agent: * \n Disallow: /
 ```
 
 ### **2. Check Meta Tags (Development)**
 ```bash
-curl -s https://myportfolio-develop.netlify.app | grep "robots"
+curl -s https://develop--isaiahdavis.netlify.app | grep "robots"
 # Should return: <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 ```
 
 ### **3. Check Headers (Development)**
 ```bash
-curl -I https://myportfolio-develop.netlify.app
+curl -I https://develop--isaiahdavis.netlify.app
 # Should include: X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
 ```
 

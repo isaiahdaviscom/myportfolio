@@ -135,7 +135,7 @@ NPM_VERSION=9
   command = "npm run build:dev"
   [context.develop.environment]
     HUGO_ENV = "development"
-    HUGO_BASEURL = "https://myportfolio-develop.netlify.app"
+    HUGO_BASEURL = "https://develop--isaiahdavis.netlify.app"
 ```
 
 ---
