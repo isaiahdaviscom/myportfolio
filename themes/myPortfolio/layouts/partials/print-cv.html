@@ -10,6 +10,10 @@
     description, technologies | skills | tags
 */ -}}
 {{- $r := site.Data.resume -}}
+{{- /* Links always point at production (data/resume.yaml website), so a CV printed
+       from develop or a deploy preview never hands out a non-public URL. */ -}}
+{{- $site := $r.website | default site.BaseURL | strings.TrimSuffix "/" -}}
+{{- $host := $site | replaceRE "^https?://(www.)?" "" -}}
 {{- $about := site.GetPage "/about" -}}
 
 <div class="print-cv" aria-hidden="true">
@@ -22,7 +26,7 @@
       <p class="print-cv__place">{{ $r.location.city }}, {{ $r.location.region }} &middot; {{ $r.workMode }}</p>
     </div>
     <ul class="print-cv__contact">
-      <li>{{ site.BaseURL | replaceRE "^https?://" "" | strings.TrimSuffix "/" }}</li>
+      <li><a href="{{ $site }}/">{{ $host }}</a></li>
       <li>{{ $r.linkedin | replaceRE "^https?://(www\\.)?" "" | strings.TrimSuffix "/" }}</li>
       <li>{{ $r.github | replaceRE "^https?://(www\\.)?" "" }}</li>
       <li>{{ $r.email }}</li>
@@ -60,7 +64,15 @@
           {{- with $skills }}
           <p class="print-cv__skills"><strong>Skills:</strong> {{ delimit (first 6 .) " &middot; " | safeHTML }}</p>
           {{- end }}
-          <p class="print-cv__link"><a href="{{ .Permalink }}">{{ .Permalink | replaceRE "^https?://" "" }}</a></p>
+          {{- $caseStudy := printf "%s%s" $site .RelPermalink }}
+          <p class="print-cv__link">Case study: <a href="{{ $caseStudy }}">{{ $caseStudy | replaceRE "^https?://(www.)?" "" }}</a></p>
+          {{- /* The live site, when the project has one of its own (not this portfolio). */}}
+          {{- with .Params.project_url }}
+          {{- $live := . | replaceRE "^https?://(www.)?" "" | strings.TrimSuffix "/" }}
+          {{- if not (strings.HasPrefix $live $host) }}
+          <p class="print-cv__link">Live site: <a href="{{ . }}">{{ $live }}</a></p>
+          {{- end }}
+          {{- end }}
         </div>
       </li>
       {{- end }}

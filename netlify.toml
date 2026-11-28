@@ -75,6 +75,29 @@
 #   everything else -> scripts/build-pipeline.js copies static/robots-dev.txt to /robots.txt
 # (Netlify redirect/header rules do not support a `Context` condition.)
 
+# Legacy portfolio URLs (the 2023 Vite/React site used /projects/<slug>):
+# keep old links, résumés and search results working.
+[[redirects]]
+  from = "/projects/lilac"
+  to = "/portfolio/loveislikeacandle/"
+  status = 301
+[[redirects]]
+  from = "/projects/macncheese"
+  to = "/portfolio/macncheesebar/"
+  status = 301
+[[redirects]]
+  from = "/projects/portfolio"
+  to = "/portfolio/isaiahdavisdesigns/"
+  status = 301
+[[redirects]]
+  from = "/projects/:slug"
+  to = "/portfolio/:slug/"
+  status = 301
+[[redirects]]
+  from = "/projects"
+  to = "/portfolio/"
+  status = 301
+
 [[redirects]]
   from = "/admin/*"
   to = "/admin/index.html"

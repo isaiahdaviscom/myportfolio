@@ -3,7 +3,7 @@ title: "How I Cut Page Load Times by 72% Without a Single Framework"
 description: "A practical walkthrough of the audit-first, vanilla-JS approach that brought three enterprise dashboards from 6-second loads down to 1.7 seconds — inside a corporate IT environment with strict security review."
 date: 2026-02-10T09:00:00-06:00
 lastmod: 2026-02-10T09:00:00-06:00
-draft: false
+draft: true
 tags:
   - performance
   - frontend
