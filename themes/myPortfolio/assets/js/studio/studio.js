@@ -5,11 +5,11 @@
  */
 import './studio.css';
 import { SPECS } from './specs.js';
-import { hookSlide, loadImage, renderCrop, textSlide } from './render.js';
+import { fitSlide, hookSlide, loadImage, renderCrop, textSlide } from './render.js';
 import { renderView } from './views.js';
 
 /**
- * @typedef {{kind:'text'|'hook', eyebrow:string, title?:string, summary?:string, image?:string, source?:HTMLImageElement, hook?:string}} Generated
+ * @typedef {{kind:'text'|'hook'|'fit', eyebrow?:string, title?:string, summary?:string, image?:string, source?:HTMLImageElement, hook?:string}} Generated
  * @typedef {{img:HTMLImageElement, zoom:number, focusX:number, focusY:number, alt:string, out:string, generated?:Generated, opening?:boolean}} Slide
  */
 
@@ -75,24 +75,26 @@ async function rerender(slide) {
   if (g) {
     const image = g.source || (g.image ? await loadImage(g.image) : undefined);
     const source =
-      g.kind === 'hook'
-        ? await hookSlide({
-            size: size(),
-            image,
-            eyebrow: g.eyebrow,
-            hook: g.hook,
-            footer: footer(),
-            bottomInset: bottomInset()
-          })
-        : await textSlide({
-            size: size(),
-            eyebrow: g.eyebrow,
-            title: g.title,
-            summary: g.summary,
-            image,
-            footer: footer(),
-            bottomInset: bottomInset()
-          });
+      g.kind === 'fit'
+        ? fitSlide(image, size())
+        : g.kind === 'hook'
+          ? await hookSlide({
+              size: size(),
+              image,
+              eyebrow: g.eyebrow,
+              hook: g.hook,
+              footer: footer(),
+              bottomInset: bottomInset()
+            })
+          : await textSlide({
+              size: size(),
+              eyebrow: g.eyebrow,
+              title: g.title,
+              summary: g.summary,
+              image,
+              footer: footer(),
+              bottomInset: bottomInset()
+            });
     slide.img = await loadImage(source);
   }
   slide.out = renderCrop(slide.img, size(), slide);
@@ -217,6 +219,9 @@ function draw() {
   $('#tab-feed').textContent = story ? 'Story' : 'Feed';
   const series = state.source.startsWith('series');
   $('[data-opening] option[value="story"]').disabled = series;
+  $('[data-opening] option[value="title"]').textContent = series
+    ? 'Title cover'
+    : 'Image cover, then text';
   $('[data-opening-note]').textContent = series
     ? 'A series opens with a title cover or goes straight to part 1.'
     : state.opening === 'story' && state.source.startsWith('case')
@@ -273,21 +278,26 @@ async function caseSlides(c, opening, hook) {
     await rerender(slide);
     return slide;
   };
-  if (opening === 'straight') return [await plain(`${c.title}: ${c.summary}`)];
-  if (opening === 'title') {
-    return [
-      await made(
-        {
-          kind: 'text',
-          eyebrow: c.code ? `Case study · ${c.code}` : 'Case study',
-          title: hook || c.title,
-          summary: c.summary,
-          image: c.image
-        },
-        `Cover: ${hook || c.title}`
-      ),
-      await plain(c.title)
-    ];
+  if (opening !== 'story') {
+    // the cover is the picture alone; the words follow, then the rest of the pictures
+    const slides = [await plain(`${c.title}: ${c.summary}`)];
+    if (opening === 'title') {
+      slides.push(
+        await made(
+          {
+            kind: 'text',
+            eyebrow: c.code ? `Case study · ${c.code}` : 'Case study',
+            title: hook || c.title,
+            summary: c.summary,
+            image: c.image
+          },
+          `Text slide: ${hook || c.title}. ${c.summary}`
+        )
+      );
+    }
+    for (const extra of c.more)
+      slides.push(await made({ kind: 'fit', image: extra.src }, extra.alt || c.title));
+    return slides;
   }
   const slides = [
     await made(
@@ -371,17 +381,29 @@ async function ownOpening() {
           title: hook,
           source: first.img
         };
-  state.slides.unshift(await made(generated, hook, { opening: true }));
+  // a hook leads; a text slide follows the cover picture
+  const at = state.opening === 'story' ? 0 : 1;
+  state.slides.splice(at, 0, await made(generated, hook, { opening: true }));
 }
 
+let build = 0;
+
 async function applyOpening() {
+  const run = ++build;
   const [kind, index] = state.source.split(':');
   const hook = $('[data-hook]').value.trim();
-  if (kind === 'case')
-    state.slides = await caseSlides(content.cases[Number(index)], state.opening, hook);
-  else if (kind === 'series')
-    state.slides = await seriesSlides(content.series[Number(index)], state.opening, hook);
-  else await ownOpening();
+  if (kind === 'own') await ownOpening();
+  else {
+    // projects with many pictures take a few seconds; a later choice wins
+    status('Building slides…');
+    const slides =
+      kind === 'case'
+        ? await caseSlides(content.cases[Number(index)], state.opening, hook)
+        : await seriesSlides(content.series[Number(index)], state.opening, hook);
+    if (run !== build) return;
+    state.slides = slides;
+    status(`${slides.length} slide${slides.length > 1 ? 's' : ''} ready.`);
+  }
   state.active = 0;
   draw();
 }
@@ -426,8 +448,8 @@ async function fromSource(value) {
   if (!value) return draw();
   const [kind, index] = value.split(':');
   const item = kind === 'case' ? content.cases[Number(index)] : content.series[Number(index)];
-  // defaults: a series opens with its title; a single case study goes straight in
-  state.opening = kind === 'series' ? 'title' : 'straight';
+  // default: a title cover for a series; image, then text, for a case study
+  state.opening = 'title';
   $('[data-opening]').value = state.opening;
   $('[data-hook]').value = '';
   $('[data-project]').value = item.code || '';

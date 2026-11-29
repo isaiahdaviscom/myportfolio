@@ -1,0 +1,13 @@
+{{- /*
+  URL of a built file in static/, versioned by its content.
+  Input : the path under static/, for example "css/styles.min.css".
+  Output: "/css/styles.min.css?v=1a2b3c4d".
+  These files keep the same name between deploys, so without a new URL a browser
+  (or a CDN) can keep serving an old copy.
+*/ -}}
+{{- $url := relURL . -}}
+{{- $file := printf "static/%s" . -}}
+{{- if fileExists $file -}}
+  {{- $url = printf "%s?v=%s" $url (substr (md5 (readFile $file)) 0 8) -}}
+{{- end -}}
+{{- return $url -}}
