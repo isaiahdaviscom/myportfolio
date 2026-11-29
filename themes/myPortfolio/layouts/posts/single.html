@@ -107,6 +107,10 @@
           {{ $wordCount }} words
         </span>
 
+        {{- with (partial "project-id.html" .).code }}
+        <span class="bs-chip bs-chip--muted" role="listitem">Project {{ . }}</span>
+        {{- end }}
+
         {{- /* Category tag(s) */ -}}
         {{- range $categories }}
         <span class="bs-chip bs-chip--accent" role="listitem">{{ . | title }}</span>

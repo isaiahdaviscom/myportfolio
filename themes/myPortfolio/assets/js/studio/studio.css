@@ -1,0 +1,715 @@
+/*
+  Instagram preview studio (development only).
+  1. Page and editor  2. Phone frame and feed  3. Grids  4. Reels  5. Search
+*/
+
+/* -- 1. Page and editor ------------------------------------------------------ */
+.studio [hidden] {
+  display: none !important; /* fields set display:grid, which would beat [hidden] */
+}
+
+.studio {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-5) var(--space-20);
+  color: var(--color-text-primary);
+}
+
+.studio__eyebrow {
+  font-size: var(--type-label);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.studio__title {
+  font-size: var(--type-h1);
+  line-height: 1.1;
+}
+
+.studio__lede {
+  max-width: 62ch;
+  margin-top: var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+.studio__layout {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+@media (width >= 60rem) {
+  .studio__layout {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    align-items: start;
+  }
+
+  .studio__preview {
+    position: sticky;
+    top: calc(var(--space-20) + var(--space-2));
+    max-height: calc(100vh - var(--space-24));
+    overflow: auto;
+  }
+}
+
+@media (width < 60rem) {
+  .studio__preview {
+    order: -1;
+  }
+}
+
+.studio__group {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4) 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  min-width: 0;
+}
+
+.studio__group legend {
+  padding-right: var(--space-3);
+  font-size: var(--type-title);
+  font-weight: var(--font-semibold);
+}
+
+.studio__field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--type-small);
+}
+
+.studio__field small,
+.studio__note,
+.studio__status {
+  font-size: var(--type-label);
+  color: var(--color-text-muted);
+}
+
+.studio input[type='text'],
+.studio select,
+.studio textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.studio__check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--type-small);
+}
+
+.studio__segmented {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.studio__segmented span {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+
+.studio__segmented input {
+  position: absolute;
+  opacity: 0;
+}
+
+.studio__segmented input:checked + span {
+  border-color: var(--color-accent-solid);
+  background: var(--color-accent-solid);
+  color: #fff;
+}
+
+.studio__segmented input:focus-visible + span {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.studio__slides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.studio__slides button {
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: pointer;
+}
+
+.studio__slides button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+}
+
+.studio__slides img {
+  display: block;
+  width: 4rem;
+  height: 5rem;
+  object-fit: cover;
+}
+
+.studio__slide-controls {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.studio__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.studio__checks {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-small);
+}
+
+.studio__checks li {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.studio__checks .is-ok {
+  color: var(--color-success);
+}
+
+.studio__checks .is-warn {
+  color: var(--color-warning-text, #92400e);
+  font-weight: var(--font-semibold);
+}
+
+.studio__tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.studio__tabs button {
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--type-small);
+  cursor: pointer;
+}
+
+.studio__tabs button[aria-selected='true'] {
+  border-bottom-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+  font-weight: var(--font-semibold);
+}
+
+/* -- 2. Phone frame and feed (Instagram's own dark-on-white look) ------------ */
+.studio__phone {
+  max-width: 24.375rem;
+  margin: var(--space-4) auto 0;
+  padding-bottom: var(--space-3);
+  border: 1px solid #dbdbdb;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: #fff;
+  color: #111;
+  font-size: var(--type-label);
+}
+
+.studio__phone p {
+  color: inherit;
+}
+
+.ig-bar,
+.ig-profile,
+.ig-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.ig-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ig-profile .ig-avatar {
+  width: 4rem;
+  height: 4rem;
+}
+
+.ig-frame,
+.ig-reel {
+  position: relative;
+  overflow: hidden;
+  background: #efefef;
+}
+
+.ig-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ig-empty {
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  color: #737373;
+}
+
+.ig-counter,
+.ig-badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+}
+
+.ig-nav {
+  position: absolute;
+  top: 50%;
+  width: 2rem;
+  height: 2rem;
+  margin-top: -1rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: #111;
+  cursor: pointer;
+}
+
+.ig-nav--prev {
+  left: var(--space-2);
+}
+
+.ig-nav--next {
+  right: var(--space-2);
+}
+
+.ig-actions svg,
+.ig-search svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.ig-badge svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.ig-spacer {
+  flex: 1;
+}
+
+.ig-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-inline: auto;
+}
+
+.ig-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c7c7c7;
+}
+
+.ig-dots i.on {
+  background: #0095f6;
+}
+
+.ig-caption,
+.ig-hint,
+.ig-subhead {
+  padding-inline: var(--space-3);
+  white-space: pre-line;
+}
+
+.ig-tag {
+  color: #00376b;
+}
+
+.ig-more {
+  border: 0;
+  background: none;
+  color: #737373;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ig-hint {
+  margin-top: var(--space-3);
+  color: #555;
+  white-space: normal;
+}
+
+.studio__phone .ig-hint {
+  color: #555;
+}
+
+.ig-hint--center {
+  padding-block: var(--space-12);
+  text-align: center;
+}
+
+.ig-subhead {
+  margin-block: var(--space-4) var(--space-2);
+  font-size: var(--type-small);
+  color: #111;
+}
+
+/* -- 3. Grids ---------------------------------------------------------------- */
+.ig-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #dbdbdb;
+  text-align: center;
+}
+
+.ig-tabs span {
+  padding: var(--space-2);
+  color: #737373;
+}
+
+.ig-tabs .on {
+  border-bottom: 1px solid #111;
+  color: #111;
+}
+
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.ig-tile {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #efefef;
+}
+
+.ig-tile--new {
+  outline: 3px solid #0095f6;
+  outline-offset: -3px;
+}
+
+.ig-tile__badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: #fff;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+
+.ig-tile__badge svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* -- 4. Reels ---------------------------------------------------------------- */
+.ig-reel {
+  aspect-ratio: 9 / 16;
+  color: #fff;
+}
+
+.ig-reel__rail {
+  position: absolute;
+  right: var(--space-3);
+  bottom: 18%;
+  display: grid;
+  gap: var(--space-4);
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.7));
+}
+
+.ig-reel__rail svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.ig-reel__caption {
+  position: absolute;
+  left: var(--space-3);
+  right: 4rem;
+  bottom: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.ig-reel__caption p {
+  width: 100%;
+  color: #fff;
+}
+
+/* Safe areas as a share of 1080 × 1920 (see specs.js) */
+.ig-guide {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(220, 38, 38, 0.28);
+  color: #fff;
+  text-shadow: 0 0 3px #000;
+}
+
+.ig-guide span {
+  position: absolute;
+  left: 4px;
+  bottom: 2px;
+}
+
+.ig-guide--top {
+  inset: 0 0 auto;
+  height: 11.5%;
+}
+
+.ig-guide--bottom {
+  inset: auto 0 0;
+  height: 22.9%;
+}
+
+.ig-guide--bottom span {
+  top: 2px;
+  bottom: auto;
+}
+
+.ig-guide--right {
+  top: 45%;
+  bottom: 22.9%;
+  right: 0;
+  width: 13.9%;
+}
+
+/* the 3:4 area the profile grid keeps: 240 px off the top and bottom */
+.ig-guide--grid {
+  inset: 12.5% 0;
+  background: none;
+  border-block: 2px dashed #fff;
+}
+
+.ig-guide--grid span {
+  inset: 2px 4px auto auto;
+}
+
+/* the parts of a 4:5 post the 3:4 grid cuts off each side (about 3.1% each) */
+.ig-guide--sides {
+  inset: 0;
+  background: none;
+}
+
+.ig-guide--sides::before,
+.ig-guide--sides::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 3.1%;
+  background: rgba(220, 38, 38, 0.45);
+}
+
+.ig-guide--sides::before {
+  left: 0;
+}
+
+.ig-guide--sides::after {
+  right: 0;
+}
+
+.ig-guide--sides span {
+  inset: 6px auto auto 6px;
+}
+
+/* -- 5. Search --------------------------------------------------------------- */
+.ig-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 0.75rem;
+  background: #efefef;
+  color: #555;
+}
+
+.ig-hits {
+  width: calc(100% - 2 * var(--space-3));
+  margin-inline: var(--space-3);
+  border-collapse: collapse;
+}
+
+.ig-hits th,
+.ig-hits td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid #efefef;
+  text-align: left;
+}
+
+.ig-hits .yes {
+  color: #047857;
+  font-weight: var(--font-semibold);
+}
+
+.ig-hits .no {
+  color: #b91c1c;
+}
+
+/* -- 6. Stories and Highlights ---------------------------------------------- */
+.ig-story {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+}
+
+.ig-story__bars {
+  position: absolute;
+  inset: var(--space-2) var(--space-2) auto;
+  display: flex;
+  gap: 3px;
+}
+
+.ig-story__bars i {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.ig-story__bars i.on {
+  background: #fff;
+}
+
+.ig-story__who {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.ig-story__who span {
+  opacity: 0.8;
+}
+
+.ig-story__reply {
+  position: absolute;
+  inset: auto var(--space-3) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+/* safe areas as a share of 1080 × 1920 (see specs.js) */
+.ig-guide--story-top {
+  inset: 0 0 auto;
+  height: 13%;
+}
+
+.ig-guide--story-bottom {
+  inset: auto 0 0;
+  height: 17.7%;
+}
+
+.ig-guide--story-bottom span {
+  top: 2px;
+  bottom: auto;
+}
+
+.ig-sticker {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 85%;
+  padding: var(--space-2) var(--space-3);
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #00376b;
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ig-tap {
+  position: absolute;
+  top: 15%;
+  bottom: 20%;
+  width: 35%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ig-tap:disabled {
+  cursor: default;
+}
+
+.ig-tap--prev {
+  left: 0;
+}
+
+.ig-tap--next {
+  right: 0;
+}
+
+.ig-highlights {
+  display: flex;
+  gap: var(--space-4);
+  padding: 0 var(--space-3) var(--space-3);
+  overflow-x: auto;
+}
+
+.ig-highlights figure {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.ig-highlights .ig-media {
+  width: 3.5rem;
+  height: 3.5rem;
+  min-height: 0;
+  border: 2px solid #dbdbdb;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.ig-highlights .is-new .ig-media {
+  border-color: #0095f6;
+}

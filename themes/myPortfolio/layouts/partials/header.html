@@ -248,7 +248,7 @@ Stories overlay panel (2 slides) Business hours (All times Chicago / Central): A
   function runFilter(q) {
     var t = q.toLowerCase().split(/\s+/).filter(Boolean);
     return t.length ? siteIndex.filter(function (p) {
-      var h = [p.title, p.description, p.section, p.series, (p.tags || []).join(' ')].join(' ').toLowerCase();
+      var h = [p.title, p.description, p.section, p.series, p.projectId, (p.tags || []).join(' ')].join(' ').toLowerCase();
       return t.every(function (tok) { return h.indexOf(tok) !== -1; });
     }).slice(0, 12) : [];
   }

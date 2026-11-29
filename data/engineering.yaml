@@ -4,7 +4,7 @@ facts:
   - label: 'Runtime JavaScript dependencies'
     value: '0'
   - label: 'Component partials'
-    value: '40'
+    value: '41'
   - label: 'Storybook stories'
     value: '16'
   - label: 'CI workflows'

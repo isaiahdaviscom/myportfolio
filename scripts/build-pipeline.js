@@ -65,7 +65,8 @@ class BuildPipeline {
       'static/css/styles.css',
       'static/css/styles.min.css',
       'static/js/main.js',
-      'static/js/feedback'
+      'static/js/feedback',
+      'static/js/studio'
     ];
 
     for (const target of cleanTargets) {
@@ -147,6 +148,13 @@ class BuildPipeline {
             { stdio: this.verbose ? 'inherit' : 'pipe' }
           );
           console.log('   Feedback widget built (development only)');
+
+          // Development-only Instagram preview studio (/preview-studio/, a draft page).
+          const studio = path.join(this.projectRoot, 'themes/myPortfolio/assets/js/studio/studio.js');
+          execSync(`npx esbuild ${studio} --bundle --format=esm --minify --outdir=static/js/studio`, {
+            stdio: this.verbose ? 'inherit' : 'pipe'
+          });
+          console.log('   Preview studio built (development only)');
         }
       } else {
         console.log('   No JavaScript source found, skipping');

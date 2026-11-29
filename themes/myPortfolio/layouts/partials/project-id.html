@@ -1,0 +1,17 @@
+{{- /*
+  Project ID for a page, from data/projects.yaml.
+  Input : a page. Posts in a series take the series' id.
+  Output: dict "code" (IDD-001) and "short" (001), or an empty dict.
+*/ -}}
+{{- $paths := slice .RelPermalink -}}
+{{- with .Params.series -}}
+  {{- range . }}{{ $paths = $paths | append (printf "/series/%s/" (urlize .)) }}{{ end -}}
+{{- end -}}
+{{- $result := dict -}}
+{{- range site.Data.projects -}}
+  {{- if and (not $result.code) (in $paths .path) -}}
+    {{- $short := printf "%03d" (int .id) -}}
+    {{- $result = dict "code" (printf "IDD-%s" $short) "short" $short -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

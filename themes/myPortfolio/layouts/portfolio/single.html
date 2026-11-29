@@ -45,8 +45,9 @@
       <div class="cs-hero__layout">
         <div class="cs-hero__main">
           {{- $engagement := partial "engagement-label.html" . }}
+          {{- $projectId := partial "project-id.html" . }}
           {{- with partial "engagement-eyebrow.html" . }}
-          <span class="cs-hero__eyebrow">{{ . }}</span>
+          <span class="cs-hero__eyebrow">{{ . }}{{ with $projectId.code }} &middot; {{ . }}{{ end }}</span>
           {{- end }}
           {{- if and (not (partial "engagement-is-client-work.html" .)) .Params.client }}
           <p class="cs-hero__disclaimer">{{ $engagement }}: not commissioned by or affiliated with {{ .Params.client }}.</p>
