@@ -54,6 +54,13 @@ test.describe('pages', () => {
   }
 });
 
+test('development-only pages are not published', async ({ page }) => {
+  for (const path of ['/preview-studio/', '/kitchen-sink/']) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(404);
+  }
+});
+
 test.describe('navigation', () => {
   test('main menu lists the approved sections, with Contact as the button', async ({
     page,
