@@ -19,7 +19,15 @@
       {{- $cards = $cards | append (dict "eyebrow" "Process" "title" .phase "text" .desc) -}}
     {{- end -}}
   {{- end -}}
-  {{- $items = $items | append (dict "title" .Title "summary" .Description "image" .Params.featured_image "url" (printf "https://isaiahdavis.com%s" .RelPermalink) "tags" (.Params.tags | default slice) "code" ($id.code | default "") "short" ($id.short | default "") "cards" $cards) -}}
+  {{- /* the other pictures shown on the case study page, in page order */ -}}
+  {{- $more := slice -}}
+  {{- $p := . -}}
+  {{- with $p.Params.story_image }}{{ $more = $more | append (dict "src" . "alt" ($p.Params.story_image_alt | default "")) }}{{ end -}}
+  {{- range .Params.full_bleed_sections }}{{ $more = $more | append (dict "src" .image "alt" (.alt | default "")) }}{{ end -}}
+  {{- with $p.Params.process_image }}{{ $more = $more | append (dict "src" . "alt" ($p.Params.process_image_alt | default "")) }}{{ end -}}
+  {{- with $p.Params.artifact_image }}{{ $more = $more | append (dict "src" . "alt" ($p.Params.artifact_image_alt | default "")) }}{{ end -}}
+  {{- range $p.Params.gallery }}{{ $more = $more | append (dict "src" .src "alt" (.alt | default "")) }}{{ end -}}
+  {{- $items = $items | append (dict "more" $more "title" .Title "summary" .Description "image" .Params.featured_image "url" (printf "https://isaiahdavis.com%s" .RelPermalink) "tags" (.Params.tags | default slice) "code" ($id.code | default "") "short" ($id.short | default "") "cards" $cards) -}}
 {{- end -}}
 {{- $series := slice -}}
 {{- range $name, $pages := site.Taxonomies.series -}}
@@ -59,14 +67,14 @@
           <span>Opening (first slide)</span>
           <select data-opening>
             <option value="title">Title cover</option>
-            <option value="straight">Straight in: the work itself</option>
+            <option value="straight">Images only</option>
             <option value="story">Story-like: hook, details, call to read</option>
           </select>
           <small data-opening-note></small>
         </label>
         <label class="studio__field" data-hook-field>
-          <span>Cover title or hook line</span>
-          <input type="text" data-hook placeholder="What should the first slide say?">
+          <span>Headline or hook line</span>
+          <input type="text" data-hook placeholder="Replaces the project title">
         </label>
         <label class="studio__field">
           <span>Project ID</span>
@@ -169,6 +177,6 @@
   </div>
 </div>
 
-<link rel="stylesheet" href="{{ "js/studio/studio.css" | relURL }}">
-<script type="module" src="{{ "js/studio/studio.js" | relURL }}"></script>
+<link rel="stylesheet" href="{{ partial "asset-url.html" "js/studio/studio.css" }}">
+<script type="module" src="{{ partial "asset-url.html" "js/studio/studio.js" }}"></script>
 {{ end }}

@@ -1,12 +1,14 @@
 ﻿---
 title: "Spark Conference"
 description: "Academic project: a conference-website redesign concept focused on the registration path, information architecture and a reusable design system."
-date: 2020-01-01T00:00:00Z
+date: 2015-06-01T00:00:00Z
 draft: false
 weight: 90
 engagement_type: "academic"
 role: "Web & UX Design"
-year: "2020"
+year: "2015"
+start_date: "2015-06"
+end_date: "2015-07"
 client: "Spark Conference"
 featured_image: "/images/514/sparkconference-cover.jpg"
 # Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).

@@ -1,12 +1,14 @@
 ﻿---
 title: "Empire Magazine"
 description: "Academic project: an editorial web redesign concept with a modular article layout system and a typography-led reading experience."
-date: 2019-01-01T00:00:00Z
+date: 2015-06-01T00:00:00Z
 draft: false
 weight: 80
 engagement_type: "academic"
 role: "Editorial Web Design"
-year: "2019"
+year: "2015"
+start_date: "2015-06"
+end_date: "2015-07"
 client: "Empire Magazine"
 featured_image: "/images/514/empire-cover.jpg"
 # Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).

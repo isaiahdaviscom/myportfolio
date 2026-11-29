@@ -42,6 +42,27 @@ export function renderCrop(img, size, view) {
   return canvas.toDataURL('image/jpeg', 0.92);
 }
 
+/**
+ * The whole picture centred on the brand background, so wide screenshots are not
+ * cut down to the slide's shape.
+ * @param {HTMLImageElement} img
+ * @param {{w:number,h:number}} size
+ */
+export function fitSlide(img, size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size.w;
+  canvas.height = size.h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = COLORS.bg;
+  ctx.fillRect(0, 0, size.w, size.h);
+  const scale = Math.min(size.w / img.naturalWidth, size.h / img.naturalHeight);
+  const w = img.naturalWidth * scale;
+  const h = img.naturalHeight * scale;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, (size.w - w) / 2, (size.h - h) / 2, w, h);
+  return canvas.toDataURL('image/png');
+}
+
 /** Wrap text to a width; returns lines. */
 function wrap(ctx, text, maxWidth) {
   const lines = [];

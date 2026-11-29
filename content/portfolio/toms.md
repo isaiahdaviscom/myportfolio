@@ -1,12 +1,14 @@
 ﻿---
 title: "Toms"
 description: "Academic project: a multi-platform campaign concept built on one flexible layout system that adapts across digital, social, print and email."
-date: 2019-06-01T00:00:00Z
+date: 2015-06-01T00:00:00Z
 draft: false
 weight: 70
 engagement_type: "academic"
 role: "Campaign & Graphic Design"
-year: "2019"
+year: "2015"
+start_date: "2015-06"
+end_date: "2015-07"
 client: "Toms"
 featured_image: "/images/514/toms-cover.jpg"
 # Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).
