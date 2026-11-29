@@ -353,7 +353,7 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 13px;
+    font-size: var(--type-small);
     transition: background 0.15s ease;
   }
 
@@ -384,7 +384,7 @@
   }
 
   .stories-author-name {
-    font-size: 13px;
+    font-size: var(--type-small);
     font-weight: 650;
     color: white;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
@@ -392,7 +392,7 @@
   }
 
   .stories-author-meta {
-    font-size: 11px;
+    font-size: var(--type-label);
     color: rgba(255, 255, 255, 0.6);
     line-height: 1;
   }
@@ -426,7 +426,7 @@
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 9999px;
     padding: 5px 13px;
-    font-size: 12px;
+    font-size: var(--type-label);
     font-weight: 500;
     color: white;
     align-self: flex-start;
@@ -456,7 +456,7 @@
 
   /* Headline */
   .stories-headline {
-    font-size: clamp(26px, 7vw, 36px);
+    font-size: var(--type-h1);
     font-weight: 800;
     line-height: 1.1;
     color: white;
@@ -467,7 +467,7 @@
 
   /* Subtext */
   .stories-subtext {
-    font-size: 14px;
+    font-size: var(--type-small);
     color: rgba(255, 255, 255, 0.82);
     line-height: 1.5;
     margin: 0;
@@ -481,7 +481,7 @@
     align-self: flex-start;
     background: white;
     color: #0f172a;
-    font-size: 13px;
+    font-size: var(--type-small);
     font-weight: 650;
     padding: 9px 20px;
     border-radius: 9999px;
@@ -514,7 +514,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 13.5px;
+    font-size: var(--type-small);
     font-weight: 600;
     color: rgba(255, 255, 255, 0.92);
     background: rgba(255, 255, 255, 0.08);
@@ -553,7 +553,7 @@
   }
 
   .stories-stat__value {
-    font-size: 22px;
+    font-size: var(--type-h3);
     font-weight: 800;
     color: white;
     line-height: 1;
@@ -561,7 +561,7 @@
   }
 
   .stories-stat__label {
-    font-size: 10.5px;
+    font-size: var(--type-label);
     font-weight: 500;
     color: rgba(255, 255, 255, 0.6);
     text-align: center;

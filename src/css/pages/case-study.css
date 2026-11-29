@@ -170,12 +170,7 @@
 }
 
 .cs-hero__title {
-  font-size: clamp(
-    var(--text-3xl),
-    8cqi,
-    var(--text-5xl)
-  ); /* was 4.5vw — now relative to cs-content */
-
+  font-size: var(--type-h1); /* was 4.5vw — now relative to cs-content */
   font-weight: var(--font-extrabold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
@@ -391,7 +386,7 @@
 }
 
 .cs-metric-tile__value {
-  font-size: clamp(var(--text-2xl), 10cqi, var(--text-4xl)); /* scales with metric-tile container */
+  font-size: var(--type-h1); /* scales with metric-tile container */
   font-weight: var(--font-extrabold);
   line-height: var(--leading-none);
   color: var(--tile-accent, var(--color-accent));
@@ -523,7 +518,7 @@
 }
 
 .cs-section__heading {
-  font-size: var(--comfort-h3); /* clamp(xl, 3cqi, 2xl) — was 2.5vw, now cs-content container */
+  font-size: var(--type-h2); /* clamp(xl, 3cqi, 2xl) — was 2.5vw, now cs-content container */
   font-weight: var(--font-bold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
@@ -566,7 +561,7 @@
 
 .cs-spotlight-card__icon {
   margin: 0 0 var(--space-1) 0;
-  font-size: 1.2rem;
+  font-size: var(--type-h3);
 }
 
 .cs-spotlight-card__kicker {
@@ -1151,7 +1146,7 @@
 }
 
 .cs-editorial-image__icon {
-  font-size: 2rem;
+  font-size: var(--type-h2);
   opacity: 0.3;
   line-height: 1;
 }
@@ -1734,7 +1729,7 @@
   }
 
   .cs-metric-tile__value {
-    font-size: var(--text-3xl);
+    font-size: var(--type-h1);
   }
 
   .cs-hero {

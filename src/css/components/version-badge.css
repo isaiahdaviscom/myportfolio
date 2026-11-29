@@ -65,7 +65,7 @@
   /* ── Size variants ──────────────────────────────────────── */
 
   .version-badge--xs {
-    font-size: 0.65rem;
+    font-size: var(--type-label);
   }
 
   .version-badge--xs .version-badge__label,

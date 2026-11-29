@@ -21,13 +21,10 @@
    ALL LIGHT-MODE TOKENS (single :root block — required by no-duplicate-selectors)
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* ── Global base font scale: 13px = 81.25% of browser default 16px ─────────
-   All rem units in the design token system scale proportionally.
-   Effect: --text-base (1rem) = 13px, --text-lg = 14.6px, --text-2xl = 19.5px.
-   Spacing tokens also scale down (--space-4 = 13px, --space-8 = 26px, etc.)
-   which is desirable — tighter baseline rhythm at compact body size. ────── */
+/* Root size is the reader's own browser setting (16px by default), so text set in
+   rem grows with it. The type scale lives in section 2. */
 html {
-  font-size: 81.25%;
+  font-size: 100%;
 }
 
 :root {
@@ -94,17 +91,43 @@ html {
   --font-serif: 'Georgia', 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono', monospace;
 
-  /* Scale */
-  --text-xs: 0.6875rem;
-  --text-sm: 0.8125rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
+  /* ── Type scale ──────────────────────────────────────────────────────────
+     Nine named text styles. Each grows smoothly from a 360px phone to a 1280px
+     desktop: clamp(min, base + slope×vw, max). The rem base keeps browser zoom
+     and font-size settings working. Documented in Storybook: Foundations/Typography.
+       style     phone → desktop   used for
+       hero      52 → 92px         the home name only
+       display   56 → 80px         the home name and other hero statements
+       h1        34 → 48px         page titles
+       h2        24 → 32px         section headings
+       h3        20 → 24px         sub-headings
+       title     17 → 18px         card and list titles
+       lead      18 → 20px         introductions, taglines
+       body      16px              reading text
+       small     15px              card text, UI, metadata
+       label     12 → 13px         eyebrows, chips, captions (smallest allowed)  */
+  --type-hero: clamp(3.25rem, 2.1rem + 5.1vw, 5.75rem);
+  --type-display: clamp(3.5rem, 2.913rem + 2.609vw, 5rem);
+  --type-h1: clamp(2.125rem, 1.783rem + 1.522vw, 3rem);
+  --type-h2: clamp(1.5rem, 1.304rem + 0.87vw, 2rem);
+  --type-h3: clamp(1.25rem, 1.152rem + 0.435vw, 1.5rem);
+  --type-title: clamp(1.0625rem, 1.038rem + 0.109vw, 1.125rem);
+  --type-lead: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);
+  --type-body: 1rem;
+  --type-small: 0.9375rem;
+  --type-label: clamp(0.75rem, 0.726rem + 0.109vw, 0.8125rem);
+
+  /* Size tokens used across components: all point at the named styles above. */
+  --text-xs: var(--type-label);
+  --text-sm: var(--type-small);
+  --text-base: var(--type-body);
+  --text-lg: var(--type-lead);
+  --text-xl: var(--type-h3);
+  --text-2xl: var(--type-h2);
+  --text-3xl: var(--type-h1);
+  --text-4xl: var(--type-h1);
+  --text-5xl: var(--type-display);
+  --text-6xl: var(--type-display);
 
   /* Weights */
   --font-normal: 400;
@@ -113,12 +136,13 @@ html {
   --font-bold: 700;
   --font-extrabold: 800;
 
-  /* Leading */
+  /* Leading: headings tight, reading text open */
   --leading-none: 1;
+  --leading-display: 1.05;
   --leading-tight: 1.2;
   --leading-snug: 1.35;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.65;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
 
   /* Tracking */
   --tracking-tight: -0.025em;
@@ -126,32 +150,20 @@ html {
   --tracking-wide: 0.025em;
   --tracking-widest: 0.1em;
 
-  /* ── Typography tiers ────────────────────────────────────────────────────
-     Two modes drive all font scaling across the site:
-       COMFORT  — generous for long-form reading (hero, bio, blog prose,
-                  case study). Wide lines, relaxed leading.
-       COMPACT  — tight density for UI chrome (cards, chips, nav, metadata).
-                  Short lines, snug leading.
-
-     cqi activates inside container-type:inline-size ancestors (.container,
-     .card, .pf-card, etc.). The fixed clamp minimum is the legible fallback
-     when no container is present. ──────────────────────────────────────── */
-
-  --leading-comfort: 1.75; /* prose, hero taglines, bio text */
-  --leading-compact: 1.25; /* card bodies, nav links, metadata labels */
-
-  /* Comfort — wide reading contexts (scale with content-col container) */
-  --comfort-label: clamp(var(--text-xs), 1.2cqi, var(--text-sm));
-  --comfort-body: clamp(var(--text-base), 1.8cqi, var(--text-lg));
-  --comfort-h3: clamp(var(--text-xl), 3cqi, var(--text-2xl));
-  --comfort-h2: clamp(var(--text-2xl), 4.5cqi, var(--text-4xl));
-  --comfort-h1: clamp(var(--text-3xl), 5.5cqi, var(--text-5xl));
-
-  /* Compact — card and UI containers (scale with component container) */
-  --compact-label: clamp(0.625rem, 1.2cqi, var(--text-xs));
-  --compact-body: clamp(0.75rem, 1.8cqi, var(--text-sm));
-  --compact-title: clamp(var(--text-sm), 3.5cqi, var(--text-xl));
-  --compact-heading: clamp(var(--text-base), 5cqi, var(--text-3xl));
+  /* ── Tier aliases ─────────────────────────────────────────────────────────
+     Older component styles name a "comfort" (reading) or "compact" (UI) tier;
+     both now resolve to the scale. Prefer --type-* in new CSS. */
+  --leading-comfort: var(--leading-relaxed);
+  --leading-compact: var(--leading-normal);
+  --comfort-label: var(--type-label);
+  --comfort-body: var(--type-body);
+  --comfort-h3: var(--type-h3);
+  --comfort-h2: var(--type-h2);
+  --comfort-h1: var(--type-h1);
+  --compact-label: var(--type-label);
+  --compact-body: var(--type-small);
+  --compact-title: var(--type-title);
+  --compact-heading: var(--type-h3);
 
   /* ── 3. SPACING ─────────────────────────────────────────────────────────── */
   --space-px: 1px;
@@ -465,5 +477,19 @@ html {
     --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
     --shadow-xl: 0 16px 56px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(0, 0, 0, 0.4);
     --shadow-accent: 0 4px 24px rgba(77, 141, 255, 0.25);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PHONE SPACING (below 48rem / 768px)
+   Text scales fluidly (section 2). Only the largest section gaps are trimmed on
+   phones, where they would otherwise read as empty screens.
+   ───────────────────────────────────────────────────────────────────────────── */
+@media (width < 48rem) {
+  :root {
+    --space-12: 2.5rem;
+    --space-16: 3.25rem;
+    --space-20: 4rem;
+    --space-24: 4.5rem;
   }
 }

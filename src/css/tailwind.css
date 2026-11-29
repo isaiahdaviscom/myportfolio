@@ -123,6 +123,9 @@
 /* 2.8 Editorial art direction — shared grid, typography and page surfaces */
 @import './components/editorial.css';
 
+/* Phone-only readability overrides: keep last */
+@import './utilities/mobile-reading.css';
+
 /* =============================================
    2. TAILWIND DIRECTIVES
    ============================================= */
