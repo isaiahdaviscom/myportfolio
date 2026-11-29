@@ -5,6 +5,8 @@
  * regress (navigation, contact form validation, search, résumé print).
  */
 const { test, expect } = require('@playwright/test');
+const fs = require('fs');
+const path = require('path');
 
 const PAGES = [
   { path: '/', h1: /Isaiah/ },
@@ -70,8 +72,8 @@ test.describe('project ids', () => {
     await expect(page.locator('.cs-hero__eyebrow')).toContainText('IDD-009');
     const index = await (await request.get('/index.json')).json();
     expect(index.find(p => p.url === '/portfolio/sandc/').projectId).toBe('IDD-009');
-    // Netlify applies _redirects; the local server serves it as a file
-    const redirects = await (await request.get('/_redirects')).text();
+    // Netlify consumes _redirects (it is never served), so check the built file
+    const redirects = fs.readFileSync(path.join(__dirname, '../../public/_redirects'), 'utf8');
     expect(redirects).toMatch(
       /^\/009 {2}\/portfolio\/sandc\/\?utm_source=shortlink&utm_campaign=idd-009 {2}302$/m
     );
