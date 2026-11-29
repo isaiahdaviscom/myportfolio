@@ -125,7 +125,7 @@
 
   <!-- Stylesheets with cache busting -->
   {{ if eq hugo.Environment "production" }}
-  <link rel="stylesheet" href="/css/styles.min.css">
+  <link rel="stylesheet" href="{{ partial "asset-url.html" "css/styles.min.css" }}">
   {{ else }}
   {{- /* Development: Add timestamp for cache busting */ -}}
   <link rel="stylesheet" href="/css/styles.css?v={{ now.Unix }}">

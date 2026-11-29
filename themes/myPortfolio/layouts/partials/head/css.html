@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" />
 {{- end }} {{- end }} {{- end }} {{- /* Inter font with cache busting for development */ -}} {{ if eq hugo.Environment
 "production" }}
-<link rel="stylesheet" href="/css/inter-font.css" />
+<link rel="stylesheet" href="{{ partial "asset-url.html" "css/inter-font.css" }}" />
 {{ else }}
 <link rel="stylesheet" href="/css/inter-font.css?v={{ now.Unix }}" />
 {{ end }}
