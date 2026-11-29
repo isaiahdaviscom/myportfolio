@@ -7,7 +7,8 @@ export const SPECS = {
     '4:5': { w: 1080, h: 1350 },
     '3:4': { w: 1080, h: 1440 },
     '1:1': { w: 1080, h: 1080 },
-    reel: { w: 1080, h: 1920 }
+    reel: { w: 1080, h: 1920 },
+    story: { w: 1080, h: 1920 }
   },
   /** Profile grid tiles are cropped to 3:4 from the centre. */
   gridRatio: 3 / 4,
@@ -15,6 +16,8 @@ export const SPECS = {
   reelFeedRatio: 4 / 5,
   /** Areas Instagram's controls cover on a 1080 × 1920 Reel (px). */
   reelSafe: { top: 220, bottom: 440, right: 150, left: 40 },
+  /** Areas a Story's top bar and reply bar cover (px of 1080 × 1920). Guides differ. */
+  storySafe: { top: 250, bottom: 340 },
   captionMax: 2200,
   captionPreview: 125,
   hashtagMax: 5,

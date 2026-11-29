@@ -1,0 +1,6 @@
+{{- /* Netlify redirects: short project links (isaiahdavis.com/001) from data/projects.yaml.
+       The utm tags let consented analytics show visits that came through a short link. */ -}}
+{{- range site.Data.projects }}
+{{- $short := printf "%03d" (int .id) }}
+/{{ $short }}  {{ .path }}?utm_source=shortlink&utm_campaign=idd-{{ $short }}  302
+{{- end }}

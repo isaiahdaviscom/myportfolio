@@ -5,6 +5,8 @@
  * regress (navigation, contact form validation, search, résumé print).
  */
 const { test, expect } = require('@playwright/test');
+const fs = require('fs');
+const path = require('path');
 
 const PAGES = [
   { path: '/', h1: /Isaiah/ },
@@ -59,6 +61,23 @@ test('development-only pages are not published', async ({ page }) => {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(404);
   }
+});
+
+test.describe('project ids', () => {
+  test('case study shows its id, search finds it, short link is generated', async ({
+    page,
+    request
+  }) => {
+    await page.goto('/portfolio/sandc/');
+    await expect(page.locator('.cs-hero__eyebrow')).toContainText('IDD-009');
+    const index = await (await request.get('/index.json')).json();
+    expect(index.find(p => p.url === '/portfolio/sandc/').projectId).toBe('IDD-009');
+    // Netlify consumes _redirects (it is never served), so check the built file
+    const redirects = fs.readFileSync(path.join(__dirname, '../../public/_redirects'), 'utf8');
+    expect(redirects).toMatch(
+      /^\/009 {2}\/portfolio\/sandc\/\?utm_source=shortlink&utm_campaign=idd-009 {2}302$/m
+    );
+  });
 });
 
 test.describe('navigation', () => {
