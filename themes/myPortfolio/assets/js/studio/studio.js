@@ -5,10 +5,13 @@
  */
 import './studio.css';
 import { SPECS } from './specs.js';
-import { loadImage, renderCrop, textSlide } from './render.js';
+import { hookSlide, loadImage, renderCrop, textSlide } from './render.js';
 import { renderView } from './views.js';
 
-/** @typedef {{img:HTMLImageElement, zoom:number, focusX:number, focusY:number, alt:string, out:string, generated?:{eyebrow:string,title:string,summary:string,image?:string}}} Slide */
+/**
+ * @typedef {{kind:'text'|'hook', eyebrow:string, title?:string, summary?:string, image?:string, source?:HTMLImageElement, hook?:string}} Generated
+ * @typedef {{img:HTMLImageElement, zoom:number, focusX:number, focusY:number, alt:string, out:string, generated?:Generated, opening?:boolean}} Slide
+ */
 
 const root = /** @type {HTMLElement} */ (document.querySelector('[data-studio]'));
 
@@ -21,6 +24,9 @@ const STORE = 'studio-draft';
 const state = {
   format: 'post',
   ratio: '4:5',
+  /** 'own', 'case:N' or 'series:N' */
+  source: 'own',
+  opening: 'straight',
   /** @type {Slide[]} */
   slides: [],
   active: 0,
@@ -28,20 +34,65 @@ const state = {
   expanded: false
 };
 
-const size = () => SPECS.sizes[state.format === 'reel' ? 'reel' : state.ratio];
+const size = () =>
+  SPECS.sizes[state.format === 'reel' || state.format === 'story' ? state.format : state.ratio];
+const bottomInset = () => (state.format === 'story' ? SPECS.storySafe.bottom : 0);
+
+/* ── Project ID ────────────────────────────────────────────────────────── */
+
+const projects = [...content.cases, ...content.series].filter(p => p.code);
+const project = () => projects.find(p => p.code === $('[data-project]').value);
+const shortLink = p => (p ? `isaiahdavis.com/${p.short}` : 'isaiahdavis.com');
+const footer = () => {
+  const p = project();
+  return p ? `${p.code} · ${shortLink(p)}` : 'isaiahdavis.com';
+};
+const PROJECT_LINE = /^Project IDD-\d{3} → \S+\n?/gm;
+
+/** Put the project reference in the caption, above any closing hashtags. */
+function setProjectLine() {
+  const p = project();
+  const box = $('[data-caption]');
+  let text = box.value
+    .replace(PROJECT_LINE, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trimEnd();
+  if (p) {
+    const line = `Project ${p.code} → ${shortLink(p)}`;
+    const tags = text.match(/(\n\n|^)(#[^\n]+)$/);
+    text = tags
+      ? `${text.slice(0, tags.index)}\n\n${line}\n\n${tags[2]}`.trim()
+      : `${text}${text ? '\n\n' : ''}${line}`;
+  }
+  box.value = text;
+  $('[data-sticker-text]').value = shortLink(p);
+}
 
 /* ── Rendering ─────────────────────────────────────────────────────────── */
 
 async function rerender(slide) {
-  if (slide.generated) {
-    const g = slide.generated;
-    const source = await textSlide({
-      size: size(),
-      eyebrow: g.eyebrow,
-      title: g.title,
-      summary: g.summary,
-      image: g.image ? await loadImage(g.image) : undefined
-    });
+  const g = slide.generated;
+  if (g) {
+    const image = g.source || (g.image ? await loadImage(g.image) : undefined);
+    const source =
+      g.kind === 'hook'
+        ? await hookSlide({
+            size: size(),
+            image,
+            eyebrow: g.eyebrow,
+            hook: g.hook,
+            footer: footer(),
+            bottomInset: bottomInset()
+          })
+        : await textSlide({
+            size: size(),
+            eyebrow: g.eyebrow,
+            title: g.title,
+            summary: g.summary,
+            image,
+            footer: footer(),
+            bottomInset: bottomInset()
+          });
     slide.img = await loadImage(source);
   }
   slide.out = renderCrop(slide.img, size(), slide);
@@ -56,52 +107,81 @@ const viewState = () => ({
   handle: $('[data-handle]').value.trim().replace(/^@/, ''),
   format: state.format,
   ratio: state.ratio,
-  caption: $('[data-caption]').value,
+  caption: state.format === 'story' ? '' : $('[data-caption]').value,
   keywords: $('[data-keywords]').value.trim(),
   guides: $('[data-guides]').checked,
   images: (state.format === 'reel' ? state.slides.slice(0, 1) : state.slides).map(s => s.out),
   alts: state.slides.map(s => s.alt),
   active: state.active,
   placeholders: content.cases.map(c => ({ image: c.image, title: c.title })),
-  expanded: state.expanded
+  expanded: state.expanded,
+  sticker: {
+    show: $('[data-sticker]').checked,
+    text: $('[data-sticker-text]').value,
+    y: Number($('[data-sticker-y]').value)
+  },
+  highlight: $('[data-highlight]').value.trim()
 });
 
 /** Plain-language checks against Instagram's limits. */
 function checks(v) {
   const out = [];
   const add = (ok, text) => out.push({ ok, text });
-  const tags = v.caption.match(/#[\p{L}\p{N}_]+/gu) || [];
+  const story = state.format === 'story';
+  const n = v.images.length;
   add(
-    state.slides.length > 0,
-    state.slides.length
-      ? `${v.images.length} image${v.images.length > 1 ? 's' : ''} ready at ${size().w} × ${size().h}`
+    n > 0,
+    n
+      ? `${n} image${n > 1 ? 's' : ''} ready at ${size().w} × ${size().h}`
       : 'Add at least one image'
   );
-  if (state.slides.length > SPECS.slideMax)
+  if (!story && state.slides.length > SPECS.slideMax)
     add(false, `Carousels hold at most ${SPECS.slideMax} slides`);
   const soft = state.slides.filter(
     s =>
       !s.generated &&
-      Math.min(s.img.naturalWidth / size().w, s.img.naturalHeight / size().h) * (1 / s.zoom) < 0.9
+      Math.min(s.img.naturalWidth / size().w, s.img.naturalHeight / size().h) / s.zoom < 0.9
   );
   if (soft.length)
     add(
       false,
       `${soft.length} image${soft.length > 1 ? 's are' : ' is'} smaller than the export size and may look soft`
     );
+  if (n) {
+    const missing = state.slides.filter(s => !s.alt.trim()).length;
+    add(
+      missing === 0,
+      missing
+        ? `${missing} slide${missing > 1 ? 's' : ''} missing alt text`
+        : 'Every slide has alt text'
+    );
+  }
+  if (story) {
+    if (v.sticker.show) {
+      const top = (SPECS.storySafe.top / 1920) * 100;
+      const bottom = 100 - (SPECS.storySafe.bottom / 1920) * 100;
+      const clear = v.sticker.y > top && v.sticker.y < bottom;
+      add(
+        clear,
+        clear
+          ? 'Link sticker is clear of the top and bottom bars'
+          : 'Move the link sticker away from the top and bottom bars'
+      );
+    }
+    add(
+      !!v.highlight,
+      v.highlight
+        ? `Save to the “${v.highlight}” Highlight so it stays on your profile`
+        : 'Name a Highlight, or the Story disappears after 24 hours'
+    );
+    return out;
+  }
+  const tags = v.caption.match(/#[\p{L}\p{N}_]+/gu) || [];
   add(
     v.caption.length <= SPECS.captionMax,
     `Caption ${v.caption.length} of ${SPECS.captionMax} characters`
   );
   add(tags.length <= SPECS.hashtagMax, `${tags.length} of ${SPECS.hashtagMax} hashtags`);
-  const missingAlt = state.slides.filter(s => !s.alt.trim()).length;
-  if (state.slides.length)
-    add(
-      missingAlt === 0,
-      missingAlt
-        ? `${missingAlt} slide${missingAlt > 1 ? 's' : ''} missing alt text`
-        : 'Every slide has alt text'
-    );
   if (v.keywords) {
     const opening = v.caption.slice(0, SPECS.captionPreview).toLowerCase();
     const found = v.keywords
@@ -127,8 +207,21 @@ function draw() {
         `<li class="${c.ok ? 'is-ok' : 'is-warn'}">${c.ok ? '✓' : '!'} <span>${c.text.replace(/</g, '&lt;')}</span></li>`
     )
     .join('');
+  const story = state.format === 'story';
   $('[data-count]').textContent = `${v.caption.length}/${SPECS.captionMax}`;
-  $('[data-ratio-field]').hidden = state.format === 'reel';
+  $('[data-ratio-field]').hidden = state.format === 'reel' || story;
+  $('[data-story-panel]').hidden = !story;
+  $('[data-caption-field]').hidden = story;
+  $('[data-keywords-field]').hidden = story;
+  $('[data-hook-field]').hidden = state.opening === 'straight';
+  $('#tab-feed').textContent = story ? 'Story' : 'Feed';
+  const series = state.source.startsWith('series');
+  $('[data-opening] option[value="story"]').disabled = series;
+  $('[data-opening-note]').textContent = series
+    ? 'A series opens with a title cover or goes straight to part 1.'
+    : state.opening === 'story' && state.source.startsWith('case')
+      ? 'Slides come from the case study’s highlight cards or process steps.'
+      : '';
   drawSlideList();
 }
 
@@ -148,8 +241,9 @@ function drawSlideList() {
   if (document.activeElement !== $('[data-alt]')) $('[data-alt]').value = s.alt;
 }
 
-/* ── Content ───────────────────────────────────────────────────────────── */
+/* ── Content and openings ──────────────────────────────────────────────── */
 
+/** @returns {Slide} */
 const newSlide = (img, extra = {}) => ({
   img,
   zoom: 1,
@@ -160,8 +254,145 @@ const newSlide = (img, extra = {}) => ({
   ...extra
 });
 
+async function made(generated, alt, extra = {}) {
+  const slide = newSlide(null, { generated, alt, ...extra });
+  await rerender(slide);
+  return slide;
+}
+
+/** A short hook from a summary: its first clause, cut at a word near 70 characters. */
+function firstSentence(text) {
+  const clause = text.split(/[.:;!?](?:\s|$)/)[0].trim();
+  return clause.length <= 70 ? clause : `${clause.slice(0, 70).replace(/\s+\S*$/, '')}…`;
+}
+
+/** Slides for a case study in the chosen opening style. */
+async function caseSlides(c, opening, hook) {
+  const plain = async alt => {
+    const slide = newSlide(await loadImage(c.image), { alt });
+    await rerender(slide);
+    return slide;
+  };
+  if (opening === 'straight') return [await plain(`${c.title}: ${c.summary}`)];
+  if (opening === 'title') {
+    return [
+      await made(
+        {
+          kind: 'text',
+          eyebrow: c.code ? `Case study · ${c.code}` : 'Case study',
+          title: hook || c.title,
+          summary: c.summary,
+          image: c.image
+        },
+        `Cover: ${hook || c.title}`
+      ),
+      await plain(c.title)
+    ];
+  }
+  const slides = [
+    await made(
+      { kind: 'hook', eyebrow: c.title, hook: hook || firstSentence(c.summary), image: c.image },
+      `${c.title}: ${hook || firstSentence(c.summary)}`
+    )
+  ];
+  for (const card of c.cards)
+    slides.push(
+      await made(
+        { kind: 'text', eyebrow: card.eyebrow, title: card.title, summary: card.text },
+        `${card.eyebrow}: ${card.title}`
+      )
+    );
+  slides.push(
+    await made(
+      {
+        kind: 'text',
+        eyebrow: 'Read the case study',
+        title: c.title,
+        summary: shortLink(c.short ? c : undefined)
+      },
+      `Read the case study at ${shortLink(c.short ? c : undefined)}`
+    )
+  );
+  return slides;
+}
+
+async function seriesSlides(s, opening, hook) {
+  const parts = s.parts.map((p, i) => ({
+    ...p,
+    short: p.summary.replace(/^Part \d+ of \d+\s*[—-]\s*/, ''),
+    n: i + 1
+  }));
+  const slides = [];
+  if (opening !== 'straight') {
+    slides.push(
+      await made(
+        {
+          kind: 'text',
+          eyebrow: `${parts.length}-part series`,
+          title: hook || s.title,
+          summary: 'Swipe for each part →'
+        },
+        `Cover slide: ${s.title}, a ${parts.length}-part series`
+      )
+    );
+  }
+  for (const p of parts)
+    slides.push(
+      await made(
+        {
+          kind: 'text',
+          eyebrow: `Part ${p.n} of ${parts.length}`,
+          title: p.title,
+          summary: p.short
+        },
+        `Part ${p.n}: ${p.title}`
+      )
+    );
+  return slides;
+}
+
+/** Own images: the opening is an extra slide built from the first image. */
+async function ownOpening() {
+  state.slides = state.slides.filter(s => !s.opening);
+  const first = state.slides[0];
+  const hook = $('[data-hook]').value.trim();
+  if (!first || state.opening === 'straight' || !hook) return;
+  const generated =
+    state.opening === 'story'
+      ? {
+          kind: /** @type {const} */ ('hook'),
+          eyebrow: project()?.code || 'New',
+          hook,
+          source: first.img
+        }
+      : {
+          kind: /** @type {const} */ ('text'),
+          eyebrow: project()?.code || 'New',
+          title: hook,
+          source: first.img
+        };
+  state.slides.unshift(await made(generated, hook, { opening: true }));
+}
+
+async function applyOpening() {
+  const [kind, index] = state.source.split(':');
+  const hook = $('[data-hook]').value.trim();
+  if (kind === 'case')
+    state.slides = await caseSlides(content.cases[Number(index)], state.opening, hook);
+  else if (kind === 'series')
+    state.slides = await seriesSlides(content.series[Number(index)], state.opening, hook);
+  else await ownOpening();
+  state.active = 0;
+  draw();
+}
+
 /** @param {FileList|File[]} files */
 async function addFiles(files) {
+  if (state.source !== 'own') {
+    state.source = 'own';
+    state.slides = [];
+    $('[data-source]').value = '';
+  }
   for (const file of Array.from(files)) {
     if (!file.type.startsWith('image/')) {
       status(`${file.name} is not an image. For a Reel, add a cover image or a saved frame.`);
@@ -178,14 +409,9 @@ async function addFiles(files) {
     await rerender(slide);
     state.slides.push(slide);
   }
-  state.active = Math.max(state.slides.length - 1, 0);
+  await ownOpening();
+  state.active = state.opening === 'straight' ? Math.max(state.slides.length - 1, 0) : 0;
   draw();
-}
-
-async function generated(eyebrow, title, summary, image, alt) {
-  const slide = newSlide(null, { generated: { eyebrow, title, summary, image }, alt });
-  await rerender(slide);
-  return slide;
 }
 
 const hashtags = tags =>
@@ -194,56 +420,29 @@ const hashtags = tags =>
     .map(t => `#${t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')}`)
     .join(' ');
 
-/** Start a draft from a case study (one slide) or a blog series (a carousel). */
+/** Start a draft from a case study or a blog series. */
 async function fromSource(value) {
-  if (!value) return;
+  state.source = value || 'own';
+  if (!value) return draw();
   const [kind, index] = value.split(':');
+  const item = kind === 'case' ? content.cases[Number(index)] : content.series[Number(index)];
+  // defaults: a series opens with its title; a single case study goes straight in
+  state.opening = kind === 'series' ? 'title' : 'straight';
+  $('[data-opening]').value = state.opening;
+  $('[data-hook]').value = '';
+  $('[data-project]').value = item.code || '';
   if (kind === 'case') {
-    const c = content.cases[Number(index)];
-    state.slides = [
-      await generated('Case study', c.title, c.summary, c.image, `${c.title}: ${c.summary}`)
-    ];
-    $('[data-caption]').value =
-      `${c.title}: ${c.summary}\n\nRead the case study: ${c.url.replace('https://', '')}\n\n${hashtags(c.tags)}`;
-    $('[data-keywords]').value = c.title.toLowerCase();
+    $('[data-caption]').value = `${item.title}: ${item.summary}\n\n${hashtags(item.tags)}`;
+    $('[data-keywords]').value = item.title.toLowerCase();
   } else {
-    const s = content.series[Number(index)];
-    const parts = s.parts.map((p, i) => ({
-      ...p,
-      short: p.summary.replace(/^Part \d+ of \d+\s*[—-]\s*/, ''),
-      n: i + 1
-    }));
-    state.slides = [
-      await generated(
-        `${parts.length}-part series`,
-        s.name,
-        'Swipe for each part →',
-        undefined,
-        `Cover slide: ${s.name}, a ${parts.length}-part series`
-      )
-    ];
-    for (const p of parts)
-      state.slides.push(
-        await generated(
-          `Part ${p.n} of ${parts.length}`,
-          p.title,
-          p.short,
-          undefined,
-          `Part ${p.n}: ${p.title}`
-        )
-      );
-    const tags = [...new Set(parts.flatMap(p => p.tags))];
+    const tags = [...new Set(item.parts.flatMap(p => p.tags))];
     $('[data-caption]').value =
-      `${s.name}: ${parts.length} posts on how I build and document a design system.\n\n${parts.map(p => `${p.n}. ${p.title}`).join('\n')}\n\nRead them on isaiahdavis.com/posts\n\n${hashtags(tags)}`;
+      `${item.title}: ${item.parts.length} posts on how I build and document a design system.\n\n${item.parts.map((p, i) => `${i + 1}. ${p.title}`).join('\n')}\n\n${hashtags(tags)}`;
     $('[data-keywords]').value = 'design system';
-    state.format = 'post';
-    /** @type {HTMLInputElement} */ (
-      root.querySelector('input[name="format"][value="post"]')
-    ).checked = true;
   }
-  state.active = 0;
+  setProjectLine();
   save();
-  draw();
+  await applyOpening();
 }
 
 /* ── Export ────────────────────────────────────────────────────────────── */
@@ -253,10 +452,12 @@ const status = text => ($('[data-status]').textContent = text);
 async function download() {
   const slides = state.format === 'reel' ? state.slides.slice(0, 1) : state.slides;
   if (!slides.length) return status('Add an image first.');
+  const name = { reel: 'reel-cover', story: 'story' }[state.format] || 'instagram';
+  const code = project()?.code.toLowerCase();
   for (const [i, s] of slides.entries()) {
     const a = document.createElement('a');
     a.href = s.out;
-    a.download = `${state.format === 'reel' ? 'reel-cover' : 'instagram'}-${String(i + 1).padStart(2, '0')}.jpg`;
+    a.download = `${code ? `${code}-` : ''}${name}-${String(i + 1).padStart(2, '0')}.jpg`;
     document.body.append(a);
     a.click();
     a.remove();
@@ -286,17 +487,17 @@ async function copy(what) {
 
 /* ── Draft (text and settings only; images are not stored) ─────────────── */
 
+const SAVED = {
+  handle: '[data-handle]',
+  caption: '[data-caption]',
+  keywords: '[data-keywords]',
+  highlight: '[data-highlight]'
+};
+
 function save() {
   try {
-    localStorage.setItem(
-      STORE,
-      JSON.stringify({
-        handle: $('[data-handle]').value,
-        caption: $('[data-caption]').value,
-        keywords: $('[data-keywords]').value,
-        ratio: state.ratio
-      })
-    );
+    const draft = Object.fromEntries(Object.entries(SAVED).map(([k, sel]) => [k, $(sel).value]));
+    localStorage.setItem(STORE, JSON.stringify({ ...draft, ratio: state.ratio }));
   } catch {
     // storage unavailable (private window): the draft just isn't kept
   }
@@ -305,9 +506,7 @@ function save() {
 function restore() {
   try {
     const d = JSON.parse(localStorage.getItem(STORE) || '{}');
-    $('[data-handle]').value = d.handle || '';
-    $('[data-caption]').value = d.caption || '';
-    $('[data-keywords]').value = d.keywords || '';
+    for (const [k, sel] of Object.entries(SAVED)) $(sel).value = d[k] || '';
     if (d.ratio && SPECS.sizes[d.ratio]) state.ratio = d.ratio;
     $('[data-ratio]').value = state.ratio;
   } catch {
@@ -329,25 +528,38 @@ function selectView(view) {
   draw();
 }
 
-function move(step) {
-  const j = state.active + step;
-  if (j < 0 || j >= state.slides.length) return;
-  [state.slides[state.active], state.slides[j]] = [state.slides[j], state.slides[state.active]];
-  state.active = j;
+function move(to) {
+  if (to < 0 || to >= state.slides.length || to === state.active) return;
+  const [slide] = state.slides.splice(state.active, 1);
+  state.slides.splice(to, 0, slide);
+  state.active = to;
   draw();
 }
 
-let cropTimer;
+/** Run once after the reader pauses typing or dragging. */
+function debounce(fn, ms) {
+  let timer;
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(fn, ms);
+  };
+}
+
+const redrawCrop = debounce(() => {
+  const s = state.slides[state.active];
+  if (!s) return;
+  s.out = renderCrop(s.img, size(), s);
+  draw();
+}, 60);
+
 function crop(key, value) {
   const s = state.slides[state.active];
   if (!s) return;
   s[key] = Number(value);
-  clearTimeout(cropTimer);
-  cropTimer = setTimeout(() => {
-    s.out = renderCrop(s.img, size(), s);
-    draw();
-  }, 60);
+  redrawCrop();
 }
+
+const rebuildForHook = debounce(applyOpening, 400);
 
 function bind() {
   $('[data-source]').addEventListener('change', e => fromSource(e.target.value));
@@ -355,10 +567,22 @@ function bind() {
     addFiles(e.target.files);
     e.target.value = '';
   });
+  $('[data-opening]').addEventListener('change', e => {
+    state.opening = e.target.value;
+    applyOpening();
+  });
+  $('[data-hook]').addEventListener('input', rebuildForHook);
+  $('[data-project]').addEventListener('change', () => {
+    setProjectLine();
+    save();
+    // slide footers carry the project id and short link
+    rerenderAll();
+  });
   root.querySelectorAll('input[name="format"]').forEach(r =>
     r.addEventListener('change', e => {
       state.format = /** @type {HTMLInputElement} */ (e.target).value;
       if (state.format === 'reel' && state.view === 'feed') selectView('reels');
+      if (state.format === 'story') selectView('feed');
       rerenderAll();
     })
   );
@@ -367,13 +591,14 @@ function bind() {
     save();
     rerenderAll();
   });
-  for (const sel of ['[data-handle]', '[data-caption]', '[data-keywords]']) {
+  for (const sel of Object.values(SAVED)) {
     $(sel).addEventListener('input', () => {
       save();
       draw();
     });
   }
-  $('[data-guides]').addEventListener('change', draw);
+  for (const sel of ['[data-guides]', '[data-sticker]', '[data-sticker-text]', '[data-sticker-y]'])
+    $(sel).addEventListener('input', draw);
   $('[data-alt]').addEventListener('input', e => {
     if (state.slides[state.active]) state.slides[state.active].alt = e.target.value;
     draw();
@@ -393,7 +618,8 @@ function bind() {
     } else if (el.dataset.step) {
       state.active += Number(el.dataset.step);
       draw();
-    } else if (el.dataset.move) move(Number(el.dataset.move));
+    } else if (el.dataset.move) move(state.active + Number(el.dataset.move));
+    else if (el.hasAttribute('data-first')) move(0);
     else if (el.hasAttribute('data-remove')) {
       state.slides.splice(state.active, 1);
       state.active = Math.max(state.active - 1, 0);
@@ -427,11 +653,17 @@ const group = (label, items, kind) => {
   if (!items.length) return;
   const g = document.createElement('optgroup');
   g.label = label;
-  items.forEach((item, i) => g.append(new Option(item.title || item.name, `${kind}:${i}`)));
+  items.forEach((item, i) =>
+    g.append(new Option(item.code ? `${item.code} · ${item.title}` : item.title, `${kind}:${i}`))
+  );
   select.append(g);
 };
 group('Blog series (carousel)', content.series, 'series');
 group('Case studies', content.cases, 'case');
+for (const p of [...projects].sort((a, b) => a.code.localeCompare(b.code)))
+  $('[data-project]').append(new Option(`${p.code} · ${p.title}`, p.code));
+$('[data-opening]').value = state.opening;
 restore();
+$('[data-sticker-text]').value = shortLink(undefined);
 bind();
 draw();

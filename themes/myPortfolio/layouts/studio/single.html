@@ -9,16 +9,27 @@
 {{ define "main" }}
 {{- $items := slice -}}
 {{- range where (where site.RegularPages "Section" "portfolio") "Params.featured_image" "ne" nil -}}
-  {{- $items = $items | append (dict "kind" "case" "title" .Title "summary" .Description "image" .Params.featured_image "url" (printf "https://isaiahdavis.com%s" .RelPermalink) "tags" (.Params.tags | default slice)) -}}
+  {{- $id := partial "project-id.html" . -}}
+  {{- $cards := slice -}}
+  {{- range first 3 (.Params.spotlight_cards | default slice) -}}
+    {{- $cards = $cards | append (dict "eyebrow" .title "title" .headline "text" .copy) -}}
+  {{- end -}}
+  {{- if not $cards -}}
+    {{- range first 3 (.Params.timeline | default slice) -}}
+      {{- $cards = $cards | append (dict "eyebrow" "Process" "title" .phase "text" .desc) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "title" .Title "summary" .Description "image" .Params.featured_image "url" (printf "https://isaiahdavis.com%s" .RelPermalink) "tags" (.Params.tags | default slice) "code" ($id.code | default "") "short" ($id.short | default "") "cards" $cards) -}}
 {{- end -}}
 {{- $series := slice -}}
 {{- range $name, $pages := site.Taxonomies.series -}}
   {{- $parts := slice -}}
   {{- range sort $pages.Pages "Params.seriesOrder" "asc" -}}
-    {{- $parts = $parts | append (dict "title" .Title "summary" .Description "url" (printf "https://isaiahdavis.com%s" .RelPermalink) "tags" (.Params.tags | default slice)) -}}
+    {{- $parts = $parts | append (dict "title" .Title "summary" .Description "tags" (.Params.tags | default slice)) -}}
   {{- end -}}
-  {{- $series = $series | append (dict "name" (replace $name "-" " " | title) "parts" $parts) -}}
-{{- end -}}
+  {{- $id := partial "project-id.html" (index $pages.Pages 0) -}}
+  {{- $series = $series | append (dict "title" (replace $name "-" " " | title) "parts" $parts "code" ($id.code | default "") "short" ($id.short | default "")) -}}
+{{- end }}
 
 <div class="studio" data-studio>
   <script type="application/json" data-studio-content>{{ dict "cases" $items "series" $series | jsonify | safeJS }}</script>
@@ -26,7 +37,7 @@
   <header class="studio__header">
     <p class="studio__eyebrow">Development only · nothing is uploaded or posted</p>
     <h1 class="studio__title">Instagram preview</h1>
-    <p class="studio__lede">Build a post, carousel or Reel cover, see how Instagram will crop it in the feed, on your profile, in Reels and in Search, then download it and post it yourself.</p>
+    <p class="studio__lede">Build a post, carousel or Reel cover, see how Instagram will show it in the feed, Stories, on your profile, in Reels and in Search, then download it and post it yourself.</p>
   </header>
 
   <div class="studio__layout">
@@ -44,6 +55,26 @@
           <input type="file" accept="image/*" multiple data-files>
           <small>Drag images onto the preview too. They stay in your browser.</small>
         </label>
+        <label class="studio__field">
+          <span>Opening (first slide)</span>
+          <select data-opening>
+            <option value="title">Title cover</option>
+            <option value="straight">Straight in: the work itself</option>
+            <option value="story">Story-like: hook, details, call to read</option>
+          </select>
+          <small data-opening-note></small>
+        </label>
+        <label class="studio__field" data-hook-field>
+          <span>Cover title or hook line</span>
+          <input type="text" data-hook placeholder="What should the first slide say?">
+        </label>
+        <label class="studio__field">
+          <span>Project ID</span>
+          <select data-project>
+            <option value="">None</option>
+          </select>
+          <small>Adds “Project IDD-000 → isaiahdavis.com/000” to the caption and slide footers. Short links work after a release.</small>
+        </label>
       </fieldset>
 
       <fieldset class="studio__group">
@@ -51,6 +82,7 @@
         <div class="studio__segmented" role="radiogroup" aria-label="Format">
           <label><input type="radio" name="format" value="post" checked><span>Post or carousel</span></label>
           <label><input type="radio" name="format" value="reel"><span>Reel cover</span></label>
+          <label><input type="radio" name="format" value="story"><span>Story</span></label>
         </div>
         <label class="studio__field" data-ratio-field>
           <span>Feed shape</span>
@@ -59,6 +91,22 @@
             <option value="3:4">3:4 · 1080 × 1440 (matches the grid)</option>
             <option value="1:1">1:1 · 1080 × 1080</option>
           </select>
+        </label>
+      </fieldset>
+
+      <fieldset class="studio__group" data-story-panel hidden>
+        <legend>Story extras</legend>
+        <label class="studio__check"><input type="checkbox" data-sticker checked> Show where the link sticker goes</label>
+        <label class="studio__field"><span>Sticker text</span><input type="text" data-sticker-text></label>
+        <label class="studio__field">
+          <span>Sticker position</span>
+          <input type="range" min="10" max="90" step="1" value="70" data-sticker-y>
+          <small>Add the sticker in Instagram (Stickers → Link). It isn't part of the image, and your account must have it.</small>
+        </label>
+        <label class="studio__field">
+          <span>Save to a Highlight</span>
+          <input type="text" data-highlight placeholder="Work">
+          <small>Stories disappear after 24 hours; Highlights stay on your profile.</small>
         </label>
       </fieldset>
 
@@ -74,6 +122,7 @@
             <textarea rows="2" data-alt placeholder="Describe the image for people using screen readers"></textarea>
           </label>
           <div class="studio__row">
+            <button type="button" class="btn-secondary" data-first>Make first</button>
             <button type="button" class="btn-secondary" data-move="-1">Move earlier</button>
             <button type="button" class="btn-secondary" data-move="1">Move later</button>
             <button type="button" class="btn-secondary" data-remove>Remove</button>
@@ -84,11 +133,11 @@
       <fieldset class="studio__group">
         <legend>Post details</legend>
         <label class="studio__field"><span>Username</span><input type="text" data-handle autocomplete="off" placeholder="yourhandle"></label>
-        <label class="studio__field">
+        <label class="studio__field" data-caption-field>
           <span>Caption <small data-count></small></span>
           <textarea rows="8" data-caption placeholder="First line is the hook: about 125 characters show before “more”."></textarea>
         </label>
-        <label class="studio__field">
+        <label class="studio__field" data-keywords-field>
           <span>Search phrase you want to be found for</span>
           <input type="text" data-keywords placeholder="design system storybook">
         </label>

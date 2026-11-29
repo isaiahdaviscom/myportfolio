@@ -28,6 +28,7 @@
         "tags"        (.Params.tags | default (slice))
         "series"      $seriesName
         "seriesOrder" (.Params.seriesOrder | default 0)
+        "projectId"   ((partial "project-id.html" .).code | default "")
         "parent"      $parentTitle
         "parentURL"   $parentURL
       -}}

@@ -59,10 +59,18 @@ function wrap(ctx, text, maxWidth) {
   return lines;
 }
 
+/** Keep at most `max` lines; mark a cut with an ellipsis. */
+function clamp(lines, max) {
+  if (lines.length <= max) return lines;
+  const kept = lines.slice(0, Math.max(max, 1));
+  kept[kept.length - 1] = `${kept[kept.length - 1].replace(/[\s,;:.—-]+$/, '')}…`;
+  return kept;
+}
+
 /**
  * A branded slide: optional cover image on top, then eyebrow, title and summary.
  * Text stays inside the centre 3:4 area so the profile grid never cuts it.
- * @param {{size:{w:number,h:number}, eyebrow:string, title:string, summary?:string, image?:HTMLImageElement, footer?:string}} o
+ * @param {{size:{w:number,h:number}, eyebrow:string, title:string, summary?:string, image?:HTMLImageElement, footer?:string, bottomInset?:number}} o
  */
 export async function textSlide(o) {
   await document.fonts.ready;
@@ -104,7 +112,7 @@ export async function textSlide(o) {
 
   ctx.fillStyle = COLORS.ink;
   ctx.font = `700 ${titleSize}px ${FONT}`;
-  for (const line of wrap(ctx, o.title, maxWidth).slice(0, 5)) {
+  for (const line of clamp(wrap(ctx, o.title, maxWidth), 5)) {
     ctx.fillText(line, x, y);
     y += titleSize * 1.15;
   }
@@ -113,17 +121,61 @@ export async function textSlide(o) {
     y += 24;
     ctx.fillStyle = COLORS.muted;
     ctx.font = `400 38px ${FONT}`;
-    for (const line of wrap(ctx, o.summary, maxWidth)) {
-      if (y > h - 170) break;
+    const room = Math.floor((h - (o.bottomInset || 0) - 170 - y) / 56) + 1;
+    for (const line of clamp(wrap(ctx, o.summary, maxWidth), room)) {
       ctx.fillText(line, x, y);
       y += 56;
     }
   }
 
+  const base = h - (o.bottomInset || 0);
   ctx.fillStyle = COLORS.accent;
-  ctx.fillRect(x, h - 112, 72, 6);
+  ctx.fillRect(x, base - 112, 72, 6);
   ctx.fillStyle = COLORS.muted;
   ctx.font = `600 30px ${FONT}`;
-  ctx.fillText(o.footer || 'isaiahdavis.com', x, h - 56);
+  ctx.fillText(o.footer || 'isaiahdavis.com', x, base - 56);
   return canvas.toDataURL('image/png');
+}
+
+/**
+ * Story-like opening: the image full-bleed with a darkened foot and a large hook line.
+ * @param {{size:{w:number,h:number}, image:HTMLImageElement, eyebrow:string, hook:string, footer?:string, bottomInset?:number}} o
+ */
+export async function hookSlide(o) {
+  await document.fonts.ready;
+  const { w, h } = o.size;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  const scale = Math.max(w / o.image.naturalWidth, h / o.image.naturalHeight);
+  const iw = o.image.naturalWidth * scale;
+  const ih = o.image.naturalHeight * scale;
+  ctx.drawImage(o.image, (w - iw) / 2, (h - ih) / 2, iw, ih);
+  const shade = ctx.createLinearGradient(0, h * 0.25, 0, h);
+  shade.addColorStop(0, 'rgba(10,14,12,0)');
+  shade.addColorStop(1, 'rgba(10,14,12,0.92)');
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, w, h);
+
+  // stay inside the 3:4 centre crop the profile grid keeps
+  const safeWidth = Math.min(w, h * SPECS.gridRatio);
+  const x = (w - safeWidth) / 2 + 72;
+  ctx.font = `700 84px ${FONT}`;
+  const lines = clamp(wrap(ctx, o.hook, safeWidth - 144), 5);
+  const gridBottom = (h + w / SPECS.gridRatio) / 2;
+  const base = Math.min(h - (o.bottomInset || 0), Math.min(h, gridBottom)) - 120;
+  let y = base - (lines.length - 1) * 96;
+  ctx.fillStyle = '#a5c0ff';
+  ctx.font = `700 32px ${FONT}`;
+  ctx.fillText(o.eyebrow.toUpperCase(), x, y - 112);
+  ctx.fillStyle = COLORS.white;
+  ctx.font = `700 84px ${FONT}`;
+  for (const line of lines) {
+    ctx.fillText(line, x, y);
+    y += 96;
+  }
+  ctx.font = `600 30px ${FONT}`;
+  ctx.fillText(o.footer || 'isaiahdavis.com', x, base + 72);
+  return canvas.toDataURL('image/jpeg', 0.92);
 }

@@ -20,7 +20,7 @@ theme = 'myPortfolio'
   
 
 [outputs]
-  home = ["HTML", "RSS", "JSON", "LLMS", "LLMSFull"]
+  home = ["HTML", "RSS", "JSON", "LLMS", "LLMSFull", "REDIRECTS"]
 
 # /llms.txt (curated index) and /llms-full.txt (full context) for LLM-based answer engines.
 [outputFormats.LLMS]
@@ -32,6 +32,16 @@ theme = 'myPortfolio'
 [outputFormats.LLMSFull]
   mediaType      = "text/plain"
   baseName       = "llms-full"
+  isPlainText    = true
+  notAlternative = true
+
+# Netlify _redirects for the short project links (layouts/index.redirects).
+[mediaTypes."text/netlify"]
+  delimiter = ""
+
+[outputFormats.REDIRECTS]
+  mediaType      = "text/netlify"
+  baseName       = "_redirects"
   isPlainText    = true
   notAlternative = true
 

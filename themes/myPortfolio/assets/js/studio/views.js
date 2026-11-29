@@ -4,7 +4,7 @@
  */
 import { SPECS } from './specs.js';
 
-/** @typedef {{handle:string, format:string, ratio:string, caption:string, keywords:string, guides:boolean, images:string[], alts:string[], active:number, placeholders:{image:string,title:string}[], expanded:boolean}} ViewState */
+/** @typedef {{handle:string, format:string, ratio:string, caption:string, keywords:string, guides:boolean, images:string[], alts:string[], active:number, placeholders:{image:string,title:string}[], expanded:boolean, sticker:{show:boolean,text:string,y:number}, highlight:string}} ViewState */
 
 const ICONS = {
   heart: '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
@@ -40,7 +40,11 @@ function captionHtml(s) {
   const text = cut
     ? `${s.caption.slice(0, SPECS.captionPreview).replace(/\s+\S*$/, '')}…`
     : s.caption;
-  const linked = esc(text).replace(/(#[\p{L}\p{N}_]+)/gu, '<span class="ig-tag">$1</span>');
+  // escape around the hashtags, so "#39" inside an entity is never matched
+  const linked = text
+    .split(/(#[\p{L}\p{N}_]+)/u)
+    .map((part, i) => (i % 2 ? `<span class="ig-tag">${esc(part)}</span>` : esc(part)))
+    .join('');
   return `<p class="ig-caption"><strong>${handle(s)}</strong> ${linked}${cut ? ' <button type="button" class="ig-more" data-more>more</button>' : ''}</p>`;
 }
 
@@ -48,7 +52,50 @@ const cover = s => s.images[0] || '';
 const guide = (s, cls, label) =>
   s.guides ? `<div class="ig-guide ${cls}" aria-hidden="true"><span>${label}</span></div>` : '';
 
+function story(s) {
+  const count = s.images.length;
+  const i = Math.min(s.active, Math.max(count - 1, 0));
+  return `
+    <div class="ig-story">
+      ${media(s.images[i], s.alts[i] || 'Story frame')}
+      <div class="ig-story__bars" aria-hidden="true">${Array.from({ length: Math.max(count, 1) }, (_, n) => `<i class="${n <= i ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="ig-story__who">${avatar}<strong>${handle(s)}</strong><span>now</span></div>
+      ${guide(s, 'ig-guide--story-top', 'Covered by the header')}
+      ${guide(s, 'ig-guide--story-bottom', 'Covered by the reply bar')}
+      ${s.sticker.show ? `<span class="ig-sticker" style="top:${s.sticker.y}%">🔗 ${esc(s.sticker.text || 'isaiahdavis.com')}</span>` : ''}
+      ${
+        count > 1
+          ? `<button type="button" class="ig-tap ig-tap--prev" data-step="-1" aria-label="Previous frame" ${i === 0 ? 'disabled' : ''}></button>
+        <button type="button" class="ig-tap ig-tap--next" data-step="1" aria-label="Next frame" ${i === count - 1 ? 'disabled' : ''}></button>`
+          : ''
+      }
+      <div class="ig-story__reply" aria-hidden="true">Send message</div>
+    </div>
+    <p class="ig-hint">Frame ${count ? i + 1 : 0} of ${count}. Tap the left or right side to move between frames.</p>`;
+}
+
+/** Highlight circles on the profile: where Stories live after 24 hours. */
+function highlights(s) {
+  const items = s.placeholders
+    .slice(0, 2)
+    .map((p, i) => ({ image: p.image, name: ['Work', 'Writing'][i], isNew: false }));
+  if (s.format === 'story') {
+    const name = s.highlight || 'New';
+    const existing = items.findIndex(h => h.name.toLowerCase() === name.toLowerCase());
+    const mine = { image: s.images[0] || '', name, isNew: true };
+    if (existing >= 0) items[existing] = mine;
+    else items.unshift(mine);
+  }
+  return `<div class="ig-highlights">${items
+    .map(
+      h =>
+        `<figure class="${h.isNew ? 'is-new' : ''}">${media(h.image, h.name)}<figcaption>${esc(h.name)}</figcaption></figure>`
+    )
+    .join('')}</div>`;
+}
+
 function feed(s) {
+  if (s.format === 'story') return story(s);
   const reel = s.format === 'reel';
   const ratio = reel ? '4 / 5' : s.ratio.replace(':', ' / ');
   const count = reel ? 1 : s.images.length;
@@ -78,18 +125,25 @@ function tile(src, alt, badge, isNew) {
 }
 
 function profile(s) {
+  const isStory = s.format === 'story';
   const badge = s.format === 'reel' ? 'play' : s.images.length > 1 ? 'layers' : '';
-  const others = s.placeholders.slice(0, 8).map(p => tile(p.image, p.title, '', false));
+  const others = s.placeholders
+    .slice(0, isStory ? 9 : 8)
+    .map(p => tile(p.image, p.title, '', false));
   return `
     <div class="ig-profile">${avatar}
       <div><strong>${handle(s)}</strong><p>Frontend Developer · Chicago</p></div>
     </div>
+    ${highlights(s)}
     <div class="ig-tabs" aria-hidden="true"><span class="on">Posts</span><span>Reels</span><span>Tagged</span></div>
-    <div class="ig-grid">${tile(cover(s), 'Your new post', badge, true)}${others.join('')}</div>
-    <p class="ig-hint">Top-left is your new ${s.format === 'reel' ? 'Reel' : 'post'}, cropped to 3:4 as on the profile grid. The other tiles are your portfolio covers, standing in for older posts.</p>`;
+    <div class="ig-grid">${isStory ? '' : tile(cover(s), 'Your new post', badge, true)}${others.join('')}</div>
+    ${isStory ? '<p class="ig-hint">Stories don’t join the grid. Saved to a Highlight, the first frame becomes its circle (outlined).</p>' : ''}
+    <p class="ig-hint" ${isStory ? 'hidden' : ''}>Top-left is your new ${s.format === 'reel' ? 'Reel' : 'post'}, cropped to 3:4 as on the profile grid. The other tiles are your portfolio covers, standing in for older posts.</p>`;
 }
 
 function reels(s) {
+  if (s.format === 'story')
+    return '<p class="ig-hint ig-hint--center">Stories don’t appear in the Reels tab.</p>';
   if (s.format !== 'reel') {
     return '<p class="ig-hint ig-hint--center">Switch the format to <strong>Reel cover</strong> to preview the full-screen Reel and the Reels tab.</p>';
   }
@@ -123,11 +177,12 @@ export function keywordHits(s) {
 }
 
 function search(s) {
+  if (s.format === 'story')
+    return '<p class="ig-hint ig-hint--center">Stories don’t appear in Search or Explore. Use a post or Reel to be found there.</p>';
   const tiles = s.placeholders.slice(0, 10).map(p => tile(p.image, p.title, '', false));
-  const mine =
-    s.format === 'reel'
-      ? `<div class="ig-tile ig-tile--new ig-tile--tall">${media(cover(s), 'Your new Reel')}<span class="ig-tile__badge">${icon('play')}</span></div>`
-      : tile(cover(s), 'Your new post', s.images.length > 1 ? 'layers' : '', true);
+  // Grids crop Reels to the same 3:4 tile as posts; the play icon marks them.
+  const badge = s.format === 'reel' ? 'play' : s.images.length > 1 ? 'layers' : '';
+  const mine = tile(cover(s), s.format === 'reel' ? 'Your new Reel' : 'Your new post', badge, true);
   tiles.splice(1, 0, mine);
   const hits = keywordHits(s);
   return `

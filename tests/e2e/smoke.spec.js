@@ -61,6 +61,23 @@ test('development-only pages are not published', async ({ page }) => {
   }
 });
 
+test.describe('project ids', () => {
+  test('case study shows its id, search finds it, short link is generated', async ({
+    page,
+    request
+  }) => {
+    await page.goto('/portfolio/sandc/');
+    await expect(page.locator('.cs-hero__eyebrow')).toContainText('IDD-009');
+    const index = await (await request.get('/index.json')).json();
+    expect(index.find(p => p.url === '/portfolio/sandc/').projectId).toBe('IDD-009');
+    // Netlify applies _redirects; the local server serves it as a file
+    const redirects = await (await request.get('/_redirects')).text();
+    expect(redirects).toMatch(
+      /^\/009 {2}\/portfolio\/sandc\/\?utm_source=shortlink&utm_campaign=idd-009 {2}302$/m
+    );
+  });
+});
+
 test.describe('navigation', () => {
   test('main menu lists the approved sections, with Contact as the button', async ({
     page,
