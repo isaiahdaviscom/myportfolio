@@ -208,14 +208,14 @@
 }
 
 .lk-grid__type-badge {
-  font-size: 9px;
+  font-size: var(--type-label);
   color: rgba(255, 255, 255, 0.8);
 }
 
 .lk-grid__meta {
   margin: 2px 0 0;
   font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
-  font-size: 9px;
+  font-size: var(--type-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.7);

@@ -6,7 +6,7 @@ facts:
   - label: 'Component partials'
     value: '40'
   - label: 'Storybook stories'
-    value: '15'
+    value: '16'
   - label: 'CI workflows'
     value: '5'
 

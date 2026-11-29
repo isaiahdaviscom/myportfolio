@@ -49,8 +49,8 @@
 
   .page-h1,
   .pf-hero-band__heading {
-    font-size: clamp(var(--text-4xl), 6cqi, 6rem);
-    line-height: 1;
+    font-size: var(--type-h1);
+    line-height: 1.1;
   }
 
   .page-section-heading,
@@ -259,7 +259,7 @@
 
   .home-hero__name {
     color: var(--color-text-primary);
-    font-size: clamp(4rem, 9cqi, 7rem);
+    font-size: var(--type-hero);
     font-weight: var(--font-semibold);
     line-height: 0.92;
     letter-spacing: -0.07em;
@@ -271,7 +271,7 @@
 
   .home-hero__tagline {
     color: var(--color-text-secondary);
-    font-size: clamp(var(--text-lg), 2.3cqi, var(--text-2xl));
+    font-size: var(--type-lead);
     max-width: 34ch;
   }
 
@@ -345,6 +345,7 @@
   .hero-dial__ring text {
     fill: currentcolor;
     font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- SVG user units inside the dial ring, not page text */
     font-size: 7.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -771,6 +772,7 @@
     border-radius: 2px;
     backdrop-filter: none;
     font-family: var(--font-mono, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- figure tag drawn as part of the dial artwork */
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -881,7 +883,7 @@
   }
 
   .bs-hero__title {
-    font-size: clamp(var(--text-4xl), 7cqi, 5rem);
+    font-size: var(--type-h1);
     line-height: 1;
   }
 
@@ -928,7 +930,7 @@
   .cta-strip__heading {
     margin: 0;
     color: var(--color-text-primary);
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: var(--type-h2);
     font-weight: var(--font-semibold);
     line-height: 1.02;
     letter-spacing: -0.045em;

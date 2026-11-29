@@ -305,7 +305,7 @@
   }
 
   .cta-strip__heading {
-    font-size: var(--text-2xl);
+    font-size: var(--type-h2);
     font-weight: var(--font-extrabold);
     color: var(--color-text-invert);
     letter-spacing: var(--tracking-tight);
@@ -314,7 +314,7 @@
 
   @media (min-width: 768px) {
     .cta-strip__heading {
-      font-size: var(--text-3xl);
+      font-size: var(--type-h2);
     }
   }
 

@@ -38,5 +38,26 @@
     ".chrome-debug-profile/**/*",
     "themes/myPortfolio/exampleSite/**/*",
     "themes/myPortfolio/assets/css/**/*"
+  ],
+  "overrides": [
+    {
+      "files": ["src/css/**/*.css"],
+      "rules": {
+        "declaration-property-value-disallowed-list": [
+          {
+            "font-size": ["/^[0-9.]+(px|rem|pt)$/", "/^clamp[(][0-9.]+(px|rem)/"]
+          },
+          {
+            "message": "Use a type-scale token (var(--type-body), --type-small, --type-h2…). See Storybook: Foundations/Typography."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/css/theme/tokens.css", "src/css/utilities/print.css", "src/css/pages/for.css"],
+      "rules": {
+        "declaration-property-value-disallowed-list": null
+      }
+    }
   ]
 }

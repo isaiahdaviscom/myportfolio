@@ -46,7 +46,7 @@
 
 .cs-hero__title {
   max-width: 18ch;
-  font-size: clamp(2.5rem, 7cqi, 5rem);
+  font-size: var(--type-h1);
   font-weight: var(--font-semibold);
   line-height: 1;
   letter-spacing: -0.045em;
