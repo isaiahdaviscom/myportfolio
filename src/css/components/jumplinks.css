@@ -99,6 +99,7 @@
   }
 
   .jumplinks__inner {
+    box-sizing: border-box; /* padding must not widen the bar past a 320px screen */
     grid-column: 2 / -2; /* content tracks, whether or not the element also carries .container */
     display: flex;
     flex-wrap: nowrap;
@@ -233,7 +234,7 @@
     .jumplinks::after {
       width: 1.625rem;
       height: 1.625rem;
-      font-size: 0.7rem;
+      font-size: var(--type-label);
     }
 
     .jumplinks__label {

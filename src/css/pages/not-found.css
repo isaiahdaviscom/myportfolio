@@ -38,6 +38,7 @@
 
   /* Large decorative "404" */
   .nf-code {
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- decorative 404 numerals */
     font-size: clamp(5rem, 18vw, 9rem);
     font-weight: var(--font-extrabold);
     letter-spacing: -0.05em;

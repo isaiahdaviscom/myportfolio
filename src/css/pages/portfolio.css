@@ -44,7 +44,7 @@
   }
 
   .pf-hero-band__heading {
-    font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+    font-size: var(--type-h1);
     font-weight: var(--font-extrabold);
     letter-spacing: var(--tracking-tight);
     line-height: var(--leading-none);
@@ -242,7 +242,7 @@
     padding: var(--space-3) var(--space-6);
     background: var(--color-surface-invert);
     color: var(--color-text-invert);
-    font-size: 0.6875rem;
+    font-size: var(--type-label);
     font-weight: var(--font-bold);
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -379,7 +379,7 @@
   }
 
   .pf-card__fallback-letter {
-    font-size: 3rem;
+    font-size: var(--type-h1);
     font-weight: var(--font-extrabold);
     opacity: 0.2;
     color: var(--color-accent);
@@ -466,13 +466,13 @@
 
   /* Small variant — card grid chips */
   .pf-chip--sm {
-    font-size: 0.6875rem;
+    font-size: var(--type-label);
     padding: 0.15em 0.55em;
   }
 
   /* Extra-small — skill tags at card bottom */
   .pf-chip--xs {
-    font-size: 0.625rem;
+    font-size: var(--type-label);
     padding: 0.1em 0.5em;
     color: var(--color-text-muted);
     background: var(--color-surface-subtle);

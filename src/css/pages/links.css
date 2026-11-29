@@ -308,7 +308,7 @@
 }
 
 .lk-social__label {
-  font-size: 10px;
+  font-size: var(--type-label);
   font-weight: 500;
   color: var(--color-muted);
   line-height: 1;
@@ -520,7 +520,7 @@
 }
 
 .lk-grid__type-badge {
-  font-size: 10px;
+  font-size: var(--type-label);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;

@@ -1,0 +1,106 @@
+/*
+  MOBILE READING (below 48rem / 768px)
+  ============================================================
+  Layout fixes for phones. Sizes come from the type scale in theme/tokens.css;
+  this file only fixes sections that broke ranks. Unlayered and imported last, so it wins over component
+  and page styles on phones only. Desktop and tablet are unchanged.
+
+  Sections:
+    1. Heading rhythm
+    2. One left edge
+    3. Home hero and stats
+    4. Lists (no 50px grid rows on single lines)
+    5. About stats
+    6. Long links wrap
+*/
+
+@media (width < 48rem) {
+  /* -- 1. Heading rhythm --------------------------------------------------- */
+
+  /* Card titles wrap onto two or three lines on phones: give them room. */
+  .home-post-card__title,
+  .home-service-card__title,
+  .blog-card__title,
+  .pf-card__title {
+    line-height: 1.35;
+  }
+
+  /* -- 2. One left edge ---------------------------------------------------- */
+
+  /* Rule-separated cards align with the page text instead of indenting. */
+  .home-service-card,
+  .home-post-card {
+    padding-inline: 0;
+  }
+
+  .home-service-card {
+    grid-template-rows: auto;
+    row-gap: var(--space-2);
+    padding-block: var(--space-6);
+  }
+
+  .home-service-card__icon,
+  .home-service-card__title,
+  .home-service-card__desc,
+  .home-post-card__summary {
+    margin: 0;
+  }
+
+  /* -- 3. Home hero and stats ---------------------------------------------- */
+
+  /* The portrait dial was placed in one narrow grid track (14px wide). */
+  .home-hero__visual {
+    grid-column: 1 / -1;
+    justify-items: center;
+  }
+
+  .home-hero__stat {
+    padding: var(--space-3) var(--space-1);
+  }
+
+  /* -- 4. Lists ------------------------------------------------------------ */
+
+  /* The square-grid baseline (50px rows) spread one-line items far apart. */
+  .skill-card__list {
+    grid-auto-rows: auto;
+    row-gap: var(--space-2);
+  }
+
+  /* -- 5. About stats ------------------------------------------------------ */
+
+  /* One per row with aligned values (the wrapping row stepped diagonally). */
+  .about-hero__stats {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .about-hero__stats .about-hero__stat {
+    padding-inline: 0;
+    border-left: 0;
+    gap: var(--space-4);
+  }
+
+  .about-hero__stat-value {
+    min-width: 3.5rem;
+  }
+
+  .about-hero__stat-label {
+    max-width: none;
+  }
+
+  /* -- 6. Long links wrap -------------------------------------------------- */
+
+  /* URLs and file names must not push narrow screens sideways. */
+  .print-cv--screen .print-cv__entry-body {
+    min-width: 0;
+  }
+
+  .print-cv--screen a,
+  .eng-prose a {
+    overflow-wrap: anywhere;
+  }
+
+  .print-cv--screen .print-cv__entry {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+}

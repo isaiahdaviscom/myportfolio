@@ -75,8 +75,32 @@ const preview = {
         items: ['light', 'dark'],
         dynamicTitle: true
       }
+    },
+    textSize: {
+      description: 'Simulates the visitor\x27s browser font-size setting',
+      toolbar: {
+        title: 'Text size',
+        icon: 'zoom',
+        items: [
+          { value: '100', title: 'Default (16px)' },
+          { value: '125', title: 'Large (20px)' },
+          { value: '150', title: 'Larger (24px)' },
+          { value: '200', title: 'Largest (32px)' }
+        ],
+        dynamicTitle: true
+      }
     }
-  }
+  },
+
+  initialGlobals: { textSize: '100' },
+
+  decorators: [
+    (story, context) => {
+      // Every --type-* size is rem based, so changing the root shows real reflow.
+      document.documentElement.style.fontSize = `${context.globals.textSize || 100}%`;
+      return story();
+    }
+  ]
 };
 
 export default preview;

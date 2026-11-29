@@ -598,7 +598,7 @@
         });
 
         // Close when viewport widens past the mobile breakpoint
-        const mq = window.matchMedia('(min-width: 768px)');
+        const mq = window.matchMedia('(min-width: 56em)');
         mq.addEventListener('change', (ev) => {
           if (ev.matches && siteHeader.classList.contains('nav-open')) {
             siteHeader.classList.remove('nav-open');

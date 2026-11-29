@@ -441,7 +441,7 @@
   }
 
   .bs-hero__title {
-    font-size: clamp(var(--text-2xl, 1.5rem), 5.5vw, var(--text-5xl, 3rem));
+    font-size: var(--type-h1);
     font-weight: var(--font-extrabold, 800);
     line-height: var(--leading-tight, 1.2);
     letter-spacing: var(--tracking-tight, -0.025em);
@@ -451,7 +451,7 @@
   }
 
   .bs-hero__description {
-    font-size: clamp(var(--text-base, 1rem), 2vw, var(--text-xl, 1.25rem));
+    font-size: var(--type-h3);
     color: var(--color-text-secondary);
     line-height: var(--leading-relaxed, 1.65);
     max-width: 60ch;
@@ -764,7 +764,7 @@
 
   /* First paragraph lead */
   .bs-article > p:first-of-type {
-    font-size: clamp(var(--text-base, 1rem), 2.2vw, var(--text-xl, 1.25rem));
+    font-size: var(--type-h3);
     color: var(--color-text-secondary);
     line-height: var(--leading-relaxed, 1.65);
   }
@@ -1260,7 +1260,7 @@
   }
 
   .sb-callout__logo {
-    font-size: 0.6875rem;
+    font-size: var(--type-label);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1268,7 +1268,7 @@
   }
 
   .sb-callout__section {
-    font-size: 0.6875rem;
+    font-size: var(--type-label);
     color: var(--color-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -1282,7 +1282,7 @@
 
   .sb-callout__title {
     font-weight: 600;
-    font-size: 0.9375rem;
+    font-size: var(--type-small);
     color: var(--color-text-primary);
     margin: 0 0 var(--space-1, 0.25rem);
   }

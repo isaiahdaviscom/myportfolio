@@ -339,9 +339,12 @@
     }
   }
 
+  /* As many columns as there are skill groups (a fixed four left an empty one). */
   @media (min-width: 1024px) {
     .about-skills__grid {
-      grid-template-columns: var(--grid-cols-4);
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
     }
   }
 
@@ -447,7 +450,7 @@
 
   /* Value card — extends .page-card--accent */
   .value-card__icon {
-    font-size: 1.875rem; /* 30px */
+    font-size: var(--type-h2); /* 30px */
     line-height: 1;
     margin-bottom: var(--space-3);
   }
