@@ -69,13 +69,13 @@ test.describe('project ids', () => {
     request
   }) => {
     await page.goto('/portfolio/sandc/');
-    await expect(page.locator('.cs-hero__eyebrow')).toContainText('IDD-009');
+    await expect(page.locator('.cs-hero__eyebrow')).toContainText('IDD-001');
     const index = await (await request.get('/index.json')).json();
-    expect(index.find(p => p.url === '/portfolio/sandc/').projectId).toBe('IDD-009');
+    expect(index.find(p => p.url === '/portfolio/sandc/').projectId).toBe('IDD-001');
     // Netlify consumes _redirects (it is never served), so check the built file
     const redirects = fs.readFileSync(path.join(__dirname, '../../public/_redirects'), 'utf8');
     expect(redirects).toMatch(
-      /^\/009 {2}\/portfolio\/sandc\/\?utm_source=shortlink&utm_campaign=idd-009 {2}302$/m
+      /^\/001 {2}\/portfolio\/sandc\/\?utm_source=shortlink&utm_campaign=idd-001 {2}302$/m
     );
   });
 });

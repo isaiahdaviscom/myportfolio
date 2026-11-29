@@ -3,17 +3,18 @@
 # Shown as IDD-001 on the case study, in site search and on Instagram exports, and
 # reachable at isaiahdavis.com/001 (redirect generated into public/_redirects).
 #
-# RULES: never renumber or reuse an id. Give a new project the next number.
-# Numbered oldest first by when the work happened (academic dates from the 2023
-# portfolio).
-- { id: 1, path: '/portfolio/toms/' }
-- { id: 2, path: '/portfolio/empire/' }
-- { id: 3, path: '/portfolio/spark/' }
-- { id: 4, path: '/portfolio/premier/' }
-- { id: 5, path: '/portfolio/iga/' }
+# RULES: never renumber or reuse an id once it has been published. Give a new
+# project the next number.
+# Order (owner's choice, 2026-11-29, before anything was posted): professional
+# and client work first, then the series, then academic projects.
+- { id: 1, path: '/portfolio/sandc/' }
+- { id: 2, path: '/portfolio/iga/' }
+- { id: 3, path: '/portfolio/premier/' }
+- { id: 4, path: '/portfolio/isaiahdavisdesigns/' }
+- { id: 5, path: '/portfolio/customfades/' }
 - { id: 6, path: '/portfolio/loveislikeacandle/' }
 - { id: 7, path: '/portfolio/macncheesebar/' }
-- { id: 8, path: '/portfolio/isaiahdavisdesigns/' }
-- { id: 9, path: '/portfolio/sandc/' }
-- { id: 10, path: '/portfolio/customfades/' }
-- { id: 11, path: '/series/design-system-series/' }
+- { id: 8, path: '/series/design-system-series/' }
+- { id: 9, path: '/portfolio/toms/' }
+- { id: 10, path: '/portfolio/empire/' }
+- { id: 11, path: '/portfolio/spark/' }
