@@ -27,8 +27,8 @@ tags:
   - Figma
 technologies:
   - Campaign Design
-  - Adobe Illustrator
-  - Adobe Photoshop
+  - Illustration
+  - Photo Editing
   - Figma
   - Social Media Graphics
   - Layout Systems
@@ -36,8 +36,8 @@ technologies:
 # Academic work: no business-outcome metrics (nothing was launched or measured).
 
 stack:
-  - Adobe Illustrator
-  - Adobe Photoshop
+  - Illustration
+  - Photo Editing
   - Figma
 
 timeline:
