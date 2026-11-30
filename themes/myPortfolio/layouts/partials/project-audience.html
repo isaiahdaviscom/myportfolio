@@ -1,0 +1,32 @@
+{{- /*
+  Audience fields of a case study (MCMP v2, 5A.4), checked at build time.
+  One record per project; each audience presents it differently.
+
+  Front matter:
+    audiences:   [employer, client, technical]   who the project is for
+    visibility:  { professional: bool, studio: bool }
+    permissions: { publish: bool, logo: bool, metrics: bool }
+
+  Input : a portfolio page. Output: dict "professional" "studio" (bools).
+  The build fails if a case study lacks these fields, names an unknown
+  audience, or is studio-visible without permission to publish. Employment
+  work is never studio-visible: an employer is not a studio client.
+*/ -}}
+{{- $p := . -}}
+{{- $v := $p.Params.visibility -}}
+{{- $perm := $p.Params.permissions -}}
+{{- if or (not $v) (not $perm) (not $p.Params.audiences) -}}
+  {{- errorf "%s: add audiences, visibility and permissions to the front matter" $p.File.Path -}}
+{{- end -}}
+{{- range $p.Params.audiences -}}
+  {{- if not (in (slice "employer" "client" "technical") .) -}}
+    {{- errorf "%s: unknown audience %q" $p.File.Path . -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $v.studio (not $perm.publish) -}}
+  {{- errorf "%s: studio-visible but permissions.publish is not true" $p.File.Path -}}
+{{- end -}}
+{{- if and $v.studio (eq $p.Params.engagement_type "employment") -}}
+  {{- errorf "%s: employment work cannot be studio-visible" $p.File.Path -}}
+{{- end -}}
+{{- return dict "professional" (default false $v.professional) "studio" (default false $v.studio) -}}

@@ -5,6 +5,10 @@ date: 2021-04-01T00:00:00Z
 draft: false
 weight: 40
 engagement_type: "freelance"
+# Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.
+audiences: [employer, client, technical]
+visibility: { professional: true, studio: true }
+permissions: { publish: true, logo: false, metrics: true }
 role: "UX Developer"
 start_date: "2021-04"
 year: "2021"

@@ -85,7 +85,7 @@
         <p class="home-section-eyebrow">Portfolio</p>
         <h2 class="home-section-heading" id="home-work-heading">Selected Work</h2>
       </div>
-      <a href="/portfolio/" class="home-work__view-all">View all projects &#8594;</a>
+      <a href="/portfolio/" class="home-work__view-all">View all projects {{ partial "icon.html" "arrow-right" }}</a>
     </header>
 
     {{- $count   := len $featured }}
@@ -140,7 +140,7 @@
         experiences — combining strong visual design sensibility with solid
         engineering fundamentals.
       </p>
-      <a href="/about/" class="btn-secondary home-about__link">More about me &#8594;</a>
+      <a href="/about/" class="btn-secondary home-about__link">More about me {{ partial "icon.html" "arrow-right" }}</a>
     </div>
 
     <div class="home-about__services">
@@ -208,7 +208,7 @@
         <p class="home-section-eyebrow">Thinking Out Loud</p>
         <h2 class="home-section-heading" id="home-posts-heading">From the Blog</h2>
       </div>
-      <a href="/posts/" class="home-posts__view-all">All posts &#8594;</a>
+      <a href="/posts/" class="home-posts__view-all">All posts {{ partial "icon.html" "arrow-right" }}</a>
     </header>
 
     <div class="home-posts__grid">
@@ -219,7 +219,7 @@
         {{- end }}
         <h3 class="home-post-card__title">{{ .Title }}</h3>
         {{- with .Description }}<p class="home-post-card__summary">{{ . }}</p>{{- end }}
-        <span class="home-post-card__read">Read more &#8594;</span>
+        <span class="home-post-card__read">Read more {{ partial "icon.html" "arrow-right" }}</span>
       </a>
       {{- end }}
     </div>

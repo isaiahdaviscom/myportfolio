@@ -450,6 +450,7 @@
 
   /* Value card — extends .page-card--accent */
   .value-card__icon {
+    color: var(--color-accent);
     font-size: var(--type-h2); /* 30px */
     line-height: 1;
     margin-bottom: var(--space-3);

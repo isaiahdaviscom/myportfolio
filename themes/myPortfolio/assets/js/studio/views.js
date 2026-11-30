@@ -13,10 +13,24 @@ const ICONS = {
   save: '<path d="M6 3h12v18l-6-4-6 4z"/>',
   play: '<path d="M7 4l13 8-13 8z"/>',
   layers: '<rect x="8" y="3" width="13" height="13" rx="2"/><path d="M4 8v11a2 2 0 0 0 2 2h11"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+  chevronRight: '<path d="m9 18 6-6-6-6"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  alert:
+    '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  reels: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8.5 5 3.5-5 3.5z"/>',
+  repost:
+    '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  tagged:
+    '<rect x="3" y="4" width="18" height="17" rx="3"/><circle cx="12" cy="10.5" r="3"/><path d="M7 20a5 5 0 0 1 10 0"/><path d="M9 4l1.5-2h3L15 4"/>'
 };
 
-const icon = name =>
+/** Inline SVG icon; the parent element carries any accessible name. */
+export const icon = name =>
   `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${ICONS[name]}</svg>`;
 
 const esc = s =>
@@ -62,7 +76,7 @@ function story(s) {
       <div class="ig-story__who">${avatar}<strong>${handle(s)}</strong><span>now</span></div>
       ${guide(s, 'ig-guide--story-top', 'Covered by the header')}
       ${guide(s, 'ig-guide--story-bottom', 'Covered by the reply bar')}
-      ${s.sticker.show ? `<span class="ig-sticker" style="top:${s.sticker.y}%">🔗 ${esc(s.sticker.text || 'isaiahdavis.com')}</span>` : ''}
+      ${s.sticker.show ? `<span class="ig-sticker" style="top:${s.sticker.y}%">${icon('link')} ${esc(s.sticker.text || 'isaiahdavis.com')}</span>` : ''}
       ${
         count > 1
           ? `<button type="button" class="ig-tap ig-tap--prev" data-step="-1" aria-label="Previous frame" ${i === 0 ? 'disabled' : ''}></button>
@@ -109,8 +123,8 @@ function feed(s) {
       ${
         count > 1
           ? `<span class="ig-counter">${i + 1}/${count}</span>
-        <button type="button" class="ig-nav ig-nav--prev" data-step="-1" aria-label="Previous slide" ${i === 0 ? 'hidden' : ''}>‹</button>
-        <button type="button" class="ig-nav ig-nav--next" data-step="1" aria-label="Next slide" ${i === count - 1 ? 'hidden' : ''}>›</button>`
+        <button type="button" class="ig-nav ig-nav--prev" data-step="-1" aria-label="Previous slide" ${i === 0 ? 'hidden' : ''}>${icon('chevronLeft')}</button>
+        <button type="button" class="ig-nav ig-nav--next" data-step="1" aria-label="Next slide" ${i === count - 1 ? 'hidden' : ''}>${icon('chevronRight')}</button>`
           : ''
       }
     </div>
@@ -120,8 +134,18 @@ function feed(s) {
     ${captionHtml(s)}`;
 }
 
-function tile(src, alt, badge, isNew) {
-  return `<div class="ig-tile${isNew ? ' ig-tile--new' : ''}">${media(src, alt)}${badge ? `<span class="ig-tile__badge">${icon(badge)}</span>` : ''}</div>`;
+/** Stand-in view counts for the older tiles (the new post starts at 0). */
+const STAND_IN_VIEWS = [196, 412, 87, 1204, 263, 58, 731, 145, 2390, 96];
+const compact = n =>
+  n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '')}K` : String(n);
+
+/** A grid tile with Instagram's overlays: type badge top right, views bottom left. */
+function tile(src, alt, badge, isNew, views) {
+  const count =
+    views === undefined
+      ? ''
+      : `<span class="ig-tile__views">${icon(badge === 'play' ? 'play' : 'eye')}${compact(views)}</span>`;
+  return `<div class="ig-tile${isNew ? ' ig-tile--new' : ''}">${media(src, alt)}${badge ? `<span class="ig-tile__badge">${icon(badge)}</span>` : ''}${count}</div>`;
 }
 
 function profile(s) {
@@ -129,16 +153,16 @@ function profile(s) {
   const badge = s.format === 'reel' ? 'play' : s.images.length > 1 ? 'layers' : '';
   const others = s.placeholders
     .slice(0, isStory ? 9 : 8)
-    .map(p => tile(p.image, p.title, '', false));
+    .map((p, n) => tile(p.image, p.title, '', false, STAND_IN_VIEWS[n]));
   return `
     <div class="ig-profile">${avatar}
       <div><strong>${handle(s)}</strong><p>Frontend Developer · Chicago</p></div>
     </div>
     ${highlights(s)}
-    <div class="ig-tabs" aria-hidden="true"><span class="on">Posts</span><span>Reels</span><span>Tagged</span></div>
-    <div class="ig-grid">${isStory ? '' : tile(cover(s), 'Your new post', badge, true)}${others.join('')}</div>
+    <div class="ig-tabs" aria-hidden="true"><span class="on" title="Posts">${icon('grid')}</span><span title="Reels">${icon('reels')}</span><span title="Reposts">${icon('repost')}</span><span title="Tagged">${icon('tagged')}</span></div>
+    <div class="ig-grid">${isStory ? '' : tile(cover(s), 'Your new post', badge, true, 0)}${others.join('')}</div>
     ${isStory ? '<p class="ig-hint">Stories don’t join the grid. Saved to a Highlight, the first frame becomes its circle (outlined).</p>' : ''}
-    <p class="ig-hint" ${isStory ? 'hidden' : ''}>Top-left is your new ${s.format === 'reel' ? 'Reel' : 'post'}, cropped to 3:4 as on the profile grid. The other tiles are your portfolio covers, standing in for older posts.</p>`;
+    <p class="ig-hint" ${isStory ? 'hidden' : ''}>Top-left is your new ${s.format === 'reel' ? 'Reel' : 'post'}, cropped to 3:4 as on the profile grid. The other tiles are your portfolio covers, standing in for older posts; their view counts are made up.</p>`;
 }
 
 function reels(s) {
@@ -147,7 +171,9 @@ function reels(s) {
   if (s.format !== 'reel') {
     return '<p class="ig-hint ig-hint--center">Switch the format to <strong>Reel cover</strong> to preview the full-screen Reel and the Reels tab.</p>';
   }
-  const others = s.placeholders.slice(0, 5).map(p => tile(p.image, p.title, 'play', false));
+  const others = s.placeholders
+    .slice(0, 5)
+    .map((p, n) => tile(p.image, p.title, 'play', false, STAND_IN_VIEWS[n]));
   return `
     <div class="ig-reel">
       ${media(cover(s), s.alts[0] || 'Reel cover')}
@@ -159,7 +185,7 @@ function reels(s) {
       <div class="ig-reel__caption">${avatar}<strong>${handle(s)}</strong><p>${esc(s.caption.split('\n')[0].slice(0, 70))}</p></div>
     </div>
     <h2 class="ig-subhead">Reels tab</h2>
-    <div class="ig-grid">${tile(cover(s), 'Your new Reel', 'play', true)}${others.join('')}</div>`;
+    <div class="ig-grid">${tile(cover(s), 'Your new Reel', 'play', true, 0)}${others.join('')}</div>`;
 }
 
 /** Which search words appear in the caption or alt text. */

@@ -5,6 +5,10 @@ date: 2015-06-01T00:00:00Z
 draft: false
 weight: 70
 engagement_type: "academic"
+# Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.
+audiences: [employer]
+visibility: { professional: true, studio: false }
+permissions: { publish: true, logo: false, metrics: false }
 role: "Campaign & Graphic Design"
 year: "2015"
 start_date: "2015-06"
@@ -23,8 +27,8 @@ tags:
   - Figma
 technologies:
   - Campaign Design
-  - Adobe Illustrator
-  - Adobe Photoshop
+  - Illustration
+  - Photo Editing
   - Figma
   - Social Media Graphics
   - Layout Systems
@@ -32,8 +36,8 @@ technologies:
 # Academic work: no business-outcome metrics (nothing was launched or measured).
 
 stack:
-  - Adobe Illustrator
-  - Adobe Photoshop
+  - Illustration
+  - Photo Editing
   - Figma
 
 timeline:

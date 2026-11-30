@@ -5,6 +5,10 @@ date: 2021-03-01T00:00:00Z
 draft: false
 weight: 60
 engagement_type: "freelance"
+# Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.
+audiences: [employer, client]
+visibility: { professional: true, studio: true }
+permissions: { publish: true, logo: false, metrics: false }
 role: "Multidisciplinary"
 start_date: "2021-03"
 end_date: "2021-05"

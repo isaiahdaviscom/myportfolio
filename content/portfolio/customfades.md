@@ -5,6 +5,10 @@ date: 2025-11-28T00:00:00Z
 draft: false
 weight: 45
 engagement_type: "freelance"
+# Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.
+audiences: [employer, client, technical]
+visibility: { professional: true, studio: true }
+permissions: { publish: true, logo: false, metrics: true }
 role: "UX Developer"
 start_date: "2025-11"
 year: "2025"
@@ -44,19 +48,19 @@ component_system:
   - title: "Image map"
     copy: "CMS image paths resolve to bundled, hashed assets, so the CMS keeps its simple file names while the build ships optimised WebP files."
 spotlight_cards:
-  - icon: "🔎"
+  - icon: "search"
     title: "Situation"
     headline: "A live site that was slow on phones"
     copy: "The previous Next.js build scored 51 for mobile performance, with about five seconds of main-thread blocking and a 2.9 MB page."
     href: "#cs-problem-heading"
     label: "See the problem"
-  - icon: "🏗"
+  - icon: "layers"
     title: "Decision"
     headline: "A lighter stack the owner can edit"
     copy: "Preact and Vite keep the JavaScript small; a Git-based CMS lets the shop update services, prices and the gallery itself."
     href: "#cs-architecture-heading"
     label: "See the architecture"
-  - icon: "📈"
+  - icon: "trending-up"
     title: "Outcome"
     headline: "Measured, not estimated"
     copy: "Lighthouse lab runs: mobile performance 87, and 100 for accessibility, best practices and SEO, at a quarter of the page weight."

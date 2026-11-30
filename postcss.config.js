@@ -27,7 +27,9 @@ if (isProduction) {
         './content/**/*.html',
         './static/**/*.html',
         './static/**/*.js',
-        './src/**/*.js'
+        './src/**/*.js',
+        // Storybook stories show states no template uses yet (for example data-brand="studio")
+        './stories/**/*.js'
       ],
       safelist: {
         standard: [

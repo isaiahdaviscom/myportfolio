@@ -8,13 +8,13 @@
       {{- range $card := . }}
       <div class="cs-spotlight-card" role="listitem">
         {{- with $card.icon }}
-        <p class="cs-spotlight-card__icon" aria-hidden="true">{{ . }}</p>
+        <p class="cs-spotlight-card__icon" aria-hidden="true">{{ partial "icon.html" . }}</p>
         {{- end }}
         <p class="cs-spotlight-card__kicker">{{ $card.title }}</p>
         <h3 class="cs-spotlight-card__title">{{ $card.headline }}</h3>
         <p class="cs-spotlight-card__copy">{{ $card.copy }}</p>
         {{- with $card.href }}
-        <a class="cs-spotlight-card__link" href="{{ . }}">{{ $card.label | default "Explore" }} <span aria-hidden="true">→</span></a>
+        <a class="cs-spotlight-card__link" href="{{ . }}">{{ $card.label | default "Explore" }} {{ partial "icon.html" "arrow-right" }}</a>
         {{- end }}
       </div>
       {{- end }}

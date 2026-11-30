@@ -842,17 +842,17 @@
         <div class="ks-do-dont-grid">
 
           <div class="ks-do-card">
-            <div class="ks-do-card__label ks-do-card__label--do">✓ Do</div>
+            <div class="ks-do-card__label ks-do-card__label--do">{{ partial "icon.html" "check" }} Do</div>
             <div class="ks-do-card__example" style="background:var(--color-warning-soft);padding:1rem;border-radius:var(--radius-lg)">
               <p style="margin:0;font-size:var(--text-sm);color:var(--color-text-primary)">
-                <strong style="color:var(--color-warning)">⚠ Warning:</strong> Your session will expire in 5 minutes.
+                <strong style="color:var(--color-warning)">{{ partial "icon.html" "alert" }} Warning:</strong> Your session will expire in 5 minutes.
               </p>
             </div>
             <p class="ks-do-card__desc">Use <code>--color-text-primary</code> for body copy on a semantic-soft surface. The warning color accents the icon/label only.</p>
           </div>
 
           <div class="ks-do-card">
-            <div class="ks-do-card__label ks-do-card__label--dont">✕ Don't</div>
+            <div class="ks-do-card__label ks-do-card__label--dont">{{ partial "icon.html" "x" }} Don't</div>
             <div class="ks-do-card__example" style="background:var(--color-surface);padding:1rem;border-radius:var(--radius-lg);border:1px solid var(--color-border)">
               <p style="margin:0;font-size:var(--text-sm);color:var(--color-warning)">
                 Your session will expire in 5 minutes.
@@ -862,7 +862,7 @@
           </div>
 
           <div class="ks-do-card">
-            <div class="ks-do-card__label ks-do-card__label--do">✓ Do</div>
+            <div class="ks-do-card__label ks-do-card__label--do">{{ partial "icon.html" "check" }} Do</div>
             <div class="ks-do-card__example" style="background:var(--color-surface);padding:1rem;border-radius:var(--radius-lg);border:1px solid var(--color-border)">
               <p style="margin:0;font-size:var(--text-sm);color:var(--color-text-secondary)">
                 Published on <span style="color:var(--color-text-muted);font-size:var(--text-xs)">March 7, 2026</span>
@@ -872,7 +872,7 @@
           </div>
 
           <div class="ks-do-card">
-            <div class="ks-do-card__label ks-do-card__label--dont">✕ Don't</div>
+            <div class="ks-do-card__label ks-do-card__label--dont">{{ partial "icon.html" "x" }} Don't</div>
             <div class="ks-do-card__example" style="background:var(--color-surface);padding:1rem;border-radius:var(--radius-lg);border:1px solid var(--color-border)">
               <p style="margin:0;font-size:var(--text-sm);color:var(--color-text-muted)">Read the full case study to learn how we improved performance by 72% and reduced bundle size by 41%.</p>
             </div>

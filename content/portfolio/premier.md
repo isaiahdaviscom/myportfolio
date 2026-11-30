@@ -5,6 +5,10 @@ date: 2015-08-01T00:00:00Z
 draft: false
 weight: 30
 engagement_type: "employment"
+# Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.
+audiences: [employer]
+visibility: { professional: true, studio: false }
+permissions: { publish: true, logo: false, metrics: false }
 role: "Graphic Designer + Marketing Specialist"
 start_date: "2015-08"
 end_date: "2018-12"
@@ -28,13 +32,12 @@ technologies:
   - Marketing Strategy
   - Collateral Design
   - Digital Marketing
-  - Adobe Creative Suite
   - Print Design
   - Meta Ads
   - Photography Direction
 
 stack:
-  - Adobe Creative Suite
+  - Graphic Design
   - Brand Guidelines
   - Print Production
   - Digital Marketing
