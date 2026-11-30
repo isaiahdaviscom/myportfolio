@@ -4,6 +4,12 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.4.3] - 2026-11-30
+
+### Changed
+
+- IGA and Premier case studies no longer embed the former employers' design files (#85).
+
 ## [1.4.2] - 2026-11-30
 
 ### Changed
@@ -95,6 +101,7 @@ What each release of isaiahdavis.com changed. Versions follow
 
 - First release of the site.
 
+[1.4.3]: https://github.com/isaiahdaviscom/myportfolio/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/isaiahdaviscom/myportfolio/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/isaiahdaviscom/myportfolio/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/isaiahdaviscom/myportfolio/compare/v1.3.2...v1.4.0
