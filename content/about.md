@@ -53,8 +53,8 @@ accessible, and performant web products. I've worked across internal enterprise 
 consumer-facing applications, always with a focus on measurable results.
 
 At S&C Electric Company I lead the design and governance of our design system and train fellow
-developers on it and on Figma. I led the consent management rollout for legal compliance, and I work
-on bringing the site to WCAG AA. Before that, at IGA, I built HubSpot templates and modules, KPI
+developers on it and on Figma. I led the consent management rollout for the marketing site, and I do
+accessibility work aligned with WCAG AA. Before that, at IGA, I built HubSpot templates and modules, KPI
 dashboards and Google Analytics / Tag Manager integrations for the marketing team.
 
 I'm comfortable owning the full frontend stack — from design-token-driven CSS systems to CI/CD
