@@ -6,7 +6,7 @@
 import './studio.css';
 import { SPECS } from './specs.js';
 import { fitSlide, hookSlide, loadImage, renderCrop, textSlide } from './render.js';
-import { renderView } from './views.js';
+import { icon, renderView } from './views.js';
 
 /**
  * @typedef {{kind:'text'|'hook'|'fit', eyebrow?:string, title?:string, summary?:string, image?:string, source?:HTMLImageElement, hook?:string}} Generated
@@ -206,7 +206,7 @@ function draw() {
   $('[data-checks]').innerHTML = checks(v)
     .map(
       c =>
-        `<li class="${c.ok ? 'is-ok' : 'is-warn'}">${c.ok ? '✓' : '!'} <span>${c.text.replace(/</g, '&lt;')}</span></li>`
+        `<li class="${c.ok ? 'is-ok' : 'is-warn'}">${icon(c.ok ? 'check' : 'alert')}<span>${c.text.replace(/</g, '&lt;')}</span></li>`
     )
     .join('');
   const story = state.format === 'story';

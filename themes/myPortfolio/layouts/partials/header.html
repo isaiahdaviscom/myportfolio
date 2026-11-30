@@ -309,7 +309,7 @@ Stories overlay panel (2 slides) Business hours (All times Chicago / Central): A
           var partLabel  = p.seriesOrder > 0 ? 'Part ' + p.seriesOrder : '';
           breadcrumb = '<span class="header-search__breadcrumb">'
             + esc(seriesSlug)
-            + (partLabel ? '<span class="header-search__breadcrumb-sep" aria-hidden="true">&rsaquo;</span>' + esc(partLabel) : '')
+            + (partLabel ? '<span class="header-search__breadcrumb-sep" aria-hidden="true">{{ partial "icon.html" "chevron-right" }}</span>' + esc(partLabel) : '')
             + '</span>';
         } else if (p.parent && p.parent !== sectionLabel(p.section)) {
           /* Only useful for pages nested deeper than their section root */

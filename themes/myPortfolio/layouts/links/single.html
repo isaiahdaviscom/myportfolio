@@ -140,7 +140,7 @@
         <span class="lk-social__name">{{ .name }}</span>
         <span class="lk-social__label">{{ .label }}</span>
       </span>
-      <span class="lk-social__arrow" aria-hidden="true">↗</span>
+      {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "lk-social__arrow") }}
     </a>
     {{- end }}
   </nav>

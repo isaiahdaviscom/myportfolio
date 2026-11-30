@@ -8,11 +8,11 @@
 
 {{- /* ── Category display config ── */}}
 {{- $categoryMeta := dict
-  "design"      (dict "label" "Design"      "icon" "🎨")
-  "ux"          (dict "label" "UX"          "icon" "🔬")
-  "engineering" (dict "label" "Engineering" "icon" "⚙️")
-  "tools"       (dict "label" "Tools"       "icon" "🛠")
-  "process"     (dict "label" "Process"     "icon" "📋")
+  "design"      (dict "label" "Design"      "icon" "pen-tool")
+  "ux"          (dict "label" "UX"          "icon" "eye")
+  "engineering" (dict "label" "Engineering" "icon" "code")
+  "tools"       (dict "label" "Tools"       "icon" "wrench")
+  "process"     (dict "label" "Process"     "icon" "clipboard")
 }}
 {{- $categoryOrder := slice "design" "ux" "engineering" "tools" "process" }}
 
@@ -50,7 +50,7 @@
       {{- $meta := index $categoryMeta $catKey }}
       <div class="tag-index__group">
         <h2 class="tag-index__group-heading">
-          <span aria-hidden="true">{{ $meta.icon }}</span>
+          {{ partial "icon.html" $meta.icon }}
           {{ $meta.label }}
         </h2>
         <ul class="tag-index__list" role="list">
@@ -77,7 +77,7 @@
     {{- if $other }}
     <div class="tag-index__group tag-index__group--other">
       <h2 class="tag-index__group-heading">
-        <span aria-hidden="true">🏷</span>
+        {{ partial "icon.html" "tag" }}
         Other
       </h2>
       <ul class="tag-index__list" role="list">

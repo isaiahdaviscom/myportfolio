@@ -20,7 +20,7 @@
     <div class="for-masthead__actions" data-print>
       <button type="button" class="btn btn-primary" onclick="window.print()">Print / save as PDF</button>
       <a class="btn btn-secondary" href="mailto:{{ $r.email }}?subject={{ .Params.role | urlquery }}">Email me</a>
-      {{- with .Params.job_url }}<a class="for-link" href="{{ . }}" rel="noopener noreferrer nofollow" target="_blank">View the posting <span aria-hidden="true">↗</span></a>{{ end }}
+      {{- with .Params.job_url }}<a class="for-link" href="{{ . }}" rel="noopener noreferrer nofollow" target="_blank">View the posting {{ partial "icon.html" "arrow-up-right" }}</a>{{ end }}
     </div>
   </header>
 
