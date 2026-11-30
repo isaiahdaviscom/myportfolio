@@ -41,6 +41,9 @@
     # Relative: the develop build includes Storybook, so this works on whichever
     # host serves the develop site.
     HUGO_PARAMS_STORYBOOKBASEURL = "/storybook"
+    # Develop's own Tag Manager container (sends to the test Analytics property).
+    # Pull request previews and other branches set none, so they load no analytics.
+    HUGO_PARAMS_GTMDEVELOPID = "GTM-N3DSBF6D"
 
 # Production environment (master branch)
 [context.production]
