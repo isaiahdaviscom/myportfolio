@@ -4,6 +4,8 @@
 {{- $ariaLabel := .ariaLabel | default "Jump links" -}}
 {{- $innerClass := .innerClass | default "container" -}}
 <nav class="jumplinks" aria-label="{{ $ariaLabel }}">
+  <span class="jumplinks__hint jumplinks__hint--start" aria-hidden="true">{{ partial "icon.html" "chevron-left" }}</span>
+  <span class="jumplinks__hint jumplinks__hint--end" aria-hidden="true">{{ partial "icon.html" "chevron-right" }}</span>
   <div class="jumplinks__inner {{ $innerClass }}">
     <p class="jumplinks__label">{{ $label }}</p>
     <span class="jumplinks__divider" aria-hidden="true"></span>

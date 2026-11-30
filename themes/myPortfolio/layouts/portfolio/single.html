@@ -253,7 +253,7 @@
       {{- /* Authoring hint: never rendered on the production site. */}}
       <figure class="cs-editorial-image cs-editorial-image--wide" aria-hidden="true">
         <div class="cs-editorial-image__placeholder">
-          <span class="cs-editorial-image__icon" aria-hidden="true">🖼️</span>
+          {{ partial "icon.html" (dict "name" "image" "class" "cs-editorial-image__icon") }}
           <p class="cs-editorial-image__label">Recommended Graphic — Key Visual</p>
           <p class="cs-editorial-image__rec">Finished product UI, annotated screen, or design system overview. 16:7 ratio. Add <code>story_image: /path/to/image.webp</code> to front matter.</p>
         </div>
@@ -318,7 +318,7 @@
     <div class="cs-container">
       <figure class="cs-editorial-image cs-editorial-image--wide" aria-hidden="true">
         <div class="cs-editorial-image__placeholder">
-          <span class="cs-editorial-image__icon" aria-hidden="true">⚙️</span>
+          {{ partial "icon.html" (dict "name" "sliders" "class" "cs-editorial-image__icon") }}
           <p class="cs-editorial-image__label">Recommended Graphic — System Detail</p>
           <p class="cs-editorial-image__rec">High-fidelity component sheet, design token specimen, or architecture diagram. 16:7 ratio. Add <code>artifact_image: /path/to/image.webp</code> to front matter.</p>
         </div>
@@ -428,7 +428,7 @@
     <div class="cs-container">
       <figure class="cs-editorial-image cs-editorial-image--wide" aria-hidden="true">
         <div class="cs-editorial-image__placeholder">
-          <span class="cs-editorial-image__icon" aria-hidden="true">✏️</span>
+          {{ partial "icon.html" (dict "name" "pencil" "class" "cs-editorial-image__icon") }}
           <p class="cs-editorial-image__label">Recommended Graphic — Process Documentation</p>
           <p class="cs-editorial-image__rec">Whiteboard sketch, Figma explorations, wireframe iterations, or user journey map. 16:7 ratio. Add <code>process_image: /path/to/image.webp</code> to front matter.</p>
         </div>

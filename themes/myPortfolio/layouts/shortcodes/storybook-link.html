@@ -51,7 +51,7 @@
       <a class="sb-callout__link"
          href="{{ $href }}"
          target="_blank"
-         rel="noopener noreferrer">Explore in Storybook <span aria-hidden="true">→</span></a>
+         rel="noopener noreferrer">Explore in Storybook {{ partial "icon.html" "arrow-right" }}</a>
       {{- else -}}
       <span class="sb-callout__hint">Run <code>pf serve --storybook</code> then visit <code>localhost:6006</code> to explore this component live.</span>
       {{- end -}}
