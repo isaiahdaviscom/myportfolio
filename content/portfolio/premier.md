@@ -32,13 +32,12 @@ technologies:
   - Marketing Strategy
   - Collateral Design
   - Digital Marketing
-  - Adobe Creative Suite
   - Print Design
   - Meta Ads
   - Photography Direction
 
 stack:
-  - Adobe Creative Suite
+  - Graphic Design
   - Brand Guidelines
   - Print Production
   - Digital Marketing
