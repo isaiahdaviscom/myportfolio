@@ -12,6 +12,10 @@ What each release of isaiahdavis.com changed. Versions follow
   verification; pull request templates; this changelog (#81).
 - `npm run verify:production` and `npm run verify:develop`: read-only post-deploy checks (#81).
 
+### Fixed
+
+- The version tool keeps `package.json` formatted when it bumps the version.
+
 ## [1.4.0] - 2026-11-30
 
 ### Changed
