@@ -60,6 +60,7 @@
 
 /* 1.61 Inline SVG icons */
 @import './components/icon.css';
+@import './components/brand.css';
 
 /* 1.62 In-page jump links */
 @import './components/jumplinks.css';

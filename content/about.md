@@ -34,16 +34,16 @@ stats:
     label: "Years in design & web"
 
 values:
-  - icon: "⚡"
+  - icon: "zap"
     title: "Performance first"
     desc: "Every millisecond matters. I measure before and after every change."
-  - icon: "♿"
+  - icon: "accessibility"
     title: "Accessible by default"
     desc: "I build to WCAG AA and check it with automated tests and the keyboard."
-  - icon: "🧹"
+  - icon: "sparkles"
     title: "Clean, maintainable code"
     desc: "Future-you (and future teammates) will thank present-you."
-  - icon: "🔁"
+  - icon: "refresh"
     title: "Iterative delivery"
     desc: "Ship small, measure impact, and improve continuously."
 ---
@@ -53,7 +53,7 @@ accessible, and performant web products. I've worked across internal enterprise 
 consumer-facing applications, always with a focus on measurable results.
 
 At S&C Electric Company I lead the design and governance of our design system and train fellow
-developers on it and on Figma. I led the Usercentrics consent rollout for legal compliance, and I work
+developers on it and on Figma. I led the consent management rollout for legal compliance, and I work
 on bringing the site to WCAG AA. Before that, at IGA, I built HubSpot templates and modules, KPI
 dashboards and Google Analytics / Tag Manager integrations for the marketing team.
 

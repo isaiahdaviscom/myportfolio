@@ -178,7 +178,7 @@
       <div class="about-values__grid">
         {{- range . }}
         <div class="page-card page-card--accent">
-          <div class="value-card__icon" aria-hidden="true">{{ .icon }}</div>
+          <div class="value-card__icon" aria-hidden="true">{{ partial "icon.html" .icon }}</div>
           <h3 class="value-card__title">{{ .title }}</h3>
           <p class="value-card__desc">{{ .desc }}</p>
         </div>

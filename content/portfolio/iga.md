@@ -5,6 +5,10 @@ date: 2019-01-01T00:00:00Z
 draft: false
 weight: 20
 engagement_type: "employment"
+# Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.
+audiences: [employer, technical]
+visibility: { professional: true, studio: false }
+permissions: { publish: true, logo: false, metrics: true }
 role: "Web Designer"
 start_date: "2019-01"
 end_date: "2021-04"
@@ -56,19 +60,19 @@ architecture_flow:
   - "Stakeholder reporting"
 
 spotlight_cards:
-  - icon: "🧱"
+  - icon: "blocks"
     title: "Self-service"
     headline: "Templates marketing could build with"
     copy: "HubSpot templates and modules let the marketing team create pages without starting from scratch each time."
     href: "#cs-story-heading"
     label: "See the Work"
-  - icon: "📈"
+  - icon: "trending-up"
     title: "Measurement"
     headline: "Analytics on retailer sites, KPIs for stakeholders"
     copy: "Integrated Google Analytics and Tag Manager on retailer e-commerce sites and built KPI reporting dashboards in HubSpot."
     href: "#cs-architecture-heading"
     label: "See Architecture"
-  - icon: "☁️"
+  - icon: "cloud"
     title: "Change"
     headline: "A cloud migration, with training"
     copy: "Led the move to cloud platforms and trained non-technical staff on SharePoint, Microsoft Teams and Smartsheet."

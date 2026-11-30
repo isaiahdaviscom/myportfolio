@@ -1,0 +1,5 @@
+/* Studio emphasis band (MCMP v2): the studio's yellow, with dark text (11.7:1). */
+.brand-emphasis {
+  background: var(--color-brand-emphasis, var(--color-accent-soft));
+  color: var(--color-on-brand-emphasis, var(--color-text));
+}

@@ -5,6 +5,10 @@ date: 2015-06-01T00:00:00Z
 draft: false
 weight: 90
 engagement_type: "academic"
+# Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.
+audiences: [employer]
+visibility: { professional: true, studio: false }
+permissions: { publish: true, logo: false, metrics: false }
 role: "Web & UX Design"
 year: "2015"
 start_date: "2015-06"

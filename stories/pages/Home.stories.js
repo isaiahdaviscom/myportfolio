@@ -1,3 +1,4 @@
+import { icon } from '../icon.js';
 /**
  * Home page stories
  * Covers the full BEM system from src/css/pages/home.css:
@@ -168,13 +169,17 @@ export const CtaCard = {
    ══════════════════════════════════════════════════════════ */
 const SERVICES = [
   {
-    icon: '⚡',
+    icon: icon('zap'),
     title: 'Frontend Dev',
     desc: 'Performant, accessible HTML/CSS/JS — built to last.'
   },
-  { icon: '🎨', title: 'UI Design', desc: 'Token-driven design systems with Figma + Storybook.' },
   {
-    icon: '📐',
+    icon: icon('pen-tool'),
+    title: 'UI Design',
+    desc: 'Token-driven design systems with Figma + Storybook.'
+  },
+  {
+    icon: icon('layers'),
     title: 'Architecture',
     desc: 'Scalable CSS + component strategies for growing teams.'
   }

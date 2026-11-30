@@ -1,0 +1,16 @@
+{{- /*
+  Site positioning from data/site.yaml, checked at build time.
+  Input : none (call with partialCached "site-config.html" .).
+  Output: the data/site.yaml map. The build fails on an unknown mode, a missing
+          studio name, or a studio path that is not a site-relative folder.
+*/ -}}
+{{- $cfg := site.Data.site -}}
+{{- if not $cfg }}{{ errorf "data/site.yaml is missing" }}{{ end -}}
+{{- if not (in (slice "professional" "balanced" "studio") $cfg.mode) -}}
+  {{- errorf "data/site.yaml: mode %q must be professional, balanced or studio" $cfg.mode -}}
+{{- end -}}
+{{- if not $cfg.studio.name }}{{ errorf "data/site.yaml: studio.name is required" }}{{ end -}}
+{{- if not (and (hasPrefix $cfg.studio.path "/") (hasSuffix $cfg.studio.path "/")) -}}
+  {{- errorf "data/site.yaml: studio.path %q must start and end with /" $cfg.studio.path -}}
+{{- end -}}
+{{- return $cfg -}}
