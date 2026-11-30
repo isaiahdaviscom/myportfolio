@@ -1,5 +1,8 @@
 # Complete Netlify Deployment Guide with GitHub Integration
 
+> **Superseded.** Parts of this page (branch settings, contexts) predate the current setup. The current process is in
+> [Environments, pull requests and releases](release-process.md). Kept for history.
+
 ## 🔗 **GitHub Repository Setup**
 
 ### **1. Repository Settings (GitHub)**

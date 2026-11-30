@@ -14,6 +14,7 @@ New to the project? Start here for setup and configuration.
 ### 🚀 **[Deployment](deployment/README.md)**
 Everything you need to deploy and manage your site across environments.
 
+- **[Environments, pull requests and releases](deployment/release-process.md)** - The current release process (start here)
 - **[Quick Start Guide](deployment/netlify-quick-start.md)** - Basic Netlify deployment (5-minute setup)
 - **[GitHub Integration](deployment/github-integration.md)** - Complete GitHub → Netlify automation
 - **[Multi-Environment Strategy](deployment/multi-environment.md)** - Dev/staging/production workflow
