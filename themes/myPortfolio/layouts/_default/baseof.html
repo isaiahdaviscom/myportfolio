@@ -154,17 +154,18 @@
   <meta name="theme-color" content="#4a90e2">
   {{ end }}
   {{- /* ── GTM config for consent-aware runtime loading ─────────────────── */}}
-  {{- with site.Params.gtmId }}
-  {{- $gtmId := . }}
-  {{- $gtmEnv := "" }}
-  {{- with site.Params.gtmAuth }}
-    {{- $gtmEnv = printf "&gtm_auth=%s&gtm_preview=%s&gtm_cookies_win=x" . (site.Params.gtmPreview | default "env-1") }}
-  {{- end }}
+  {{- /* One container per environment (no GTM environments):
+         production → params.gtmId (live container, live Analytics property);
+         develop    → params.gtmDevelopId, set only by netlify.toml [context.develop]
+                      (develop container, test Analytics property);
+         previews, other branches and local builds → none.
+         Values are written without jsonify: inside a script Hugo already quotes
+         them, and quoting twice gives Google a broken ID. */}}
+  {{- $gtmId := site.Params.gtmDevelopId }}
+  {{- if eq hugo.Environment "production" }}{{ $gtmId = site.Params.gtmId }}{{ end }}
+  {{- with $gtmId }}
   <script>
-    window.__SITE_GTM__ = {
-      id: {{ $gtmId | jsonify }},
-      env: {{ $gtmEnv | jsonify }}
-    };
+    window.__SITE_GTM__ = { id: {{ . }} };
   </script>
   {{- end }}
 

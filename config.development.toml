@@ -16,11 +16,8 @@ buildExpired = true
   noindex = true
   environment = "development"
   storybookBaseURL = "http://localhost:6006"
-  # GTM — Development environment (Netlify preview)
-  # Credentials from: GTM → Admin → Environments → Development → Actions → Get snippet
-  gtmId      = "GTM-W3VQVDR"
-  gtmAuth    = "6UN9jq3VJFKVhPybI-zE2g"
-  gtmPreview = "env-26"
+  # Analytics: development builds load no Tag Manager, except the develop site,
+  # which gets its own container from netlify.toml (HUGO_PARAMS_GTMDEVELOPID).
 
 [markup]
   [markup.goldmark]

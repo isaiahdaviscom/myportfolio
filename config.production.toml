@@ -12,10 +12,8 @@ buildExpired = false
   noindex = false
   environment = "production"
   storybookBaseURL = ""
+  # Standard snippet: Google keeps environment parameters for non-production.
   gtmId = "GTM-W3VQVDR"
-  # GTM environment auth (from GTM > Admin > Environments > Get snippet)
-  gtmAuth    = "GMsuu1ip1hXipaQfWCwZjg"
-  gtmPreview = "env-1"
 
 # Enable sitemap and RSS for production
 enableRobotsTXT = true

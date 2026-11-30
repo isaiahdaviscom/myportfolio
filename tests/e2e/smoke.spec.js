@@ -202,3 +202,31 @@ test.describe('résumé', () => {
       expect(href).toMatch(/^https:\/\/isaiahdavis\.com\/portfolio\//);
   });
 });
+
+test.describe('analytics', () => {
+  const GTM = 'https://www.googletagmanager.com/';
+
+  /** Record Tag Manager requests and stop them leaving the machine. */
+  async function watchGtm(page) {
+    const urls = [];
+    await page.route(`${GTM}**`, route => {
+      urls.push(route.request().url());
+      return route.abort();
+    });
+    await page.goto('/');
+    return urls;
+  }
+
+  test('nothing loads when optional cookies are rejected', async ({ page }) => {
+    const urls = await watchGtm(page);
+    await page.locator('[data-cookie-banner] [data-consent-action="reject"]').click();
+    await page.waitForLoadState('networkidle');
+    expect(urls).toEqual([]);
+  });
+
+  test('accepting loads the container with a well-formed address', async ({ page }) => {
+    const urls = await watchGtm(page);
+    await page.locator('[data-cookie-banner] [data-consent-action="accept"]').click();
+    await expect.poll(() => urls).toEqual([`${GTM}gtm.js?id=GTM-W3VQVDR`]);
+  });
+});
