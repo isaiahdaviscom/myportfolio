@@ -23,7 +23,7 @@ That version of accessibility is a checklist. It is also, in my experience, the 
 to do it.
 
 The alternative — treating accessibility as a structural constraint from the first design decision —
-is how I approach it, including my work toward WCAG AA at S&C Electric. Accessibility shouldn't be a
+is how I approach it in my own work. Accessibility shouldn't be a
 phase at the end of a project. Treated as a load-bearing wall from day one, it shapes the architecture,
 the component API, the design tokens, and ultimately the quality of what ships.
 
@@ -131,5 +131,5 @@ person on a high-brightness outdoor screen, and the engineer who inherits your c
 ---
 
 *Accessibility is part of my work at S&C Electric; see the [case study](/portfolio/sandc/).
-If you're working through an accessibility retrofit or want to build compliant from the start, I'm
-available to consult — [get in touch](/contact/).*
+Working through an accessibility retrofit? I'm happy to compare notes:
+[get in touch](/contact/).*
