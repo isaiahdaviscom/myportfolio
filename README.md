@@ -17,6 +17,8 @@ This project features comprehensive documentation organized by topic and workflo
 - **[Development Environment](docs/getting-started/devtools-setup.md)** - VS Code + Chrome DevTools
 
 ### 🌐 **[Deployment](docs/deployment/)**
+- **[Environments, pull requests and releases](docs/deployment/release-process.md)** - How changes reach production (start here)
+- **[Changelog](CHANGELOG.md)** - What each release changed
 - **[Quick Start Guide](docs/deployment/netlify-quick-start.md)** - 5-minute Netlify deployment
 - **[GitHub Integration](docs/deployment/github-integration.md)** - Complete CI/CD automation
 - **[Multi-Environment Strategy](docs/deployment/multi-environment.md)** - Dev/staging/production workflow

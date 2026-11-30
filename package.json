@@ -69,7 +69,9 @@
     "docs:quick-start": "echo 'Quick Start Guide: docs/getting-started/README.md' && start docs/getting-started/README.md",
     "docs:deployment": "echo 'Deployment Guide: docs/deployment/README.md' && start docs/deployment/README.md",
     "project:status": "echo 'Project Status Dashboard:' && node -e \"console.log('🚀 Hugo Portfolio Status:\\n✅ CSS: Modular + Optimized\\n✅ CMS: NetlifyCMS Integrated\\n✅ Deploy: Automated CI/CD\\n✅ Docs: Comprehensive Guides\\n🎨 Storybook: Component Development')\"",
-    "project:info": "echo 'Hugo Portfolio CLI v1.0.0' && node -e \"console.log('📖 Documentation: docs/README.md\\n🌐 Local: http://localhost:1313\\n📝 CMS: http://localhost:1313/admin/\\n🎨 Storybook: http://localhost:6006\\n🚀 Production: https://isaiahdavis.com')\""
+    "project:info": "echo 'Hugo Portfolio CLI v1.0.0' && node -e \"console.log('📖 Documentation: docs/README.md\\n🌐 Local: http://localhost:1313\\n📝 CMS: http://localhost:1313/admin/\\n🎨 Storybook: http://localhost:6006\\n🚀 Production: https://isaiahdavis.com')\"",
+    "verify:production": "node scripts/verify-deploy.js production",
+    "verify:develop": "node scripts/verify-deploy.js develop"
   },
   "keywords": [],
   "author": "",

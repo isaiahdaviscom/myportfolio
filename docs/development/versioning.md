@@ -85,7 +85,11 @@ node scripts/version-sync.js bump minor
 
 `scripts/version-sync.js` is called automatically by `cli.js` during any `pf version bump` or `pf version sync` invocation. There is no separate git hook required — just run `pf version bump` before committing a release.
 
-Suggested release workflow:
+The full release process (release pull request, tag, changelog, verification) is in
+[Environments, pull requests and releases](../deployment/release-process.md#9-releasing-to-production).
+The README badge is generated at build time (`/badges/version.svg`), so it needs no edit.
+
+Short version:
 
 ```bash
 # 1. Finish features on develop
