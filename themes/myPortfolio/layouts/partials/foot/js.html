@@ -411,7 +411,7 @@
 
         const script = document.createElement('script');
         script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(cfg.id) + (cfg.env || '');
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(cfg.id);
         document.head.appendChild(script);
         gtmLoaded = true;
       };
