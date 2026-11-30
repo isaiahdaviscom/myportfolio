@@ -16,9 +16,7 @@ year: "2019"
 client: "Independent Grocers Alliance"
 project_url: "https://www.iga.com"
 featured_image: "/images/514/independent-grocers-alliance-cover.jpg"
-# Design files from the legacy portfolio (lazy-loaded: nothing loads until opened).
-figma_embed: "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FBeXZmKC242SmzfM9smx6be%2Figa%3Ftype%3Ddesign%26mode%3Ddesign%26t%3DlVTeuBD17YdTRk9R-1"
-figma_title: "IGA design files in Figma"
+# No employer design files: they belong to the former employer (confidentiality review 2026-11-30).
 categories:
   - web-design
 tags:
