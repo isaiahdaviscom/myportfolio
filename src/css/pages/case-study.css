@@ -561,6 +561,7 @@
 
 .cs-spotlight-card__icon {
   margin: 0 0 var(--space-1) 0;
+  color: var(--color-accent);
   font-size: var(--type-h3);
 }
 

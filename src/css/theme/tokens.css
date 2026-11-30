@@ -493,3 +493,46 @@ html {
     --space-24: 4.5rem;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   9. STUDIO BRAND SCOPE (MCMP v2, 5A.5)
+   Isaiah Davis Designs pages set data-brand="studio" on a wrapper. Only colour
+   emphasis changes; type, spacing, components and motion are shared.
+   Contrast: #7a6400 on the light backgrounds 5.2:1+, white on #7a6400 5.8:1,
+   #181818 on #e6d34b 11.7:1, #e6d34b on the dark backgrounds 11.5:1+.
+   ───────────────────────────────────────────────────────────────────────────── */
+[data-brand='studio'] {
+  --color-accent: #7a6400;
+  --color-accent-hover: #5c4c00;
+  --color-accent-solid: #7a6400;
+  --color-accent-solid-hover: #5c4c00;
+  --color-accent-soft: #faf5d6;
+  --color-accent-border: #e3d58a;
+  --focus-ring-color: #7a6400;
+  --color-brand-emphasis: #e6d34b;
+  --color-on-brand-emphasis: #181818;
+}
+
+[data-theme='dark'] [data-brand='studio'],
+[data-theme='dark'][data-brand='studio'] {
+  --color-accent: #e6d34b;
+  --color-accent-hover: #f0e27a;
+  --color-accent-solid: #7a6400; /* white text 5.8:1 */
+  --color-accent-solid-hover: #5c4c00;
+  --color-accent-soft: #2a2508;
+  --color-accent-border: #5c5214;
+  --focus-ring-color: #e6d34b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) [data-brand='studio'],
+  :root:not([data-theme])[data-brand='studio'] {
+    --color-accent: #e6d34b;
+    --color-accent-hover: #f0e27a;
+    --color-accent-solid: #7a6400;
+    --color-accent-solid-hover: #5c4c00;
+    --color-accent-soft: #2a2508;
+    --color-accent-border: #5c5214;
+    --focus-ring-color: #e6d34b;
+  }
+}

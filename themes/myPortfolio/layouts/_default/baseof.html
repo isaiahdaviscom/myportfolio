@@ -206,6 +206,7 @@
 </head>
 
 <body>
+  {{- $_ := partialCached "site-config.html" . }}
   <!-- Skip to main content link for accessibility -->
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
 

@@ -1,3 +1,4 @@
+import { icon } from '../icon.js';
 /**
  * About page stories
  * Reflects src/css/pages/about.css BEM system:
@@ -157,22 +158,22 @@ export const SkillsGrid = {
    ══════════════════════════════════════════════════════════ */
 const VALUES = [
   {
-    icon: '🎯',
+    icon: icon('target'),
     title: 'Clarity over cleverness',
     desc: 'Code that the next developer (or future me) can understand at a glance.'
   },
   {
-    icon: '♿',
+    icon: icon('accessibility'),
     title: 'Accessibility by default',
     desc: "WCAG compliance isn't a checklist — it's a baseline for every component."
   },
   {
-    icon: '⚡',
+    icon: icon('zap'),
     title: 'Performance matters',
     desc: 'Core Web Vitals feed real business outcomes. I measure before I ship.'
   },
   {
-    icon: '🔁',
+    icon: icon('refresh'),
     title: "Iterate, don't perfect",
     desc: 'Token-driven, documented, extensible systems beat monolithic rewrites.'
   }

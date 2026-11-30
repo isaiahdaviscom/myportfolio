@@ -76,6 +76,18 @@ const preview = {
         dynamicTitle: true
       }
     },
+    brand: {
+      description: 'Professional (default) or the Isaiah Davis Designs studio scope',
+      toolbar: {
+        title: 'Brand',
+        icon: 'component',
+        items: [
+          { value: 'professional', title: 'Professional' },
+          { value: 'studio', title: 'Studio (Isaiah Davis Designs)' }
+        ],
+        dynamicTitle: true
+      }
+    },
     textSize: {
       description: 'Simulates the visitor\x27s browser font-size setting',
       toolbar: {
@@ -92,12 +104,15 @@ const preview = {
     }
   },
 
-  initialGlobals: { textSize: '100' },
+  initialGlobals: { textSize: '100', brand: 'professional' },
 
   decorators: [
     (story, context) => {
       // Every --type-* size is rem based, so changing the root shows real reflow.
       document.documentElement.style.fontSize = `${context.globals.textSize || 100}%`;
+      // Studio pages set data-brand="studio"; only colour emphasis changes.
+      if (context.globals.brand === 'studio') document.documentElement.dataset.brand = 'studio';
+      else delete document.documentElement.dataset.brand;
       return story();
     }
   ]
