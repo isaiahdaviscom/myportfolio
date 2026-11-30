@@ -4,6 +4,15 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.4.2] - 2026-11-30
+
+### Changed
+
+- S&C Electric Company case study: no embedded design files; describes the accessibility and
+  consent work without stating the employer's compliance status; marketing automation described
+  generally (#83).
+- About page and accessibility post updated the same way (#83).
+
 ## [1.4.1] - 2026-11-30
 
 ### Added
@@ -86,6 +95,7 @@ What each release of isaiahdavis.com changed. Versions follow
 
 - First release of the site.
 
+[1.4.2]: https://github.com/isaiahdaviscom/myportfolio/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/isaiahdaviscom/myportfolio/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/isaiahdaviscom/myportfolio/compare/v1.3.2...v1.4.0
 [1.3.2]: https://github.com/isaiahdaviscom/myportfolio/compare/v1.3.1...v1.3.2
