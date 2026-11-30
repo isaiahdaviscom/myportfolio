@@ -1,5 +1,8 @@
 # Netlify Quick Start Guide
 
+> **Superseded.** This was the first-deploy guide. The current process is in
+> [Environments, pull requests and releases](release-process.md). Kept for history.
+
 Get your Hugo portfolio deployed to Netlify in minutes with this streamlined guide.
 
 ## 📋 **Prerequisites**

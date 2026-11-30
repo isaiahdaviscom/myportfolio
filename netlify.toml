@@ -1,8 +1,8 @@
 [build]
   command = "npm run build:prod"
   publish = "public"
-  # Free plan: every production deploy costs credits (15 of 300/month), and the
-  # develop site is its own project whose production branch is `develop`.
+  # Free plan: every production deploy costs credits (15 of 300/month); the develop
+  # site and deploy previews are free. See docs/deployment/release-process.md.
   # Skip the build when a push changes nothing that affects the site (docs, CI
   # config, README…). Exit 0 = skip, exit 1 = build. Manual redeploys of the same
   # commit (or a first build with no cache) always build.

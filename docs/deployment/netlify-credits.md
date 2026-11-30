@@ -51,8 +51,8 @@ Consequences of the move:
   Manual redeploys of the same commit always build.
 - **`[skip netlify]`** in a commit message skips that push's build entirely.
 - **Dependabot** opens grouped npm updates **monthly** (GitHub Actions monthly too).
-- **Production publishing is locked** in the isaiahdavis project, so releases go live only
-  when you publish them.
+- **Auto publishing is on** (unlocked 29 November 2026): every merge to `master` goes live.
+  Publishing an older deploy (a rollback) locks it again until you unlock it.
 
 ## Working rules
 

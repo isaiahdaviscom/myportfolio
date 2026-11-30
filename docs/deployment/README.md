@@ -2,6 +2,17 @@
 
 Complete deployment guides for your Hugo portfolio, organized for efficiency and clarity.
 
+## Start here
+
+**[Environments, pull requests and releases](release-process.md)**: the current process, from a
+branch to isaiahdavis.com (environments, pull requests, checks, releasing, hotfixes, rollback,
+verification). Where other pages in this folder disagree with it, it wins.
+
+Also current: [Netlify credits](netlify-credits.md) and [Build optimization](build-optimization.md).
+The guides below the line are older and kept for history.
+
+---
+
 ## 📖 **Documentation Overview**
 
 ### 🚀 **[Quick Start Guide](netlify-quick-start.md)**
@@ -96,10 +107,10 @@ See individual guides for environment-specific variables.
 ## 🐛 **Troubleshooting**
 
 ### **Common Issues**
-- **Build fails**: Check [GitHub Integration](github-integration.md#troubleshooting-integration-issues)
+- **Build fails**: Check [Release process](release-process.md#16-troubleshooting)
 - **CSS not loading**: See [Quick Start](netlify-quick-start.md#quick-troubleshooting) 
 - **Slow builds**: Review [Build Optimization](build-optimization.md#performance-impact-analysis)
-- **Environment issues**: Check [Multi-Environment](multi-environment.md#troubleshooting)
+- **Environment issues**: Check [Release process](release-process.md#16-troubleshooting)
 
 ### **Getting Help**
 - **Build logs**: Available in Netlify Dashboard → Deploys

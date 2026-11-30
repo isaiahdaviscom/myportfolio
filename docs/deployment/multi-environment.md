@@ -1,5 +1,8 @@
 # Multi-Environment Deployment Strategy
 
+> **Superseded.** This page describes a separate staging site and preview URLs that no longer exist. The current process is in
+> [Environments, pull requests and releases](release-process.md). Kept for history.
+
 ## 🌍 **Deployment Environments Overview**
 
 Your Hugo portfolio now supports multiple deployment environments for safe testing and staging:
