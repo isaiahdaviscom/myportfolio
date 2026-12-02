@@ -13,6 +13,8 @@
 */}}
 {{ define "main" }}
 {{- $_ := partial "project-audience.html" . -}}
+{{- $pid := partial "project-id.html" . }}
+<span hidden data-page-event="case_study_view" data-event-project="{{ $pid.code | default "none" }}" data-event-engagement="{{ .Params.engagement_type | default "unknown" }}"></span>
 
 <div class="cs-page" id="cs-top">
 

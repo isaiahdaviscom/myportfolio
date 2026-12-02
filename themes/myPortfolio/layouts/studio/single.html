@@ -4,6 +4,8 @@
 */}}
 {{ define "main" }}
 {{- $kind := .Params.studio_page -}}
+{{- if eq $kind "services" }}<span hidden data-page-event="service_view" data-event-service="all"></span>{{ end }}
+{{- if eq $kind "thanks" }}<span hidden data-page-event="studio_inquiry"></span>{{ end }}
 <div class="studio-page" data-brand="studio">
   {{ partial "studio/header.html" . }}
 

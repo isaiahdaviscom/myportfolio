@@ -255,4 +255,67 @@ test.describe('analytics', () => {
     await expect.poll(consent).toBe('denied');
     await expect(settings).toBeVisible();
   });
+
+  /** Custom events in the dataLayer (Tag Manager's own entries left out). */
+  const events = page =>
+    page.evaluate(() =>
+      (Reflect.get(window, 'dataLayer') || [])
+        .filter(
+          e =>
+            e &&
+            typeof e === 'object' &&
+            !Array.isArray(e) &&
+            e.event &&
+            !String(e.event).startsWith('gtm.')
+        )
+        .map(e => ({ ...e }))
+    );
+
+  /** Click without following the link, so the page stays put for inspection. */
+  const clickInPlace = (page, selector) =>
+    page.evaluate(sel => {
+      const el = document.querySelector(sel);
+      el.addEventListener('click', e => e.preventDefault(), { once: true });
+      el.click();
+    }, selector);
+
+  test('no custom events before consent or after rejecting', async ({ page }) => {
+    await page.route(`${GTM}**`, route => route.abort());
+    await page.goto('/portfolio/sandc/');
+    await clickInPlace(page, '.inline-menu__cta');
+    await page.locator('[data-cookie-banner] [data-consent-action="reject"]').click();
+    await page.goto('/');
+    await clickInPlace(page, '[data-cta="home-hero-work"]');
+    expect(await events(page)).toEqual([]);
+  });
+
+  test('after consent, events carry categories only', async ({ page }) => {
+    await page.route(`${GTM}**`, route => route.abort());
+    await page.goto('/portfolio/sandc/');
+    await page.locator('[data-cookie-banner] [data-consent-action="accept"]').click();
+    // the page event fires as soon as the visitor accepts
+    await expect
+      .poll(() => events(page))
+      .toContainEqual(
+        expect.objectContaining({
+          event: 'case_study_view',
+          project: 'IDD-001',
+          engagement: 'employment',
+          audience_context: 'professional'
+        })
+      );
+    await page.goto('/');
+    await clickInPlace(page, '[data-cta="home-hero-work"]');
+    expect(await events(page)).toContainEqual({
+      event: 'cta_click',
+      cta_location: 'home-hero-work',
+      audience_context: 'professional'
+    });
+  });
+
+  test('studio entry points stay off in production until launch', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.home-studio')).toHaveCount(0);
+    await expect(page.locator('a[href="/studio/"]')).toHaveCount(0);
+  });
 });

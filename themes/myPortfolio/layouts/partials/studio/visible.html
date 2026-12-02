@@ -1,0 +1,9 @@
+{{- /*
+  Whether studio entry points (nav item, home block) render (MCMP v2 5B.6).
+  Production shows them only after launch (data/site.yaml studio.launched, which
+  waits on decision S4); development builds always show them, so they can be
+  reviewed next to the draft /studio/ pages.
+  Output: bool.
+*/ -}}
+{{- $cfg := partialCached "site-config.html" . -}}
+{{- return (or $cfg.studio.launched (ne hugo.Environment "production")) -}}
