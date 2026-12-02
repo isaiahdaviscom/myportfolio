@@ -1,7 +1,9 @@
 version: 2
 updates:
-  # npm packages: grouped monthly PRs into develop (each merge to develop is a paid
-  # Netlify deploy on the Free plan; see docs/deployment/netlify-credits.md).
+  # npm packages: grouped monthly PRs into develop, released to master with the
+  # next release (develop is a free branch deploy: docs/deployment/netlify-credits.md).
+  # Security fixes arrive as separate PRs against master; apply them on develop
+  # instead and close those PRs (docs/deployment/release-process.md).
   - package-ecosystem: "npm"
     directory: "/"
     target-branch: "develop"
@@ -9,8 +11,15 @@ updates:
       interval: "monthly"
     open-pull-requests-limit: 5
     groups:
+      # these depend on each other's versions: separate PRs can never pass
+      stylelint:
+        patterns: ["stylelint", "stylelint-config-*"]
       minor-and-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # the site builds on Node 22; type definitions follow the Node major in use
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   # GitHub Actions versions used in .github/workflows.
   - package-ecosystem: "github-actions"
