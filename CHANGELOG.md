@@ -4,6 +4,30 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.5.0] - 2026-12-02
+
+### Added
+
+- Analytics events for calls to action, moves between the portfolio and the studio, case study
+  and service views, inquiries and résumé prints. They run only after a visitor accepts analytics
+  cookies, and carry categories only: no names, addresses or messages (#96).
+- Groundwork for the Isaiah Davis Designs studio pages, navigation item and home-page block. They
+  stay off on the live site until the studio launches (#94, #96).
+
+### Fixed
+
+- Security: updated development tools with known vulnerabilities (cross-spawn, katex) (#97).
+- Code-scanning findings: the local test server can no longer read files outside the site folder;
+  the build runs without a shell; cookie clearing matches every analytics cookie pattern; the
+  stories overlay and image gallery no longer insert text as HTML (#97).
+
+### Changed
+
+- Development tools: Stylelint 18, cssnano 9, postcss-cli 12 (#97).
+- Development-only tools: the Instagram preview is now "Social preview" with studio branding, a
+  campaign link builder, a grid planner and a content-mix meter (#92, #93); kitchen-sink page fixes
+  (#91).
+
 ## [1.4.4] - 2026-12-01
 
 ### Fixed
