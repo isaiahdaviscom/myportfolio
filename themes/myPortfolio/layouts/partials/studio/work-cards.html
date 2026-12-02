@@ -1,0 +1,19 @@
+{{- /*
+  Cards for studio-visible work. Input: dict "limit" (0 = all).
+  Each links to the existing case study, so there is one record per project.
+*/ -}}
+{{- $projects := partial "studio/projects.html" (dict "limit" (.limit | default 0)) -}}
+<ul class="studio-work" role="list">
+  {{- range $projects }}
+  <li class="studio-work__item">
+    <a class="studio-work__link" href="{{ .RelPermalink }}">
+      {{- with .Params.featured_image }}
+      <img class="studio-work__img" src="{{ . }}" alt="" loading="lazy" width="640" height="400">
+      {{- end }}
+      <span class="studio-work__meta">{{ partial "engagement-label.html" . }}{{ with .Params.year }} · {{ . }}{{ end }}</span>
+      <span class="studio-work__title">{{ .Title }}</span>
+      {{- with .Description }}<span class="studio-work__text">{{ . }}</span>{{ end }}
+    </a>
+  </li>
+  {{- end }}
+</ul>
