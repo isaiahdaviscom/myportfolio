@@ -1,10 +1,10 @@
 {{/*
-  Instagram preview studio (/preview-studio/) — development only.
+  Social preview (/social-preview/) — development only.
   ──────────────────────────────────────────────────────────────────────────────
   The page is a draft, so only development builds render it, and its script is
   bundled only for non-production builds (scripts/build-pipeline.js). Everything
   happens in the browser: images are never uploaded and nothing is posted.
-  Markup lives here; behaviour in assets/js/studio/studio.js.
+  Markup lives here; behaviour in assets/js/social/social.js.
 */}}
 {{ define "main" }}
 {{- $items := slice -}}
@@ -27,7 +27,7 @@
   {{- with $p.Params.process_image }}{{ $more = $more | append (dict "src" . "alt" ($p.Params.process_image_alt | default "")) }}{{ end -}}
   {{- with $p.Params.artifact_image }}{{ $more = $more | append (dict "src" . "alt" ($p.Params.artifact_image_alt | default "")) }}{{ end -}}
   {{- range $p.Params.gallery }}{{ $more = $more | append (dict "src" .src "alt" (.alt | default "")) }}{{ end -}}
-  {{- $items = $items | append (dict "more" $more "title" .Title "summary" .Description "image" .Params.featured_image "url" (printf "https://isaiahdavis.com%s" .RelPermalink) "tags" (.Params.tags | default slice) "code" ($id.code | default "") "short" ($id.short | default "") "cards" $cards) -}}
+  {{- $items = $items | append (dict "more" $more "title" .Title "summary" .Description "image" .Params.featured_image "url" (printf "https://isaiahdavis.com%s" .RelPermalink) "tags" (.Params.tags | default slice) "code" ($id.code | default "") "short" ($id.short | default "") "cards" $cards "studio" (and .Params.visibility.studio .Params.permissions.publish | default false)) -}}
 {{- end -}}
 {{- $series := slice -}}
 {{- range $name, $pages := site.Taxonomies.series -}}
@@ -39,31 +39,40 @@
   {{- $series = $series | append (dict "title" (replace $name "-" " " | title) "parts" $parts "code" ($id.code | default "") "short" ($id.short | default "")) -}}
 {{- end }}
 
-<div class="studio" data-studio>
-  <script type="application/json" data-studio-content>{{ dict "cases" $items "series" $series | jsonify | safeJS }}</script>
+<div class="social" data-social>
+  <script type="application/json" data-social-content>{{ dict "cases" $items "series" $series "studio" (dict "name" site.Data.site.studio.name "path" site.Data.site.studio.path "launched" site.Data.site.studio.launched) | jsonify | safeJS }}</script>
 
-  <header class="studio__header">
-    <p class="studio__eyebrow">Development only · nothing is uploaded or posted</p>
-    <h1 class="studio__title">Instagram preview</h1>
-    <p class="studio__lede">Build a post, carousel or Reel cover, see how Instagram will show it in the feed, Stories, on your profile, in Reels and in Search, then download it and post it yourself.</p>
+  <header class="social__header">
+    <p class="social__eyebrow">Development only · nothing is uploaded or posted</p>
+    <h1 class="social__title">Social preview</h1>
+    <p class="social__lede">Build a post, carousel or Reel cover, see how Instagram will show it in the feed, Stories, on your profile, in Reels and in Search, then download it and post it yourself.</p>
   </header>
 
-  <div class="studio__layout">
-    <form class="studio__editor" data-editor novalidate>
-      <fieldset class="studio__group">
+  <div class="social__layout">
+    <form class="social__editor" data-editor novalidate>
+      <fieldset class="social__group">
+        <legend>Brand</legend>
+        <div class="social__segmented" role="radiogroup" aria-label="Brand">
+          <label><input type="radio" name="brand" value="professional" checked><span>Professional</span></label>
+          <label><input type="radio" name="brand" value="studio"><span>Studio</span></label>
+        </div>
+        <small class="social__hint" data-brand-note></small>
+      </fieldset>
+
+      <fieldset class="social__group">
         <legend>Start from</legend>
-        <label class="studio__field">
+        <label class="social__field">
           <span>Portfolio content (optional)</span>
           <select data-source>
             <option value="">Blank: my own images</option>
           </select>
         </label>
-        <label class="studio__field">
+        <label class="social__field">
           <span>Add images</span>
           <input type="file" accept="image/*" multiple data-files>
           <small>Drag images onto the preview too. They stay in your browser.</small>
         </label>
-        <label class="studio__field">
+        <label class="social__field">
           <span>Opening (first slide)</span>
           <select data-opening>
             <option value="title">Title cover</option>
@@ -72,11 +81,11 @@
           </select>
           <small data-opening-note></small>
         </label>
-        <label class="studio__field" data-hook-field>
+        <label class="social__field" data-hook-field>
           <span>Headline or hook line</span>
           <input type="text" data-hook placeholder="Replaces the project title">
         </label>
-        <label class="studio__field">
+        <label class="social__field">
           <span>Project ID</span>
           <select data-project>
             <option value="">None</option>
@@ -85,14 +94,14 @@
         </label>
       </fieldset>
 
-      <fieldset class="studio__group">
+      <fieldset class="social__group">
         <legend>Format</legend>
-        <div class="studio__segmented" role="radiogroup" aria-label="Format">
+        <div class="social__segmented" role="radiogroup" aria-label="Format">
           <label><input type="radio" name="format" value="post" checked><span>Post or carousel</span></label>
           <label><input type="radio" name="format" value="reel"><span>Reel cover</span></label>
           <label><input type="radio" name="format" value="story"><span>Story</span></label>
         </div>
-        <label class="studio__field" data-ratio-field>
+        <label class="social__field" data-ratio-field>
           <span>Feed shape</span>
           <select data-ratio>
             <option value="4:5">4:5 · 1080 × 1350 (standard)</option>
@@ -102,34 +111,34 @@
         </label>
       </fieldset>
 
-      <fieldset class="studio__group" data-story-panel hidden>
+      <fieldset class="social__group" data-story-panel hidden>
         <legend>Story extras</legend>
-        <label class="studio__check"><input type="checkbox" data-sticker checked> Show where the link sticker goes</label>
-        <label class="studio__field"><span>Sticker text</span><input type="text" data-sticker-text></label>
-        <label class="studio__field">
+        <label class="social__check"><input type="checkbox" data-sticker checked> Show where the link sticker goes</label>
+        <label class="social__field"><span>Sticker text</span><input type="text" data-sticker-text></label>
+        <label class="social__field">
           <span>Sticker position</span>
           <input type="range" min="10" max="90" step="1" value="70" data-sticker-y>
           <small>Add the sticker in Instagram (Stickers → Link). It isn't part of the image, and your account must have it.</small>
         </label>
-        <label class="studio__field">
+        <label class="social__field">
           <span>Save to a Highlight</span>
           <input type="text" data-highlight placeholder="Work">
           <small>Stories disappear after 24 hours; Highlights stay on your profile.</small>
         </label>
       </fieldset>
 
-      <fieldset class="studio__group" data-slide-panel>
+      <fieldset class="social__group" data-slide-panel>
         <legend>Slides</legend>
-        <ol class="studio__slides" data-slides></ol>
-        <div class="studio__slide-controls" data-slide-controls hidden>
-          <label class="studio__field"><span>Zoom</span><input type="range" min="1" max="3" step="0.01" data-zoom></label>
-          <label class="studio__field"><span>Move left / right</span><input type="range" min="0" max="1" step="0.01" data-focus-x></label>
-          <label class="studio__field"><span>Move up / down</span><input type="range" min="0" max="1" step="0.01" data-focus-y></label>
-          <label class="studio__field">
+        <ol class="social__slides" data-slides></ol>
+        <div class="social__slide-controls" data-slide-controls hidden>
+          <label class="social__field"><span>Zoom</span><input type="range" min="1" max="3" step="0.01" data-zoom></label>
+          <label class="social__field"><span>Move left / right</span><input type="range" min="0" max="1" step="0.01" data-focus-x></label>
+          <label class="social__field"><span>Move up / down</span><input type="range" min="0" max="1" step="0.01" data-focus-y></label>
+          <label class="social__field">
             <span>Alt text for this slide</span>
             <textarea rows="2" data-alt placeholder="Describe the image for people using screen readers"></textarea>
           </label>
-          <div class="studio__row">
+          <div class="social__row">
             <button type="button" class="btn-secondary" data-first>Make first</button>
             <button type="button" class="btn-secondary" data-move="-1">Move earlier</button>
             <button type="button" class="btn-secondary" data-move="1">Move later</button>
@@ -138,45 +147,63 @@
         </div>
       </fieldset>
 
-      <fieldset class="studio__group">
+      <fieldset class="social__group">
         <legend>Post details</legend>
-        <label class="studio__field"><span>Username</span><input type="text" data-handle autocomplete="off" placeholder="yourhandle"></label>
-        <label class="studio__field" data-caption-field>
+        <label class="social__field"><span>Username</span><input type="text" data-handle autocomplete="off" placeholder="yourhandle"></label>
+        <label class="social__field" data-caption-field>
           <span>Caption <small data-count></small></span>
           <textarea rows="8" data-caption placeholder="First line is the hook: about 125 characters show before “more”."></textarea>
         </label>
-        <label class="studio__field" data-keywords-field>
+        <label class="social__field" data-keywords-field>
           <span>Search phrase you want to be found for</span>
           <input type="text" data-keywords placeholder="design system storybook">
         </label>
-        <label class="studio__check"><input type="checkbox" data-guides checked> Show crop and safe-area guides</label>
+        <label class="social__check"><input type="checkbox" data-guides checked> Show crop and safe-area guides</label>
       </fieldset>
 
-      <fieldset class="studio__group">
+      <fieldset class="social__group">
+        <legend>Links</legend>
+        <label class="social__field">
+          <span>Link to</span>
+          <select data-link-target>
+            <option value="project">The project's short link</option>
+            <option value="home">Home page</option>
+            <option value="studio">Studio page</option>
+          </select>
+        </label>
+        <label class="social__field">
+          <span>Campaign name</span>
+          <input type="text" data-campaign autocomplete="off" placeholder="custom-fades-launch">
+          <small>Tags each link so Google Analytics shows which post brought the visit.</small>
+        </label>
+        <ul class="social__links" data-links></ul>
+      </fieldset>
+
+      <fieldset class="social__group">
         <legend>Export</legend>
-        <ul class="studio__checks" data-checks aria-live="polite"></ul>
-        <div class="studio__row">
+        <ul class="social__checks" data-checks aria-live="polite"></ul>
+        <div class="social__row">
           <button type="button" class="btn-primary" data-download>Download images</button>
           <button type="button" class="btn-secondary" data-copy="caption">Copy caption</button>
           <button type="button" class="btn-secondary" data-copy="alt">Copy alt text</button>
         </div>
-        <p class="studio__status" data-status role="status"></p>
+        <p class="social__status" data-status role="status"></p>
       </fieldset>
     </form>
 
-    <section class="studio__preview" aria-label="Preview" data-drop>
-      <div class="studio__tabs" role="tablist" aria-label="Where it appears">
+    <section class="social__preview" aria-label="Preview" data-drop>
+      <div class="social__tabs" role="tablist" aria-label="Where it appears">
         <button type="button" role="tab" id="tab-feed" aria-selected="true" aria-controls="view-panel" data-view="feed">Feed</button>
         <button type="button" role="tab" id="tab-profile" aria-selected="false" aria-controls="view-panel" data-view="profile" tabindex="-1">Profile</button>
         <button type="button" role="tab" id="tab-reels" aria-selected="false" aria-controls="view-panel" data-view="reels" tabindex="-1">Reels</button>
         <button type="button" role="tab" id="tab-search" aria-selected="false" aria-controls="view-panel" data-view="search" tabindex="-1">Search</button>
       </div>
-      <div class="studio__phone" id="view-panel" role="tabpanel" aria-labelledby="tab-feed" data-phone></div>
-      <p class="studio__note">A simulation based on published 2026 crop sizes. Instagram changes its layout often: check the first upload of a new format in the app.</p>
+      <div class="social__phone" id="view-panel" role="tabpanel" aria-labelledby="tab-feed" data-phone></div>
+      <p class="social__note">A simulation based on published 2026 crop sizes. Instagram changes its layout often: check the first upload of a new format in the app.</p>
     </section>
   </div>
 </div>
 
-<link rel="stylesheet" href="{{ partial "asset-url.html" "js/studio/studio.css" }}">
-<script type="module" src="{{ partial "asset-url.html" "js/studio/studio.js" }}"></script>
+<link rel="stylesheet" href="{{ partial "asset-url.html" "js/social/social.css" }}">
+<script type="module" src="{{ partial "asset-url.html" "js/social/social.js" }}"></script>
 {{ end }}

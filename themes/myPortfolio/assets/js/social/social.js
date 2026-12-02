@@ -1,11 +1,11 @@
 /**
- * Instagram preview studio (development only). Builds export-size images in the
+ * Social preview (development only). Builds export-size images in the
  * browser, previews them on Instagram-like surfaces and downloads them. Nothing
  * leaves the browser.
  */
-import './studio.css';
+import './social.css';
 import { SPECS } from './specs.js';
-import { fitSlide, hookSlide, loadImage, renderCrop, textSlide } from './render.js';
+import { fitSlide, hookSlide, loadImage, renderCrop, setBrand, textSlide } from './render.js';
 import { icon, renderView } from './views.js';
 
 /**
@@ -13,15 +13,17 @@ import { icon, renderView } from './views.js';
  * @typedef {{img:HTMLImageElement, zoom:number, focusX:number, focusY:number, alt:string, out:string, generated?:Generated, opening?:boolean}} Slide
  */
 
-const root = /** @type {HTMLElement} */ (document.querySelector('[data-studio]'));
+const root = /** @type {HTMLElement} */ (document.querySelector('[data-social]'));
 
 /** @param {string} sel */
 const $ = sel => /** @type {any} */ (root.querySelector(sel));
 
-const content = JSON.parse($('[data-studio-content]').textContent);
-const STORE = 'studio-draft';
+const content = JSON.parse($('[data-social-content]').textContent);
+const STORE = 'social-preview-draft';
 
 const state = {
+  /** 'professional' or 'studio': slide colours, wordmark and which content is offered */
+  brand: 'professional',
   format: 'post',
   ratio: '4:5',
   /** 'own', 'case:N' or 'series:N' */
@@ -41,12 +43,67 @@ const bottomInset = () => (state.format === 'story' ? SPECS.storySafe.bottom : 0
 /* ── Project ID ────────────────────────────────────────────────────────── */
 
 const projects = [...content.cases, ...content.series].filter(p => p.code);
+const studioInfo = content.studio || {
+  name: 'Isaiah Davis Designs',
+  path: '/studio/',
+  launched: false
+};
+/** Studio posts only offer work marked studio-visible with permission to publish. */
+const allowed = item => state.brand !== 'studio' || !('studio' in item) || item.studio === true;
 const project = () => projects.find(p => p.code === $('[data-project]').value);
 const shortLink = p => (p ? `isaiahdavis.com/${p.short}` : 'isaiahdavis.com');
+// empty: the slide shows the brand's wordmark instead
 const footer = () => {
   const p = project();
-  return p ? `${p.code} · ${shortLink(p)}` : 'isaiahdavis.com';
+  return p ? `${p.code} · ${shortLink(p)}` : '';
 };
+
+/* ── Links with campaign tags ──────────────────────────────────────────── */
+
+const SITE = 'https://isaiahdavis.com';
+const slug = text =>
+  text
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60);
+
+/** Where the links point, as a path on the site. */
+function linkPath() {
+  const target = $('[data-link-target]').value;
+  if (target === 'studio') return studioInfo.path;
+  const p = project();
+  if (target === 'project' && p) return `/${p.short}`;
+  return '/';
+}
+
+/**
+ * One link per place it is used. Captions can't hold clickable links, so the
+ * caption gets the short form to type; the profile link and the Story link
+ * sticker get the full link with campaign tags (Netlify keeps the query string
+ * through the short-link redirects).
+ */
+function links() {
+  const path = linkPath();
+  const campaign = slug($('[data-campaign]').value) || slug(project()?.title || '') || 'instagram';
+  const tagged = place =>
+    `${SITE}${path}?utm_source=instagram&utm_medium=social&utm_campaign=${campaign}&utm_content=${place}`;
+  return [
+    { place: 'Caption (not clickable)', text: `isaiahdavis.com${path === '/' ? '' : path}` },
+    { place: 'Profile link', text: tagged('bio') },
+    { place: 'Story link sticker', text: tagged('story') }
+  ];
+}
+
+function drawLinks() {
+  $('[data-links]').innerHTML = links()
+    .map(
+      (l, i) =>
+        `<li><span class="social__link-place">${l.place}</span><code>${l.text.replace(/</g, '&lt;')}</code><button type="button" class="btn-secondary" data-copy-link="${i}">Copy</button></li>`
+    )
+    .join('');
+}
 const PROJECT_LINE = /^Project IDD-\d{3} → \S+\n?/gm;
 
 /** Put the project reference in the caption, above any closing hashtags. */
@@ -65,7 +122,7 @@ function setProjectLine() {
       : `${text}${text ? '\n\n' : ''}${line}`;
   }
   box.value = text;
-  $('[data-sticker-text]').value = shortLink(p);
+  $('[data-sticker-text]').value = links()[0].text;
 }
 
 /* ── Rendering ─────────────────────────────────────────────────────────── */
@@ -125,6 +182,11 @@ const viewState = () => ({
   highlight: $('[data-highlight]').value.trim()
 });
 
+/** Names that must not appear on studio posts: employment work is never a studio client (S4). */
+const EMPLOYERS = /\b(S&C(?: Electric)?|Independent Grocers Alliance|IGA|Premier)\b/g;
+/** Outcome figures: percentages and multipliers need an evidence-register entry. */
+const FIGURES = /\b\d+(?:\.\d+)?\s?(?:%|x\b|×)/g;
+
 /** Plain-language checks against Instagram's limits. */
 function checks(v) {
   const out = [];
@@ -178,6 +240,23 @@ function checks(v) {
     );
     return out;
   }
+  if (state.brand === 'studio') {
+    const employers = v.caption.match(EMPLOYERS) || [];
+    add(
+      employers.length === 0,
+      employers.length
+        ? `Employer named on a studio post (${[...new Set(employers)].join(', ')}): employers are never studio clients`
+        : 'No employer names in the caption'
+    );
+  }
+  const figures = v.caption.match(FIGURES) || [];
+  if (figures.length)
+    add(
+      false,
+      `Caption has figures (${[...new Set(figures)].join(', ')}): check each is in the evidence register`
+    );
+  if ($('[data-link-target]').value === 'studio' && !studioInfo.launched)
+    add(false, 'Studio pages are not live yet: the link will not work until the studio launches');
   const tags = v.caption.match(/#[\p{L}\p{N}_]+/gu) || [];
   add(
     v.caption.length <= SPECS.captionMax,
@@ -227,6 +306,11 @@ function draw() {
     : state.opening === 'story' && state.source.startsWith('case')
       ? 'Slides come from the case study’s highlight cards or process steps.'
       : '';
+  $('[data-brand-note]').textContent =
+    state.brand === 'studio'
+      ? `${studioInfo.name}: gold accents; only studio-visible work with permission to publish is offered.`
+      : 'Professional: blue accents; all case studies and writing.';
+  drawLinks();
   drawSlideList();
 }
 
@@ -490,6 +574,15 @@ async function download() {
   );
 }
 
+async function copyText(text, done) {
+  try {
+    await navigator.clipboard.writeText(text);
+    status(done);
+  } catch {
+    status('Copy failed: select the text and copy it manually.');
+  }
+}
+
 async function copy(what) {
   const text =
     what === 'alt'
@@ -510,6 +603,8 @@ async function copy(what) {
 /* ── Draft (text and settings only; images are not stored) ─────────────── */
 
 const SAVED = {
+  campaign: '[data-campaign]',
+  target: '[data-link-target]',
   handle: '[data-handle]',
   caption: '[data-caption]',
   keywords: '[data-keywords]',
@@ -519,7 +614,10 @@ const SAVED = {
 function save() {
   try {
     const draft = Object.fromEntries(Object.entries(SAVED).map(([k, sel]) => [k, $(sel).value]));
-    localStorage.setItem(STORE, JSON.stringify({ ...draft, ratio: state.ratio }));
+    localStorage.setItem(
+      STORE,
+      JSON.stringify({ ...draft, ratio: state.ratio, brand: state.brand })
+    );
   } catch {
     // storage unavailable (private window): the draft just isn't kept
   }
@@ -528,7 +626,8 @@ function save() {
 function restore() {
   try {
     const d = JSON.parse(localStorage.getItem(STORE) || '{}');
-    for (const [k, sel] of Object.entries(SAVED)) $(sel).value = d[k] || '';
+    for (const [k, sel] of Object.entries(SAVED)) if (d[k]) $(sel).value = d[k];
+    if (d.brand === 'studio') state.brand = 'studio';
     if (d.ratio && SPECS.sizes[d.ratio]) state.ratio = d.ratio;
     $('[data-ratio]').value = state.ratio;
   } catch {
@@ -600,6 +699,19 @@ function bind() {
     // slide footers carry the project id and short link
     rerenderAll();
   });
+  root
+    .querySelectorAll('input[name="brand"]')
+    .forEach(r =>
+      r.addEventListener('change', e =>
+        applyBrand(/** @type {HTMLInputElement} */ (e.target).value)
+      )
+    );
+  for (const sel of ['[data-campaign]', '[data-link-target]'])
+    $(sel).addEventListener('input', () => {
+      $('[data-sticker-text]').value = links()[0].text;
+      save();
+      draw();
+    });
   root.querySelectorAll('input[name="format"]').forEach(r =>
     r.addEventListener('change', e => {
       state.format = /** @type {HTMLInputElement} */ (e.target).value;
@@ -651,6 +763,8 @@ function bind() {
       draw();
     } else if (el.hasAttribute('data-download')) download();
     else if (el.dataset.copy) copy(el.dataset.copy);
+    else if (el.dataset.copyLink)
+      copyText(links()[Number(el.dataset.copyLink)].text, 'Link copied.');
   });
 
   // arrow keys move between preview tabs
@@ -672,20 +786,57 @@ function bind() {
 
 const select = $('[data-source]');
 const group = (label, items, kind) => {
-  if (!items.length) return;
   const g = document.createElement('optgroup');
   g.label = label;
-  items.forEach((item, i) =>
-    g.append(new Option(item.code ? `${item.code} · ${item.title}` : item.title, `${kind}:${i}`))
-  );
-  select.append(g);
+  items.forEach((item, i) => {
+    if (allowed(item))
+      g.append(new Option(item.code ? `${item.code} · ${item.title}` : item.title, `${kind}:${i}`));
+  });
+  if (g.children.length) select.append(g);
 };
-group('Blog series (carousel)', content.series, 'series');
-group('Case studies', content.cases, 'case');
-for (const p of [...projects].sort((a, b) => a.code.localeCompare(b.code)))
-  $('[data-project]').append(new Option(`${p.code} · ${p.title}`, p.code));
+
+/** Fill the content and Project ID lists for the current brand. */
+function fillLists() {
+  select.querySelectorAll('optgroup').forEach(g => g.remove());
+  group('Blog series (carousel)', content.series, 'series');
+  group('Case studies', content.cases, 'case');
+  const ids = $('[data-project]');
+  const current = ids.value;
+  ids.querySelectorAll('option:not([value=""])').forEach(o => o.remove());
+  for (const p of [...projects].filter(allowed).sort((a, b) => a.code.localeCompare(b.code)))
+    ids.append(new Option(`${p.code} · ${p.title}`, p.code));
+  ids.value = [...ids.options].some(o => o.value === current) ? current : '';
+}
+
+const brandRadio = name =>
+  /** @type {HTMLInputElement} */ (root.querySelector(`input[name="brand"][value="${name}"]`));
+
+/** Switch brand: colours, wordmark, and only the content that brand may show. */
+async function applyBrand(name) {
+  state.brand = name === 'studio' ? 'studio' : 'professional';
+  setBrand(state.brand);
+  root.dataset.brand = state.brand; // the tool's own accents follow the brand tokens
+  brandRadio(state.brand).checked = true;
+  const before = state.source;
+  fillLists();
+  if (before !== 'own' && ![...select.options].some(o => o.value === before)) {
+    // the chosen work isn't studio-visible: start over with own images
+    state.source = 'own';
+    state.slides = [];
+    select.value = '';
+    status('That work is not studio-visible, so it was cleared.');
+  }
+  setProjectLine();
+  save();
+  await rerenderAll();
+}
+
 $('[data-opening]').value = state.opening;
 restore();
-$('[data-sticker-text]').value = shortLink(undefined);
+setBrand(state.brand);
+root.dataset.brand = state.brand;
+brandRadio(state.brand).checked = true;
+fillLists();
+$('[data-sticker-text]').value = links()[0].text;
 bind();
 draw();

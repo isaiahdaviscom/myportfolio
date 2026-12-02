@@ -1,21 +1,21 @@
 /*
-  Instagram preview studio (development only).
+  Social preview (development only).
   1. Page and editor  2. Phone frame and feed  3. Grids  4. Reels  5. Search
 */
 
 /* -- 1. Page and editor ------------------------------------------------------ */
-.studio [hidden] {
+.social [hidden] {
   display: none !important; /* fields set display:grid, which would beat [hidden] */
 }
 
-.studio {
+.social {
   max-width: 72rem;
   margin-inline: auto;
   padding: var(--space-10) var(--space-5) var(--space-20);
   color: var(--color-text-primary);
 }
 
-.studio__eyebrow {
+.social__eyebrow {
   font-size: var(--type-label);
   font-weight: var(--font-semibold);
   text-transform: uppercase;
@@ -23,30 +23,30 @@
   color: var(--color-accent);
 }
 
-.studio__title {
+.social__title {
   font-size: var(--type-h1);
   line-height: 1.1;
 }
 
-.studio__lede {
+.social__lede {
   max-width: 62ch;
   margin-top: var(--space-3);
   color: var(--color-text-secondary);
 }
 
-.studio__layout {
+.social__layout {
   display: grid;
   gap: var(--space-8);
   margin-top: var(--space-8);
 }
 
 @media (width >= 60rem) {
-  .studio__layout {
+  .social__layout {
     grid-template-columns: minmax(0, 1fr) 25rem;
     align-items: start;
   }
 
-  .studio__preview {
+  .social__preview {
     position: sticky;
     top: calc(var(--space-20) + var(--space-2));
     max-height: calc(100vh - var(--space-24));
@@ -55,12 +55,12 @@
 }
 
 @media (width < 60rem) {
-  .studio__preview {
+  .social__preview {
     order: -1;
   }
 }
 
-.studio__group {
+.social__group {
   display: grid;
   gap: var(--space-4);
   margin: 0 0 var(--space-6);
@@ -70,28 +70,29 @@
   min-width: 0;
 }
 
-.studio__group legend {
+.social__group legend {
   padding-right: var(--space-3);
   font-size: var(--type-title);
   font-weight: var(--font-semibold);
 }
 
-.studio__field {
+.social__field {
   display: grid;
   gap: var(--space-1);
   font-size: var(--type-small);
 }
 
-.studio__field small,
-.studio__note,
-.studio__status {
+.social__field small,
+.social__hint,
+.social__note,
+.social__status {
   font-size: var(--type-label);
   color: var(--color-text-muted);
 }
 
-.studio input[type='text'],
-.studio select,
-.studio textarea {
+.social input[type='text'],
+.social select,
+.social textarea {
   width: 100%;
   box-sizing: border-box;
   padding: var(--space-2) var(--space-3);
@@ -102,19 +103,19 @@
   font: inherit;
 }
 
-.studio__check {
+.social__check {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   font-size: var(--type-small);
 }
 
-.studio__segmented {
+.social__segmented {
   display: flex;
   gap: var(--space-2);
 }
 
-.studio__segmented span {
+.social__segmented span {
   display: inline-block;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border-strong);
@@ -123,23 +124,23 @@
   cursor: pointer;
 }
 
-.studio__segmented input {
+.social__segmented input {
   position: absolute;
   opacity: 0;
 }
 
-.studio__segmented input:checked + span {
+.social__segmented input:checked + span {
   border-color: var(--color-accent-solid);
   background: var(--color-accent-solid);
   color: #fff;
 }
 
-.studio__segmented input:focus-visible + span {
+.social__segmented input:focus-visible + span {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
 }
 
-.studio__slides {
+.social__slides {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -148,7 +149,7 @@
   list-style: none;
 }
 
-.studio__slides button {
+.social__slides button {
   padding: 2px;
   border: 2px solid transparent;
   border-radius: var(--radius-md);
@@ -156,29 +157,29 @@
   cursor: pointer;
 }
 
-.studio__slides button[aria-pressed='true'] {
+.social__slides button[aria-pressed='true'] {
   border-color: var(--color-accent);
 }
 
-.studio__slides img {
+.social__slides img {
   display: block;
   width: 4rem;
   height: 5rem;
   object-fit: cover;
 }
 
-.studio__slide-controls {
+.social__slide-controls {
   display: grid;
   gap: var(--space-3);
 }
 
-.studio__row {
+.social__row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-.studio__checks {
+.social__checks {
   display: grid;
   gap: var(--space-1);
   margin: 0;
@@ -187,34 +188,34 @@
   font-size: var(--type-small);
 }
 
-.studio__checks li {
+.social__checks li {
   display: flex;
   gap: var(--space-2);
 }
 
-.studio__checks svg {
+.social__checks svg {
   flex-shrink: 0;
   width: 1.1em;
   height: 1.1em;
   margin-top: 0.15em;
 }
 
-.studio__checks .is-ok {
+.social__checks .is-ok {
   color: var(--color-success);
 }
 
-.studio__checks .is-warn {
+.social__checks .is-warn {
   color: var(--color-warning-text, #92400e);
   font-weight: var(--font-semibold);
 }
 
-.studio__tabs {
+.social__tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-bottom: 1px solid var(--color-border);
 }
 
-.studio__tabs button {
+.social__tabs button {
   padding: var(--space-3) 0;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -225,14 +226,14 @@
   cursor: pointer;
 }
 
-.studio__tabs button[aria-selected='true'] {
+.social__tabs button[aria-selected='true'] {
   border-bottom-color: var(--color-text-primary);
   color: var(--color-text-primary);
   font-weight: var(--font-semibold);
 }
 
 /* -- 2. Phone frame and feed (Instagram's own dark-on-white look) ------------ */
-.studio__phone {
+.social__phone {
   max-width: 24.375rem;
   margin: var(--space-4) auto 0;
   padding-bottom: var(--space-3);
@@ -244,7 +245,7 @@
   font-size: var(--type-label);
 }
 
-.studio__phone p {
+.social__phone p {
   color: inherit;
 }
 
@@ -390,7 +391,7 @@
   white-space: normal;
 }
 
-.studio__phone .ig-hint {
+.social__phone .ig-hint {
   color: #555;
 }
 
@@ -760,4 +761,31 @@
 
 .ig-highlights .is-new .ig-media {
   border-color: #0095f6;
+}
+
+/* Links with campaign tags: one row per place the link is used */
+.social__links {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social__links li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.social__link-place {
+  grid-column: 1 / -1;
+  font-size: var(--type-label);
+  color: var(--color-text-muted);
+}
+
+.social__links code {
+  overflow-wrap: anywhere;
+  font-size: var(--type-label);
 }

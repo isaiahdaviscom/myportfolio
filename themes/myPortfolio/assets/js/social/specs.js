@@ -1,5 +1,5 @@
 /**
- * Instagram sizes and limits used by the preview studio, in one place.
+ * Instagram sizes and limits used by the social preview tool, in one place.
  * From 2026 third-party guides (Instagram changes these; check new formats in the app).
  */
 export const SPECS = {
