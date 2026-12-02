@@ -789,3 +789,141 @@
   overflow-wrap: anywhere;
   font-size: var(--type-label);
 }
+
+/* Profile header: name, bio and link as Instagram stacks them (5C.5) */
+.ig-profile {
+  align-items: flex-start;
+}
+
+.ig-profile p {
+  margin: 0;
+  font-size: var(--type-label);
+}
+
+.ig-profile__name {
+  font-weight: var(--font-semibold);
+}
+
+.ig-profile__bio {
+  white-space: pre-line;
+}
+
+.ig-profile__link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #00376b;
+  font-weight: var(--font-semibold);
+}
+
+.ig-profile__link svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Planned posts: posting number top left, brand stripe along the bottom */
+.ig-tile--planned::before {
+  content: attr(data-order);
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 1;
+  min-width: 1.25rem;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: var(--type-label);
+  font-weight: var(--font-semibold);
+  text-align: center;
+}
+
+.ig-tile--planned::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: #0051e0;
+}
+
+.ig-tile--studio::after {
+  background: #e6d34b;
+}
+
+/* Grid plan list (5C.5) */
+.social__plan {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social__plan li {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: grab;
+}
+
+.social__plan img {
+  width: 3rem;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.social__plan strong,
+.social__plan small {
+  display: block;
+  font-size: var(--type-label);
+}
+
+.social__plan small {
+  color: var(--color-text-muted);
+}
+
+.social__plan-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.social__plan-actions .btn-secondary {
+  padding: var(--space-1) var(--space-2);
+}
+
+/* Content mix (5C.7): studio share against the target marker */
+.social__mix p {
+  margin: 0;
+  font-size: var(--type-small);
+}
+
+.social__meter {
+  position: relative;
+  height: 0.5rem;
+  margin: var(--space-2) 0;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.social__meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent-solid);
+}
+
+.social__meter i {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--color-text-primary);
+}

@@ -33,8 +33,14 @@ const state = {
   slides: [],
   active: 0,
   view: 'feed',
-  expanded: false
+  expanded: false,
+  /** the next posts, in posting order: small 3:4 covers kept in localStorage */
+  /** @type {{thumb:string, title:string, brand:string, badge:string, key:string}[]} */
+  plan: []
 };
+
+const PLAN_STORE = 'social-preview-plan';
+const PLAN_MAX = 9;
 
 const size = () =>
   SPECS.sizes[state.format === 'reel' || state.format === 'story' ? state.format : state.ratio];
@@ -158,7 +164,12 @@ async function rerender(slide) {
 }
 
 async function rerenderAll() {
-  await Promise.all(state.slides.map(rerender));
+  pending++;
+  try {
+    await Promise.all(state.slides.map(rerender));
+  } finally {
+    pending--;
+  }
   draw();
 }
 
@@ -179,7 +190,12 @@ const viewState = () => ({
     text: $('[data-sticker-text]').value,
     y: Number($('[data-sticker-y]').value)
   },
-  highlight: $('[data-highlight]').value.trim()
+  highlight: $('[data-highlight]').value.trim(),
+  name: $('[data-name]').value.trim(),
+  bio: $('[data-bio]').value.trim(),
+  link: links()[1].text,
+  plan: state.plan,
+  planned: state.plan.some(p => p.key === postKey())
 });
 
 /** Names that must not appear on studio posts: employment work is never a studio client (S4). */
@@ -310,8 +326,141 @@ function draw() {
     state.brand === 'studio'
       ? `${studioInfo.name}: gold accents; only studio-visible work with permission to publish is offered.`
       : 'Professional: blue accents; all case studies and writing.';
+  $('[data-bio-count]').textContent = `${$('[data-bio]').value.length}/150`;
   drawLinks();
+  drawPlan();
   drawSlideList();
+}
+
+/* ── Grid plan and content mix ─────────────────────────────────────────── */
+
+/** Identifies the post being edited, so it is not shown twice on the grid. */
+const postKey = () =>
+  `${state.source}|${$('[data-project]').value}|${$('[data-caption]').value.slice(0, 60)}`;
+
+/** A 360 × 480 cover (3:4, the profile grid crop) of the first slide. */
+async function planThumb() {
+  const first = state.slides[0];
+  if (!first) return '';
+  const img = await loadImage(first.out);
+  const canvas = document.createElement('canvas');
+  canvas.width = 360;
+  canvas.height = 480;
+  const ctx = canvas.getContext('2d');
+  const scale = Math.max(360 / img.naturalWidth, 480 / img.naturalHeight);
+  const w = img.naturalWidth * scale;
+  const h = img.naturalHeight * scale;
+  ctx.drawImage(img, (360 - w) / 2, (480 - h) / 2, w, h);
+  return canvas.toDataURL('image/jpeg', 0.8);
+}
+
+function savePlan() {
+  try {
+    localStorage.setItem(PLAN_STORE, JSON.stringify(state.plan));
+  } catch {
+    status('The plan could not be saved in this browser (storage full or private window).');
+  }
+}
+
+function restorePlan() {
+  try {
+    const plan = JSON.parse(localStorage.getItem(PLAN_STORE) || '[]');
+    if (Array.isArray(plan)) state.plan = plan.slice(0, PLAN_MAX);
+  } catch {
+    // ignore a damaged plan
+  }
+}
+
+async function addToPlan() {
+  if (pending) return status('Slides are still being built: add the post when they are ready.');
+  if (!state.slides.length) return status('Add an image or choose content first.');
+  if (state.plan.length >= PLAN_MAX)
+    return status(`The plan holds ${PLAN_MAX} posts: remove one first.`);
+  const p = project();
+  const sourceTitle =
+    state.source === 'own'
+      ? ''
+      : (state.source.startsWith('case') ? content.cases : content.series)[
+          Number(state.source.split(':')[1])
+        ]?.title;
+  state.plan.push({
+    thumb: await planThumb(),
+    title: $('[data-hook]').value.trim() || sourceTitle || p?.title || 'Own images',
+    brand: state.brand,
+    badge: state.format === 'reel' ? 'play' : state.slides.length > 1 ? 'layers' : '',
+    key: postKey()
+  });
+  savePlan();
+  status(`Added as post ${state.plan.length} of the plan.`);
+  draw();
+}
+
+/** @param {number} from @param {number} to */
+function movePlan(from, to) {
+  if (to < 0 || to >= state.plan.length || from === to) return;
+  const [item] = state.plan.splice(from, 1);
+  state.plan.splice(to, 0, item);
+  savePlan();
+  draw();
+}
+
+const studioShare = () => Number(content.studioShare ?? 50);
+
+/** 5C.7: studio share of the planned posts against the target in data/site.yaml. */
+function drawMix() {
+  const total = state.plan.length;
+  const studio = state.plan.filter(p => p.brand === 'studio').length;
+  const share = total ? Math.round((studio / total) * 100) : 0;
+  const target = studioShare();
+  const near = Math.abs(share - target) <= 15;
+  $('[data-mix]').innerHTML = total
+    ? `<p><strong>Studio ${studio} of ${total} (${share}%)</strong> · target ${target}%</p>
+      <div class="social__meter" role="img" aria-label="Studio share ${share}%, target ${target}%"><span style="width:${share}%"></span><i style="left:${target}%"></i></div>
+      <p class="social__hint">${
+        near
+          ? 'On target.'
+          : share < target
+            ? `Below target: plan ${Math.max(Math.ceil((target / 100) * total - studio), 1)} more studio post${Math.ceil((target / 100) * total - studio) > 1 ? 's' : ''}.`
+            : 'Above target: add professional posts, or change the target in data/site.yaml.'
+      }</p>`
+    : `<p class="social__hint">Target: ${target}% studio posts (data/site.yaml). Add posts to see the mix.</p>`;
+}
+
+function drawPlan() {
+  $('[data-plan]').innerHTML = state.plan
+    .map(
+      (p, i) => `<li draggable="true" data-plan-item="${i}">
+        <img src="${p.thumb}" alt="">
+        <span><strong>${i + 1}. ${p.title.replace(/</g, '&lt;')}</strong><small>${p.brand === 'studio' ? 'Studio' : 'Professional'}</small></span>
+        <span class="social__plan-actions">
+          <button type="button" class="btn-secondary" data-plan-move="${i}:-1" aria-label="Post ${i + 1} earlier" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="btn-secondary" data-plan-move="${i}:1" aria-label="Post ${i + 1} later" ${i === state.plan.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="btn-secondary" data-plan-remove="${i}" aria-label="Remove post ${i + 1}">Remove</button>
+        </span>
+      </li>`
+    )
+    .join('');
+  $('[data-plan-add]').disabled = state.plan.length >= PLAN_MAX;
+  drawMix();
+}
+
+/** Bio drafts: no availability or team claims (evidence register C-112, C-115). */
+function bioDraft(brand) {
+  if (brand === 'studio') {
+    const pillars = (studioInfo.pillars || []).map(p => p.name).join(' · ');
+    $('[data-name]').value = studioInfo.name;
+    $('[data-bio]').value =
+      `${pillars || 'Brand · Web · Growth'}\nDesign and build by Isaiah Davis\nRecent work ↓`.slice(
+        0,
+        150
+      );
+  } else {
+    $('[data-name]').value = 'Isaiah Davis';
+    $('[data-bio]').value =
+      'Frontend developer and designer · Chicago\nDesign systems, accessibility, performance\nCase studies and writing ↓';
+  }
+  save();
+  selectView('profile');
 }
 
 function drawSlideList() {
@@ -471,8 +620,19 @@ async function ownOpening() {
 }
 
 let build = 0;
+/** Slide builds in progress: the plan must not capture a half-built post. */
+let pending = 0;
 
 async function applyOpening() {
+  pending++;
+  try {
+    await buildSlides();
+  } finally {
+    pending--;
+  }
+}
+
+async function buildSlides() {
   const run = ++build;
   const [kind, index] = state.source.split(':');
   const hook = $('[data-hook]').value.trim();
@@ -603,6 +763,8 @@ async function copy(what) {
 /* ── Draft (text and settings only; images are not stored) ─────────────── */
 
 const SAVED = {
+  name: '[data-name]',
+  bio: '[data-bio]',
   campaign: '[data-campaign]',
   target: '[data-link-target]',
   handle: '[data-handle]',
@@ -763,6 +925,15 @@ function bind() {
       draw();
     } else if (el.hasAttribute('data-download')) download();
     else if (el.dataset.copy) copy(el.dataset.copy);
+    else if (el.hasAttribute('data-plan-add')) addToPlan();
+    else if (el.dataset.planMove) {
+      const [from, step] = el.dataset.planMove.split(':').map(Number);
+      movePlan(from, from + step);
+    } else if (el.dataset.planRemove) {
+      state.plan.splice(Number(el.dataset.planRemove), 1);
+      savePlan();
+      draw();
+    } else if (el.dataset.bioDraft) bioDraft(el.dataset.bioDraft);
     else if (el.dataset.copyLink)
       copyText(links()[Number(el.dataset.copyLink)].text, 'Link copied.');
   });
@@ -774,6 +945,26 @@ function bind() {
     const next = order[(order.indexOf(state.view) + (e.key === 'ArrowRight' ? 1 : 3)) % 4];
     selectView(next);
     $(`#tab-${next}`).focus();
+  });
+
+  const planList = $('[data-plan]');
+  let dragFrom = -1;
+  planList.addEventListener('dragstart', e => {
+    const li = /** @type {HTMLElement | null} */ (
+      /** @type {HTMLElement} */ (e.target).closest('[data-plan-item]')
+    );
+    if (!li) return;
+    dragFrom = Number(li.dataset.planItem);
+    e.dataTransfer.effectAllowed = 'move';
+  });
+  planList.addEventListener('dragover', e => e.preventDefault());
+  planList.addEventListener('drop', e => {
+    e.preventDefault();
+    const li = /** @type {HTMLElement | null} */ (
+      /** @type {HTMLElement} */ (e.target).closest('[data-plan-item]')
+    );
+    if (li && dragFrom >= 0) movePlan(dragFrom, Number(li.dataset.planItem));
+    dragFrom = -1;
   });
 
   const drop = $('[data-drop]');
@@ -833,6 +1024,7 @@ async function applyBrand(name) {
 
 $('[data-opening]').value = state.opening;
 restore();
+restorePlan();
 setBrand(state.brand);
 root.dataset.brand = state.brand;
 brandRadio(state.brand).checked = true;

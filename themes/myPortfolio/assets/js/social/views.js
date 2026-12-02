@@ -4,7 +4,8 @@
  */
 import { SPECS } from './specs.js';
 
-/** @typedef {{handle:string, format:string, ratio:string, caption:string, keywords:string, guides:boolean, images:string[], alts:string[], active:number, placeholders:{image:string,title:string}[], expanded:boolean, sticker:{show:boolean,text:string,y:number}, highlight:string}} ViewState */
+/** @typedef {{handle:string, format:string, ratio:string, caption:string, keywords:string, guides:boolean, images:string[], alts:string[], active:number, placeholders:{image:string,title:string}[], expanded:boolean, sticker:{show:boolean,text:string,y:number}, highlight:string, name:string, bio:string, link:string, plan:PlanItem[], planned:boolean}} ViewState */
+/** @typedef {{thumb:string, title:string, brand:string, badge:string}} PlanItem */
 
 const ICONS = {
   heart: '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
@@ -148,21 +149,51 @@ function tile(src, alt, badge, isNew, views) {
   return `<div class="ig-tile${isNew ? ' ig-tile--new' : ''}">${media(src, alt)}${badge ? `<span class="ig-tile__badge">${icon(badge)}</span>` : ''}${count}</div>`;
 }
 
+/** The link as Instagram shows it under the bio: no scheme, no query string. */
+const shownLink = url =>
+  url
+    .replace(/^https?:\/\//, '')
+    .replace(/\?.*$/, '')
+    .replace(/\/$/, '');
+
+/** Planned tiles carry a small brand marker so the mix is visible on the grid. */
+const planTile = (p, n) =>
+  tile(p.thumb, p.title, p.badge, false, undefined).replace(
+    '<div class="ig-tile">',
+    `<div class="ig-tile ig-tile--planned ig-tile--${p.brand}" data-order="${n}">`
+  );
+
 function profile(s) {
   const isStory = s.format === 'story';
   const badge = s.format === 'reel' ? 'play' : s.images.length > 1 ? 'layers' : '';
+  // the plan is in posting order; the grid shows the newest first
+  const planned = [...s.plan].reverse().map((p, n) => planTile(p, s.plan.length - n));
+  const current = isStory || s.planned ? [] : [tile(cover(s), 'Your new post', badge, true, 0)];
+  const room = Math.max(12 - current.length - planned.length, 3);
   const others = s.placeholders
-    .slice(0, isStory ? 9 : 8)
+    .slice(0, room)
     .map((p, n) => tile(p.image, p.title, '', false, STAND_IN_VIEWS[n]));
+  const bio = s.bio
+    ? `<p class="ig-profile__bio">${esc(s.bio)}</p>`
+    : '<p class="ig-profile__bio">Frontend Developer · Chicago</p>';
   return `
     <div class="ig-profile">${avatar}
-      <div><strong>${handle(s)}</strong><p>Frontend Developer · Chicago</p></div>
+      <div>
+        <strong>${handle(s)}</strong>
+        ${s.name ? `<p class="ig-profile__name">${esc(s.name)}</p>` : ''}
+        ${bio}
+        ${s.link ? `<p class="ig-profile__link">${icon('link')} ${esc(shownLink(s.link))}</p>` : ''}
+      </div>
     </div>
     ${highlights(s)}
     <div class="ig-tabs" aria-hidden="true"><span class="on" title="Posts">${icon('grid')}</span><span title="Reels">${icon('reels')}</span><span title="Reposts">${icon('repost')}</span><span title="Tagged">${icon('tagged')}</span></div>
-    <div class="ig-grid">${isStory ? '' : tile(cover(s), 'Your new post', badge, true, 0)}${others.join('')}</div>
+    <div class="ig-grid">${current.join('')}${planned.join('')}${others.join('')}</div>
     ${isStory ? '<p class="ig-hint">Stories don’t join the grid. Saved to a Highlight, the first frame becomes its circle (outlined).</p>' : ''}
-    <p class="ig-hint" ${isStory ? 'hidden' : ''}>Top-left is your new ${s.format === 'reel' ? 'Reel' : 'post'}, cropped to 3:4 as on the profile grid. The other tiles are your portfolio covers, standing in for older posts; their view counts are made up.</p>`;
+    <p class="ig-hint">${
+      s.plan.length
+        ? `Planned posts are numbered in posting order (1 posts first) and marked by brand: blue professional, gold studio. `
+        : ''
+    }${isStory ? '' : `${s.planned ? '' : `Top-left is your new ${s.format === 'reel' ? 'Reel' : 'post'}, cropped to 3:4 as on the profile grid. `}`}The remaining tiles are portfolio covers standing in for older posts; their view counts are made up.</p>`;
 }
 
 function reels(s) {
