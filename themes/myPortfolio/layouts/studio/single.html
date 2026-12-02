@@ -1,0 +1,41 @@
+{{/*
+  Studio sub-pages (5B.2–5B.5), chosen by front matter studio_page:
+  services · work · process · contact · thanks. Drafts until launch (5B.11).
+*/}}
+{{ define "main" }}
+{{- $kind := .Params.studio_page -}}
+<div class="studio-page" data-brand="studio">
+  {{ partial "studio/header.html" . }}
+
+  <section class="studio-section">
+    <div class="container">
+      {{- if eq $kind "services" }}
+        {{ partial "studio/pillars.html" (dict "detail" true) }}
+      {{- else if eq $kind "work" }}
+        {{ partial "studio/work-cards.html" (dict "limit" 0) }}
+      {{- else if eq $kind "process" }}
+        <ol class="studio-steps">
+          {{- range .Params.steps }}
+          <li><h2 class="studio-steps__name">{{ .name }}</h2><p>{{ .text }}</p></li>
+          {{- end }}
+        </ol>
+        {{- with .Params.needs }}
+        <h2 class="studio-section__title">What I need from you</h2>
+        <ul class="studio-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+        {{- end }}
+      {{- else if eq $kind "contact" }}
+        {{ partial "studio/inquiry-form.html" . }}
+      {{- else if eq $kind "thanks" }}
+        {{- $cfg := partialCached "site-config.html" . }}
+        <p><a class="btn-secondary" href="{{ $cfg.studio.path | relURL }}">Back to the studio</a></p>
+      {{- else }}
+        {{- errorf "%s: studio_page %q must be services, work, process, contact or thanks" .File.Path $kind -}}
+      {{- end }}
+      {{ .Content }}
+    </div>
+  </section>
+
+  {{- if in (slice "services" "work" "process") $kind }}{{ partial "studio/cta.html" . }}{{ end }}
+  {{- if eq $kind "services" }}{{ partial "studio/schema.html" . }}{{ end }}
+</div>
+{{ end }}

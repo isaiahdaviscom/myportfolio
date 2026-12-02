@@ -1,0 +1,81 @@
+{{- /*
+  Studio inquiry form (5B.5): Netlify form "studio-inquiry" with a honeypot.
+  Plain HTML POST with the browser's own validation, so it works without
+  JavaScript; Netlify stores it and emails a copy (decision S7). Nothing from
+  it goes to analytics.
+*/ -}}
+{{- $cfg := partialCached "site-config.html" . -}}
+<form class="studio-form" name="studio-inquiry" method="POST"
+      action="{{ printf "%scontact/thanks/" $cfg.studio.path | relURL }}"
+      data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="studio-inquiry">
+  <p class="studio-form__trap" hidden>
+    <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+  </p>
+
+  <p class="studio-form__note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+  <div class="studio-form__row">
+    <p class="form-group">
+      <label class="form-label" for="si-name">Name <span aria-hidden="true">*</span></label>
+      <input class="form-input" id="si-name" name="name" type="text" autocomplete="name" required>
+    </p>
+    <p class="form-group">
+      <label class="form-label" for="si-email">Email <span aria-hidden="true">*</span></label>
+      <input class="form-input" id="si-email" name="email" type="email" autocomplete="email" required>
+    </p>
+  </div>
+
+  <p class="form-group">
+    <label class="form-label" for="si-company">Business or organization</label>
+    <input class="form-input" id="si-company" name="company" type="text" autocomplete="organization">
+  </p>
+
+  <fieldset class="form-group studio-form__choices">
+    <legend class="form-label">What do you need? Choose any that apply.</legend>
+    {{- range $cfg.studio.pillars }}
+    <label class="studio-form__choice"><input type="checkbox" name="service" value="{{ .name }}"> {{ .name }}</label>
+    {{- end }}
+    <label class="studio-form__choice"><input type="checkbox" name="service" value="Not sure yet"> Not sure yet</label>
+  </fieldset>
+
+  <div class="studio-form__row">
+    <p class="form-group">
+      <label class="form-label" for="si-budget">Budget</label>
+      <select class="form-select" id="si-budget" name="budget">
+        <option value="">Prefer not to say</option>
+        <option>Under $5,000</option>
+        <option>$5,000 to $15,000</option>
+        <option>$15,000 to $30,000</option>
+        <option>Over $30,000</option>
+        <option>Not sure yet</option>
+      </select>
+    </p>
+    <p class="form-group">
+      <label class="form-label" for="si-timeline">Timeline</label>
+      <select class="form-select" id="si-timeline" name="timeline">
+        <option value="">No fixed date</option>
+        <option>Within a month</option>
+        <option>1 to 3 months</option>
+        <option>3 to 6 months</option>
+        <option>Later than 6 months</option>
+      </select>
+    </p>
+  </div>
+
+  <p class="form-group">
+    <label class="form-label" for="si-message">About the project <span aria-hidden="true">*</span></label>
+    <textarea class="form-textarea" id="si-message" name="message" rows="6" minlength="20" required
+              aria-describedby="si-message-hint"></textarea>
+    <span class="form-hint" id="si-message-hint">What it is, who it's for and what a good result looks like. At least 20 characters.</span>
+  </p>
+
+  <p class="form-group">
+    <label class="studio-form__choice">
+      <input type="checkbox" name="consent" value="yes" required>
+      <span>I agree that my details are used to reply to this inquiry, as the <a href="{{ "privacy/" | relURL }}">privacy notice</a> describes. <span aria-hidden="true">*</span></span>
+    </label>
+  </p>
+
+  <button class="btn-primary" type="submit">Send inquiry</button>
+</form>

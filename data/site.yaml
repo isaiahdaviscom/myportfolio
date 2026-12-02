@@ -18,10 +18,16 @@ studio:
   # Three pillars for the full digital-experience offering (decision S3).
   pillars:
     - name: 'Brand & Design'
+      id: 'brand-design'
+      summary: 'Identity, interface and design-system work, so the business looks and behaves the same everywhere.'
       services: ['Brand identity', 'UI/UX design', 'Design systems']
     - name: 'Web & Development'
+      id: 'web-development'
+      summary: 'Websites and front ends built to be fast, accessible and easy for you to edit.'
       services: ['Websites', 'Frontend development', 'CMS', 'Performance', 'Accessibility']
     - name: 'Growth & Measurement'
+      id: 'growth-measurement'
+      summary: 'Analytics, tag management, search and conversion work, so decisions rest on data.'
       services: ['GA4 and Tag Manager analytics', 'Marketing technology', 'SEO', 'Conversion']
 
 # Social preview tool (development only): share of planned Instagram grid posts
