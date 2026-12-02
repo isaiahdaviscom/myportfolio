@@ -14,7 +14,7 @@
       {{- range .services }}<li>{{ . }}</li>{{ end }}
     </ul>
     {{- else }}
-    <a class="studio-pillar__more" href="{{ printf "%sservices/#%s" $cfg.studio.path .id | relURL }}">What's included {{ partial "icon.html" "arrow-right" }}</a>
+    <a class="studio-pillar__more" data-event="service_view" data-event-service="{{ .id }}" href="{{ printf "%sservices/#%s" $cfg.studio.path .id | relURL }}">What's included {{ partial "icon.html" "arrow-right" }}</a>
     {{- end }}
   </li>
   {{- end }}

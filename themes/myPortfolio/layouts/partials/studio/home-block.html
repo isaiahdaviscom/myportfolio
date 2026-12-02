@@ -1,0 +1,19 @@
+{{- /*
+  "Independent practice" block on the home page (5B.6): below Selected Work, so
+  professional content stays first (about 80/20 in professional mode). Renders
+  only when studio/visible.html allows it.
+*/ -}}
+{{- if partial "studio/visible.html" . }}
+{{- $cfg := partialCached "site-config.html" . }}
+<section class="home-studio" data-brand="studio" aria-labelledby="home-studio-heading">
+  <div class="home-studio__inner">
+    <p class="home-section-eyebrow">Independent practice</p>
+    <h2 class="home-section-heading" id="home-studio-heading">{{ $cfg.studio.name }}</h2>
+    <p class="home-studio__text">Through my studio I take on brand, website and measurement projects for clients.</p>
+    <ul class="home-studio__pillars" role="list">
+      {{- range $cfg.studio.pillars }}<li>{{ .name }}</li>{{ end }}
+    </ul>
+    <a class="home-studio__link" href="{{ $cfg.studio.path | relURL }}" data-cta="home-studio">Visit the studio {{ partial "icon.html" "arrow-right" }}</a>
+  </div>
+</section>
+{{- end }}

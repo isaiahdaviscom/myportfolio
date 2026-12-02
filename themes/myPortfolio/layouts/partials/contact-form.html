@@ -246,7 +246,8 @@ Parameters:
         .then(function (response) {
           if (!response.ok) throw new Error('Network response was not ok');
 
-          // Success state
+          // Success state. Analytics gets the subject category only, never the message or address.
+          if (window.siteTrack) window.siteTrack('professional_inquiry', { inquiry_subject: (document.getElementById('subject') || {}).value || 'none' });
           submitButton.dataset.state = 'success';
           submitButton.setAttribute('aria-busy', 'false');
           if (label) label.textContent = 'Sent!';
