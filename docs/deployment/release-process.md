@@ -31,7 +31,7 @@ release, and what to verify afterwards.
 
 **Three rules:**
 
-1. Nothing reaches `master` except a release pull request or a hotfix.
+1. Nothing reaches `master` except a release pull request or a hotfix (a GitHub ruleset enforces this and the checks).
 2. Every merge to `master` publishes the live site **and costs 15 Netlify credits** ([Costs](#14-costs)).
 3. Every release gets a version number, a tag, a changelog entry and a [verification run](#10-verifying-a-deploy).
 
@@ -201,7 +201,7 @@ Title: `Release X.Y.Z: <headline>`. The body lists what visitors will notice, wh
   pull request as one merge, and `master` stays a superset of `develop`, so the next release merges
   cleanly. Avoid squash and rebase merges on release pull requests.
 - **Wait for green checks**, including the Netlify deploy preview (see the exception in [§7](#7-checks)).
-- Delete the source branch after merging (not `develop`).
+- GitHub deletes the source branch after merging; `develop` is protected from deletion.
 
 ---
 
@@ -449,9 +449,10 @@ and release deliberately. Details: [Netlify credits](netlify-credits.md).
 | Setting | Current | Recommended |
 |---|---|---|
 | Default branch | `master` | keep |
-| Merge methods | merge, squash and rebase all allowed | allow merge commits; optionally disable squash/rebase |
-| Delete branch on merge | off | on |
-| Branch protection | **none** on `master` or `develop` | see [§17](#17-known-gaps-and-recommendations) |
+| Merge methods | merge, squash and rebase allowed; the `master` ruleset accepts merge commits only | keep |
+| Delete branch on merge | on (30 November 2026) | keep |
+| Ruleset **master: release pull requests only** | pull request required (no approvals), required checks: build-test (development, production), Code Quality Checks, Security Checks, Performance Budget, Accessibility Tests, e2e, lighthouse, Analyze (javascript); merge commits only; no force pushes or deletion | keep |
+| Ruleset **develop: no force pushes or deletion** | blocks force pushes and deletion only; direct pushes allowed because the CMS and version bumps commit to `develop` | add required checks only if CMS edits move to pull requests |
 | Dependabot | monthly, into `develop` (`.github/dependabot.yml`) | keep |
 
 ---
@@ -476,12 +477,10 @@ and release deliberately. Details: [Netlify credits](netlify-credits.md).
 
 | Gap | Risk | Recommendation | Owner |
 |---|---|---|---|
-| **No branch protection** on `master` or `develop` | A direct push or a red merge publishes untested work | Add a GitHub ruleset for `master`: require a pull request, require the checks in [§7](#7-checks), block force pushes and deletion. For `develop`: require checks, block force pushes. | You (repository settings) |
 | **Old deploy previews stay public** | Superseded content (for example retired figures) remains at old preview links | Set Netlify Automatic Deletion to a retention you're comfortable with; delete specific old preview deploys | You (Netlify) |
 | **CMS commits skip pull requests** | A bad edit lands on `develop` unchecked (CI still runs on the push) | Check the develop site after CMS edits; the release pull request is the safety net | You |
 | **No release notes before v1.4.0** | History hard to follow | `CHANGELOG.md` now covers 1.2.0–1.4.0; keep it current each release | Both |
 | **Deploy-preview check can stay pending** | Confusing merge status | Accept for docs-only changes ([§7](#7-checks)) | — |
-| **Delete-branch-on-merge is off** | Stale branches accumulate | Turn it on in repository settings | You |
 | **Single maintainer, no reviewer** | Mistakes ship unreviewed | Rely on the checks and deploy-preview review; ask for a second pair of eyes on large releases | You |
 
 ---

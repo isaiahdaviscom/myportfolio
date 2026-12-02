@@ -4,6 +4,13 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.4.4] - 2026-12-01
+
+### Fixed
+
+- Cookie preferences: the Cookie Settings button no longer disappears after saving a choice in the
+  preferences panel, so visitors can change their choice again without reloading (#88).
+
 ## [1.4.3] - 2026-11-30
 
 ### Changed

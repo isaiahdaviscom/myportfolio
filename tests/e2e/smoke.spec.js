@@ -229,4 +229,24 @@ test.describe('analytics', () => {
     await page.locator('[data-cookie-banner] [data-consent-action="accept"]').click();
     await expect.poll(() => urls).toEqual([`${GTM}gtm.js?id=GTM-W3VQVDR`]);
   });
+
+  test('a choice can be changed later, more than once', async ({ page }) => {
+    await watchGtm(page);
+    const settings = page.locator('.cookie-settings-fab');
+    const consent = () => page.evaluate(() => document.documentElement.dataset.consentAnalytics);
+
+    await page.locator('[data-cookie-banner] [data-consent-action="reject"]').click();
+    await expect(settings).toBeVisible();
+
+    await settings.click();
+    await page.locator('[data-consent-field="analytics"]').check();
+    await page.locator('[data-consent-action="save-settings"]').click();
+    await expect.poll(consent).toBe('granted');
+    await expect(settings).toBeVisible(); // stayed hidden until a reload before the fix
+
+    await settings.click();
+    await page.locator('#cookie-panel [data-consent-action="reject"]').click();
+    await expect.poll(consent).toBe('denied');
+    await expect(settings).toBeVisible();
+  });
 });
