@@ -287,11 +287,14 @@
             cookieFab.setAttribute('aria-expanded', 'false');
           }
 
-          // If no decision made yet, re-show banner; otherwise keep it hidden
+          // If no decision made yet, re-show banner; otherwise bring back the
+          // settings button (syncConsentUI keeps it hidden while the panel is open)
           const latestConsent = readConsent();
           const hasDecision = isConsentCurrent(latestConsent);
           if (!hasDecision) {
             setBannerVisible(true);
+          } else {
+            setSettingsVisible(true);
           }
 
           // Restore focus safely (skip if it's now outside document or was banner)
