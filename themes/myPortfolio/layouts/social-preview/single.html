@@ -40,7 +40,7 @@
 {{- end }}
 
 <div class="social" data-social>
-  <script type="application/json" data-social-content>{{ dict "cases" $items "series" $series "studio" (dict "name" site.Data.site.studio.name "path" site.Data.site.studio.path "launched" site.Data.site.studio.launched) | jsonify | safeJS }}</script>
+  <script type="application/json" data-social-content>{{ dict "cases" $items "series" $series "studio" (dict "name" site.Data.site.studio.name "path" site.Data.site.studio.path "launched" site.Data.site.studio.launched "pillars" site.Data.site.studio.pillars) "studioShare" (site.Data.site.social.instagram_studio_share | default 50) | jsonify | safeJS }}</script>
 
   <header class="social__header">
     <p class="social__eyebrow">Development only · nothing is uploaded or posted</p>
@@ -177,6 +177,28 @@
           <small>Tags each link so Google Analytics shows which post brought the visit.</small>
         </label>
         <ul class="social__links" data-links></ul>
+      </fieldset>
+
+      <fieldset class="social__group">
+        <legend>Profile</legend>
+        <label class="social__field"><span>Name</span><input type="text" data-name autocomplete="off" placeholder="Isaiah Davis"></label>
+        <label class="social__field">
+          <span>Bio <small data-bio-count></small></span>
+          <textarea rows="3" maxlength="150" data-bio placeholder="Up to 150 characters"></textarea>
+        </label>
+        <div class="social__row">
+          <button type="button" class="btn-secondary" data-bio-draft="professional">Professional bio draft</button>
+          <button type="button" class="btn-secondary" data-bio-draft="studio">Studio bio draft</button>
+        </div>
+        <small class="social__hint">The profile link is the tagged “Profile link” above. Check the Profile tab.</small>
+      </fieldset>
+
+      <fieldset class="social__group">
+        <legend>Grid plan</legend>
+        <p class="social__hint">Plan the next 9 posts. The newest shows top left on the profile grid; drag or use the buttons to reorder.</p>
+        <button type="button" class="btn-secondary" data-plan-add>Add this post to the plan</button>
+        <ol class="social__plan" data-plan></ol>
+        <div class="social__mix" data-mix aria-live="polite"></div>
       </fieldset>
 
       <fieldset class="social__group">

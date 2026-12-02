@@ -24,6 +24,11 @@ studio:
     - name: 'Growth & Measurement'
       services: ['GA4 and Tag Manager analytics', 'Marketing technology', 'SEO', 'Conversion']
 
+# Social preview tool (development only): share of planned Instagram grid posts
+# that should be studio posts, in percent. Instagram leads to /studio/ (MCMP v2 5B.10).
+social:
+  instagram_studio_share: 50
+
 features:
   studio_services: true
   public_pricing: false
