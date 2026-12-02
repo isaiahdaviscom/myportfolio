@@ -1,0 +1,30 @@
+{{- /*
+  Studio structured data (5B.7): the studio Organization, founded by the site's
+  Person node (seo-schema.html), and one Service per pillar. No reviews, ratings
+  or prices: none are approved claims.
+*/ -}}
+{{- $cfg := partialCached "site-config.html" . -}}
+{{- $home := "/" | absURL -}}
+{{- $studioURL := $cfg.studio.path | absURL -}}
+{{- $studioID := printf "%s#organization" $studioURL -}}
+{{- $graph := slice (dict
+  "@type" "Organization"
+  "@id" $studioID
+  "name" $cfg.studio.name
+  "legalName" $cfg.studio.legal_name
+  "url" $studioURL
+  "founder" (dict "@id" (printf "%s#person" $home))
+) -}}
+{{- range $cfg.studio.pillars -}}
+  {{- $graph = $graph | append (dict
+    "@type" "Service"
+    "@id" (printf "%sservices/#%s" $studioURL .id)
+    "name" .name
+    "description" .summary
+    "serviceType" (delimit .services ", ")
+    "provider" (dict "@id" $studioID)
+  ) -}}
+{{- end }}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}
+</script>

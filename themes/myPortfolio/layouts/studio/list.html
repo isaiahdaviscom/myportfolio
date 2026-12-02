@@ -1,0 +1,44 @@
+{{/*
+  Studio landing (/studio/, 5B.1). The page is a draft until launch (5B.11), so only
+  development builds render it. data-brand="studio" switches the accent tokens.
+*/}}
+{{ define "main" }}
+{{- $cfg := partialCached "site-config.html" . -}}
+<div class="studio-page" data-brand="studio">
+  {{ partial "studio/header.html" . }}
+
+  <section class="studio-section" aria-labelledby="studio-services">
+    <div class="container">
+      <h2 class="studio-section__title" id="studio-services">What I do</h2>
+      {{ partial "studio/pillars.html" (dict "detail" false) }}
+    </div>
+  </section>
+
+  <section class="studio-section" aria-labelledby="studio-work">
+    <div class="container">
+      <div class="studio-section__head">
+        <h2 class="studio-section__title" id="studio-work">Selected work</h2>
+        <a class="studio-section__more" href="{{ printf "%swork/" $cfg.studio.path | relURL }}">All studio work {{ partial "icon.html" "arrow-right" }}</a>
+      </div>
+      {{ partial "studio/work-cards.html" (dict "limit" 3) }}
+    </div>
+  </section>
+
+  {{- with site.GetPage (printf "%sprocess" $cfg.studio.path) }}
+  <section class="studio-section" aria-labelledby="studio-process">
+    <div class="container">
+      <div class="studio-section__head">
+        <h2 class="studio-section__title" id="studio-process">How a project runs</h2>
+        <a class="studio-section__more" href="{{ .RelPermalink }}">The full process {{ partial "icon.html" "arrow-right" }}</a>
+      </div>
+      <ol class="studio-steps studio-steps--compact">
+        {{- range .Params.steps }}<li><strong>{{ .name }}</strong></li>{{ end }}
+      </ol>
+    </div>
+  </section>
+  {{- end }}
+
+  {{ partial "studio/cta.html" . }}
+  {{ partial "studio/schema.html" . }}
+</div>
+{{ end }}

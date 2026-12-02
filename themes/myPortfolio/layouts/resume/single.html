@@ -9,7 +9,7 @@
 <div class="resume-toolbar" role="region" aria-label="Résumé actions">
   {{ partial "breadcrumb.html" . }}
   <div class="resume-toolbar__actions">
-    <button type="button" class="btn-primary resume-toolbar__print" data-resume-print>
+    <button type="button" class="btn-primary resume-toolbar__print" data-resume-print data-event="resume_download" data-event-method="print">
       Print or save as PDF
     </button>
     <a class="btn-secondary" href="{{ site.Data.resume.linkedin }}" rel="noopener">LinkedIn profile</a>

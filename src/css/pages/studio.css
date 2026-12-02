@@ -1,0 +1,361 @@
+/*
+  STUDIO PAGES (/studio/, MCMP v2 5B)
+  ============================================================
+  Isaiah Davis Designs. The wrapper sets data-brand="studio", so accents come
+  from the studio tokens (theme/tokens.css); type, spacing and components are
+  shared with the rest of the site. Draft pages until the studio launches.
+
+  Sections:
+    1. Layout
+    2. Pillars
+    3. Work cards
+    4. Process steps
+    5. Inquiry form
+    6. Call to action
+    7. Home page block (5B.6)
+*/
+
+@layer components {
+  /* -- 1. Layout ------------------------------------------------------------ */
+
+  /* .container sits in the content track of the site grid (layout/page.css) */
+  .studio-section,
+  .studio-cta {
+    display: grid;
+    grid-template-columns: var(--grid-template);
+    padding-block: var(--space-10);
+  }
+
+  .studio-section + .studio-section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .studio-hero__title {
+    max-width: 22ch;
+  }
+
+  .studio-hero__lede {
+    max-width: 60ch;
+    margin-top: var(--space-4);
+    color: var(--color-text-secondary);
+    font-size: var(--type-lead, var(--text-lg));
+  }
+
+  .studio-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+
+  .studio-section__title {
+    margin-bottom: var(--space-6);
+    font-size: var(--type-h3, var(--text-2xl));
+    font-weight: var(--font-semibold);
+  }
+
+  .studio-section__head .studio-section__title {
+    margin-bottom: 0;
+  }
+
+  .studio-section__more,
+  .studio-pillar__more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-accent);
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+  }
+
+  .studio-section__more:hover,
+  .studio-pillar__more:hover {
+    text-decoration: underline;
+  }
+
+  .studio-list {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+    list-style: disc;
+  }
+
+  /* -- 2. Pillars ----------------------------------------------------------- */
+
+  /* role="list" keeps list semantics; the markers and indent go */
+  .studio-pillars,
+  .studio-pillar__services,
+  .studio-work {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .studio-pillar__name,
+  .studio-pillar__summary,
+  .studio-steps__name,
+  .studio-steps p,
+  .studio-cta__title,
+  .studio-cta__text {
+    margin: 0;
+  }
+
+  .studio-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-6);
+  }
+
+  .studio-pillar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 4px solid var(--color-brand-emphasis, var(--color-accent));
+    scroll-margin-top: calc(var(--header-h, 4.25rem) + var(--space-4));
+  }
+
+  .studio-pillar__name {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+  }
+
+  .studio-pillar__summary {
+    color: var(--color-text-secondary);
+  }
+
+  .studio-pillar__services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .studio-pillar__services li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-accent-border);
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    font-size: var(--text-sm);
+  }
+
+  /* -- 3. Work cards -------------------------------------------------------- */
+
+  .studio-work {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+
+  .studio-work__link {
+    display: grid;
+    gap: var(--space-2);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .studio-work__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-subtle);
+  }
+
+  .studio-work__meta {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .studio-work__title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+  }
+
+  .studio-work__link:hover .studio-work__title {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .studio-work__text {
+    color: var(--color-text-secondary);
+  }
+
+  /* -- 4. Process steps ----------------------------------------------------- */
+
+  .studio-steps {
+    display: grid;
+    gap: var(--space-6);
+    margin-bottom: var(--space-10);
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .studio-steps li {
+    position: relative;
+    max-width: 60ch;
+    padding-left: var(--space-12);
+    counter-increment: step;
+  }
+
+  .studio-steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-brand-emphasis, var(--color-accent));
+    color: var(--color-on-brand-emphasis, #fff);
+    font-weight: var(--font-semibold);
+  }
+
+  .studio-steps__name {
+    margin-bottom: var(--space-1);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+  }
+
+  .studio-steps--compact {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    margin-bottom: 0;
+  }
+
+  .studio-steps--compact li {
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
+  }
+
+  /* -- 5. Inquiry form ------------------------------------------------------ */
+
+  .studio-form {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 44rem;
+  }
+
+  .studio-form__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-5);
+  }
+
+  .studio-form .form-group {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .studio-form__note {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .studio-form__choices {
+    min-width: 0; /* fieldsets default to min-content and overflow narrow screens */
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .studio-form__choice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .studio-form__choice input {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.2em;
+    accent-color: var(--color-accent-solid);
+  }
+
+  .studio-form__choice a {
+    color: var(--color-accent);
+  }
+
+  .studio-form .btn-primary {
+    justify-self: start;
+  }
+
+  /* -- 6. Call to action ---------------------------------------------------- */
+
+  .studio-cta {
+    background: var(--color-accent-soft);
+  }
+
+  .studio-cta .container {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .studio-cta__title {
+    font-size: var(--type-h3, var(--text-2xl));
+    font-weight: var(--font-semibold);
+  }
+
+  .studio-cta__text {
+    color: var(--color-text-secondary);
+  }
+
+  /* -- 7. Home page block (5B.6) ------------------------------------------- */
+
+  .home-studio {
+    display: grid;
+    grid-template-columns: var(--grid-template);
+    padding-block: var(--space-12);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-accent-soft);
+  }
+
+  .home-studio__inner {
+    grid-column: 2 / -2; /* the content track, like the other home sections */
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+    max-width: 48rem;
+  }
+
+  .home-studio__inner > * {
+    margin: 0;
+  }
+
+  .home-studio__text {
+    color: var(--color-text-secondary);
+  }
+
+  .home-studio__pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-studio__pillars li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-accent-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+  }
+
+  .home-studio__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-accent);
+    font-weight: var(--font-semibold);
+  }
+}

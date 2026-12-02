@@ -7,7 +7,7 @@
 <div class="ks-page">
 
   <!-- ── Dev-only warning banner ── -->
-  <div class="ks-banner" role="banner" aria-label="Development-only page">
+  <div class="ks-banner" role="note" aria-label="Development-only page">
     <span class="ks-banner__dot" aria-hidden="true"></span>
     <strong>DEV ONLY</strong> — This page is <code>draft: true</code> and will
     never build to production. It exists purely as a living design system reference.
@@ -389,24 +389,24 @@
         <h3 class="ks-subsection-title">Metric Tiles (case study)</h3>
         <div class="ks-metric-grid">
           <div class="cs-metric-tile cs-metric-tile--1">
-            <span class="cs-metric-tile__value">72%</span>
-            <span class="cs-metric-tile__label">Faster page loads</span>
-            <span class="cs-metric-tile__detail">6 s → 1.7 s</span>
+            <span class="cs-metric-tile__value">00%</span>
+            <span class="cs-metric-tile__label">Sample metric</span>
+            <span class="cs-metric-tile__detail">Placeholder figure</span>
           </div>
           <div class="cs-metric-tile cs-metric-tile--2">
-            <span class="cs-metric-tile__value">41%</span>
-            <span class="cs-metric-tile__label">Smaller assets</span>
-            <span class="cs-metric-tile__detail">Uncompressed weight</span>
+            <span class="cs-metric-tile__value">0.0 s</span>
+            <span class="cs-metric-tile__label">Sample timing</span>
+            <span class="cs-metric-tile__detail">Placeholder detail</span>
           </div>
           <div class="cs-metric-tile cs-metric-tile--3">
-            <span class="cs-metric-tile__value">30%</span>
-            <span class="cs-metric-tile__label">Fewer UI tickets</span>
-            <span class="cs-metric-tile__detail">Quarter post-launch</span>
+            <span class="cs-metric-tile__value">00</span>
+            <span class="cs-metric-tile__label">Sample count</span>
+            <span class="cs-metric-tile__detail">Placeholder detail</span>
           </div>
           <div class="cs-metric-tile cs-metric-tile--4">
             <span class="cs-metric-tile__value">AA</span>
-            <span class="cs-metric-tile__label">WCAG 2.1</span>
-            <span class="cs-metric-tile__detail">Full compliance</span>
+            <span class="cs-metric-tile__label">Sample level</span>
+            <span class="cs-metric-tile__detail">Placeholder detail</span>
           </div>
         </div>
       </div>
@@ -874,7 +874,7 @@
           <div class="ks-do-card">
             <div class="ks-do-card__label ks-do-card__label--dont">{{ partial "icon.html" "x" }} Don't</div>
             <div class="ks-do-card__example" style="background:var(--color-surface);padding:1rem;border-radius:var(--radius-lg);border:1px solid var(--color-border)">
-              <p style="margin:0;font-size:var(--text-sm);color:var(--color-text-muted)">Read the full case study to learn how we improved performance by 72% and reduced bundle size by 41%.</p>
+              <p style="margin:0;font-size:var(--text-sm);color:var(--color-text-muted)">Sample body text for a card that links to a case study.</p>
             </div>
             <p class="ks-do-card__desc">Don't use <code>--color-text-muted</code> for meaningful body copy — 2.44:1 fails all WCAG levels.</p>
           </div>
@@ -941,7 +941,6 @@
   padding: 0.75rem 1.5rem;
   background: #fef9c3; color: #713f12; font-size: 0.8125rem;
   border-bottom: 1px solid #fde68a;
-  position: sticky; top: 0; z-index: 200;
 }
 .ks-banner__dot {
   width: 8px; height: 8px; border-radius: 50%;
@@ -952,8 +951,8 @@
 .ks-sidebar {
   padding: 1.5rem 1rem;
   border-right: 1px solid var(--color-border);
-  position: sticky; top: 3rem;
-  height: calc(100dvh - 3rem);
+  position: sticky; top: var(--header-h, 4.25rem);
+  height: calc(100dvh - var(--header-h, 4.25rem));
   overflow-y: auto;
   display: none;
 }
@@ -1022,6 +1021,7 @@
 .ks-callout-grid { display: flex; flex-direction: column; gap: 0.75rem; }
 /* Cards */
 .ks-work-preview { display: flex; flex-wrap: wrap; gap: 1rem; }
+.ks-work-preview > .home-work-card { flex: 0 1 340px; } /* inline-size containers have no content width */
 .ks-work-preview .home-work-card--cta { max-width: 340px; }
 .ks-metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
 /* Shadows */

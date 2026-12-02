@@ -266,7 +266,10 @@ alt: "Mobile view"
         if (!lightboxEl || !lightboxImage || !counter) return;
 
         try {
-          lightboxImage.src = galleryImages[index].src;
+          // only http(s) images: never javascript: or other schemes from the page data
+          const url = new URL(String(galleryImages[index].src), location.href);
+          if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
+          lightboxImage.src = url.href;
           lightboxImage.alt = galleryImages[index].alt;
           counter.textContent = `${index + 1} / ${galleryImages.length}`;
 

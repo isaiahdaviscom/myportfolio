@@ -386,10 +386,11 @@
             return;
           }
 
-          const prefix = name.replace('*', '');
+          // patterns are "prefix*": strip every wildcard, then match on the prefix
+          const prefix = name.replace(/\*/g, '');
           document.cookie.split('; ').forEach((cookie) => {
             const cookieName = cookie.split('=')[0];
-            if (cookieName.indexOf(prefix) === 0) {
+            if (cookieName.startsWith(prefix)) {
               clearCookieEverywhere(cookieName);
             }
           });

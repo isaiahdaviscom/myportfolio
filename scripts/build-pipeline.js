@@ -133,8 +133,17 @@ class BuildPipeline {
       const jsSource = path.join(this.projectRoot, 'themes/myPortfolio/assets/js/main.js');
 
       if (fs.existsSync(jsSource)) {
-        const cmd = `npx esbuild ${jsSource} --bundle --outfile=static/js/main.js${this.environment === 'production' ? ' --minify' : ''}`;
-        execSync(cmd, { stdio: this.verbose ? 'inherit' : 'pipe' });
+        // esbuild's API runs without a shell, so no path is ever parsed as a command
+        const esbuild = require('esbuild');
+        const out = rel => path.join(this.projectRoot, rel);
+        const logLevel = this.verbose ? 'info' : 'warning';
+        esbuild.buildSync({
+          entryPoints: [jsSource],
+          bundle: true,
+          outfile: out('static/js/main.js'),
+          minify: this.environment === 'production',
+          logLevel
+        });
 
         const jsStats = fs.statSync(path.join(this.projectRoot, 'static/js/main.js'));
         console.log(`   JavaScript built successfully (${this.formatBytes(jsStats.size)})`);
@@ -143,18 +152,29 @@ class BuildPipeline {
         // never for production (the partial is not rendered there either).
         if (this.environment !== 'production') {
           const entry = path.join(this.projectRoot, 'themes/myPortfolio/assets/js/feedback/feedback.js');
-          execSync(
-            `npx esbuild ${entry} --bundle --format=esm --splitting --minify --outdir=static/js/feedback --chunk-names=[name]-[hash]`,
-            { stdio: this.verbose ? 'inherit' : 'pipe' }
-          );
+          esbuild.buildSync({
+            entryPoints: [entry],
+            bundle: true,
+            format: 'esm',
+            splitting: true,
+            minify: true,
+            outdir: out('static/js/feedback'),
+            chunkNames: '[name]-[hash]',
+            logLevel
+          });
           console.log('   Feedback widget built (development only)');
 
-          // Development-only Instagram preview studio (/preview-studio/, a draft page).
-          const studio = path.join(this.projectRoot, 'themes/myPortfolio/assets/js/studio/studio.js');
-          execSync(`npx esbuild ${studio} --bundle --format=esm --minify --outdir=static/js/studio`, {
-            stdio: this.verbose ? 'inherit' : 'pipe'
+          // Development-only social preview tool (/social-preview/, a draft page).
+          const social = path.join(this.projectRoot, 'themes/myPortfolio/assets/js/social/social.js');
+          esbuild.buildSync({
+            entryPoints: [social],
+            bundle: true,
+            format: 'esm',
+            minify: true,
+            outdir: out('static/js/social'),
+            logLevel
           });
-          console.log('   Preview studio built (development only)');
+          console.log('   Social preview built (development only)');
         }
       } else {
         console.log('   No JavaScript source found, skipping');

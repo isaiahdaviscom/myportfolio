@@ -1,0 +1,12 @@
+{{- /*
+  Studio page header: breadcrumb, eyebrow, heading and lede from front matter.
+  Input: the page.
+*/ -}}
+<section class="page-hero studio-hero">
+  <div class="container">
+    {{ partial "breadcrumb.html" . }}
+    <p class="page-eyebrow">{{ .Params.eyebrow | default .Title }}</p>
+    <h1 class="page-h1 studio-hero__title">{{ .Params.heading | default .Title }}</h1>
+    {{- with .Params.lede }}<p class="studio-hero__lede">{{ . }}</p>{{ end }}
+  </div>
+</section>

@@ -417,18 +417,27 @@
       if (open) {
         slideDot.className = 'stories-status-indicator stories-status-indicator--open';
         slideTxt.textContent = 'Available now';
-        slideHead.innerHTML = 'Available for<br>new work.';
-        slideSub.innerHTML = 'Mon\u2013Fri \u00b7 9\u202fAM\u20136\u202fPM CT<br>Response within 24 hours.';
+        setLines(slideHead, ['Available for', 'new work.']);
+        setLines(slideSub, ['Mon\u2013Fri \u00b7 9\u202fAM\u20136\u202fPM CT', 'Response within 24 hours.']);
         slideCtaBtn.style.display = '';
       } else {
         slideDot.className = 'stories-status-indicator stories-status-indicator--closed';
         slideTxt.textContent = 'Currently away';
-        slideHead.innerHTML = 'Open to new<br>opportunities.';
+        setLines(slideHead, ['Open to new', 'opportunities.']);
         var customMsg = ring.getAttribute('data-away-message');
         var awayLine  = customMsg ? customMsg : nextOpenText() + '.';
-        slideSub.innerHTML = awayLine + '<br>Leave a message any time.';
+        setLines(slideSub, [awayLine, 'Leave a message any time.']);
         slideCtaBtn.style.display = '';
       }
+    }
+
+    /** Text lines separated by line breaks, as text nodes (never parsed as HTML). */
+    function setLines(el, lines) {
+      el.textContent = '';
+      lines.forEach(function (line, i) {
+        if (i) el.appendChild(document.createElement('br'));
+        el.appendChild(document.createTextNode(line));
+      });
     }
 
     /* ── Slide management ─────────────────────── */

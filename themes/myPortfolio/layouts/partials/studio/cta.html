@@ -1,0 +1,9 @@
+{{- /* Closing call to action, from data/site.yaml audiences.studio. */ -}}
+{{- $cfg := partialCached "site-config.html" . -}}
+<section class="studio-cta">
+  <div class="container">
+    <h2 class="studio-cta__title">Have a project in mind?</h2>
+    <p class="studio-cta__text">Tell me what you're working on. My first reply comes by email.</p>
+    <a class="btn-primary" data-cta="studio-cta" href="{{ $cfg.audiences.studio.cta_href | relURL }}">{{ $cfg.audiences.studio.cta_label }}</a>
+  </div>
+</section>

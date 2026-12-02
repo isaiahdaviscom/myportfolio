@@ -90,7 +90,7 @@ async function get(path) {
   check(unversioned.length === 0, 'CSS and JS addresses are versioned', unversioned.join(' '));
 
   if (target.public) {
-    for (const path of ['/preview-studio/', '/kitchen-sink/']) {
+    for (const path of ['/social-preview/', '/preview-studio/', '/kitchen-sink/', '/studio/', '/studio/contact/']) {
       const page = await get(path);
       check(page.res.status === 404, `Development page ${path} is not published`, `HTTP ${page.res.status}`);
     }

@@ -91,6 +91,7 @@
 @import './pages/about.css';
 @import './pages/resume.css';
 @import './pages/engineering.css';
+@import './pages/studio.css';
 
 /* 2.25 Links page — profile hub + content grid */
 @import './pages/links.css';

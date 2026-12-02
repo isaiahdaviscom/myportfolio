@@ -4,7 +4,12 @@ ID. @example: {{ partial "menu.html" (dict "menuID" "main" "page" .) }} */}} {{-
 <nav aria-label="Main Navigation" id="{{ $navID }}" class="inline-menu">
   <!-- Note: Hugo partial generates valid li elements for menu structure -->
   <ul role="list">
-    {{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) -}}
+    {{- $studio := false }}
+    {{- if and (eq $menuID "main") (partial "studio/visible.html" $page) }}
+      {{- $cfg := partialCached "site-config.html" $page }}
+      {{- $studio = dict "path" $cfg.studio.path "label" "Studio" }}
+    {{- end }}
+    {{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" . "studio" $studio) -}}
   </ul>
 </nav>
 {{- end }}

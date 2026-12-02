@@ -16,8 +16,8 @@
         experiences — from design systems to production-ready interfaces.
       </p>
       <div class="home-hero__actions">
-        <a href="/portfolio/" class="btn-primary">View My Work</a>
-        <a href="/contact/" class="btn-secondary">Let&#8217;s Talk</a>
+        <a href="/portfolio/" class="btn-primary" data-cta="home-hero-work">View My Work</a>
+        <a href="/contact/" class="btn-secondary" data-cta="home-hero-contact">Let&#8217;s Talk</a>
       </div>
       <div class="home-hero__chips">
         <span class="home-hero__chip">Hugo</span>
@@ -122,6 +122,8 @@
 </section>
 {{- end }}
 
+
+{{ partial "studio/home-block.html" . }}
 
 {{/* ═══════════════════════════════════════════════════════════════
      ABOUT TEASER

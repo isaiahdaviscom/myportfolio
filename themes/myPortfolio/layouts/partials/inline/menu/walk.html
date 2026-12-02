@@ -5,7 +5,16 @@
   Work (identifier "portfolio") stays current on every case-study page.
 */ -}}
 {{- $page := .page }}
+{{- $studio := .studio }}
 {{- range .menuEntries }}
+  {{- /* Studio sits just before the call-to-action entry (5B.6); only passed at the top level */ -}}
+  {{- if and $studio .Params.cta }}
+    {{- $here := eq $page.Section "studio" }}
+  <li>
+    <a href="{{ $studio.path | relURL }}" data-cta="nav-studio"
+      {{- if $here }} class="active" aria-current="page"{{ end }}>{{ $studio.label }}</a>
+  </li>
+  {{- end }}
   {{- $isPortfolioSection := and (eq .Identifier "portfolio") (eq $page.Section "portfolio") }}
   {{- $isCurrent := or ($page.IsMenuCurrent .Menu .) $isPortfolioSection }}
   {{- $isAncestor := and (not $isCurrent) ($page.HasMenuCurrent .Menu .) }}

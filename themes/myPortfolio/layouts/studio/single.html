@@ -1,182 +1,43 @@
 {{/*
-  Instagram preview studio (/preview-studio/) — development only.
-  ──────────────────────────────────────────────────────────────────────────────
-  The page is a draft, so only development builds render it, and its script is
-  bundled only for non-production builds (scripts/build-pipeline.js). Everything
-  happens in the browser: images are never uploaded and nothing is posted.
-  Markup lives here; behaviour in assets/js/studio/studio.js.
+  Studio sub-pages (5B.2–5B.5), chosen by front matter studio_page:
+  services · work · process · contact · thanks. Drafts until launch (5B.11).
 */}}
 {{ define "main" }}
-{{- $items := slice -}}
-{{- range where (where site.RegularPages "Section" "portfolio") "Params.featured_image" "ne" nil -}}
-  {{- $id := partial "project-id.html" . -}}
-  {{- $cards := slice -}}
-  {{- range first 3 (.Params.spotlight_cards | default slice) -}}
-    {{- $cards = $cards | append (dict "eyebrow" .title "title" .headline "text" .copy) -}}
-  {{- end -}}
-  {{- if not $cards -}}
-    {{- range first 3 (.Params.timeline | default slice) -}}
-      {{- $cards = $cards | append (dict "eyebrow" "Process" "title" .phase "text" .desc) -}}
-    {{- end -}}
-  {{- end -}}
-  {{- /* the other pictures shown on the case study page, in page order */ -}}
-  {{- $more := slice -}}
-  {{- $p := . -}}
-  {{- with $p.Params.story_image }}{{ $more = $more | append (dict "src" . "alt" ($p.Params.story_image_alt | default "")) }}{{ end -}}
-  {{- range .Params.full_bleed_sections }}{{ $more = $more | append (dict "src" .image "alt" (.alt | default "")) }}{{ end -}}
-  {{- with $p.Params.process_image }}{{ $more = $more | append (dict "src" . "alt" ($p.Params.process_image_alt | default "")) }}{{ end -}}
-  {{- with $p.Params.artifact_image }}{{ $more = $more | append (dict "src" . "alt" ($p.Params.artifact_image_alt | default "")) }}{{ end -}}
-  {{- range $p.Params.gallery }}{{ $more = $more | append (dict "src" .src "alt" (.alt | default "")) }}{{ end -}}
-  {{- $items = $items | append (dict "more" $more "title" .Title "summary" .Description "image" .Params.featured_image "url" (printf "https://isaiahdavis.com%s" .RelPermalink) "tags" (.Params.tags | default slice) "code" ($id.code | default "") "short" ($id.short | default "") "cards" $cards) -}}
-{{- end -}}
-{{- $series := slice -}}
-{{- range $name, $pages := site.Taxonomies.series -}}
-  {{- $parts := slice -}}
-  {{- range sort $pages.Pages "Params.seriesOrder" "asc" -}}
-    {{- $parts = $parts | append (dict "title" .Title "summary" .Description "tags" (.Params.tags | default slice)) -}}
-  {{- end -}}
-  {{- $id := partial "project-id.html" (index $pages.Pages 0) -}}
-  {{- $series = $series | append (dict "title" (replace $name "-" " " | title) "parts" $parts "code" ($id.code | default "") "short" ($id.short | default "")) -}}
-{{- end }}
+{{- $kind := .Params.studio_page -}}
+{{- if eq $kind "services" }}<span hidden data-page-event="service_view" data-event-service="all"></span>{{ end }}
+{{- if eq $kind "thanks" }}<span hidden data-page-event="studio_inquiry"></span>{{ end }}
+<div class="studio-page" data-brand="studio">
+  {{ partial "studio/header.html" . }}
 
-<div class="studio" data-studio>
-  <script type="application/json" data-studio-content>{{ dict "cases" $items "series" $series | jsonify | safeJS }}</script>
+  <section class="studio-section">
+    <div class="container">
+      {{- if eq $kind "services" }}
+        {{ partial "studio/pillars.html" (dict "detail" true) }}
+      {{- else if eq $kind "work" }}
+        {{ partial "studio/work-cards.html" (dict "limit" 0) }}
+      {{- else if eq $kind "process" }}
+        <ol class="studio-steps">
+          {{- range .Params.steps }}
+          <li><h2 class="studio-steps__name">{{ .name }}</h2><p>{{ .text }}</p></li>
+          {{- end }}
+        </ol>
+        {{- with .Params.needs }}
+        <h2 class="studio-section__title">What I need from you</h2>
+        <ul class="studio-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+        {{- end }}
+      {{- else if eq $kind "contact" }}
+        {{ partial "studio/inquiry-form.html" . }}
+      {{- else if eq $kind "thanks" }}
+        {{- $cfg := partialCached "site-config.html" . }}
+        <p><a class="btn-secondary" href="{{ $cfg.studio.path | relURL }}">Back to the studio</a></p>
+      {{- else }}
+        {{- errorf "%s: studio_page %q must be services, work, process, contact or thanks" .File.Path $kind -}}
+      {{- end }}
+      {{ .Content }}
+    </div>
+  </section>
 
-  <header class="studio__header">
-    <p class="studio__eyebrow">Development only · nothing is uploaded or posted</p>
-    <h1 class="studio__title">Instagram preview</h1>
-    <p class="studio__lede">Build a post, carousel or Reel cover, see how Instagram will show it in the feed, Stories, on your profile, in Reels and in Search, then download it and post it yourself.</p>
-  </header>
-
-  <div class="studio__layout">
-    <form class="studio__editor" data-editor novalidate>
-      <fieldset class="studio__group">
-        <legend>Start from</legend>
-        <label class="studio__field">
-          <span>Portfolio content (optional)</span>
-          <select data-source>
-            <option value="">Blank: my own images</option>
-          </select>
-        </label>
-        <label class="studio__field">
-          <span>Add images</span>
-          <input type="file" accept="image/*" multiple data-files>
-          <small>Drag images onto the preview too. They stay in your browser.</small>
-        </label>
-        <label class="studio__field">
-          <span>Opening (first slide)</span>
-          <select data-opening>
-            <option value="title">Title cover</option>
-            <option value="straight">Images only</option>
-            <option value="story">Story-like: hook, details, call to read</option>
-          </select>
-          <small data-opening-note></small>
-        </label>
-        <label class="studio__field" data-hook-field>
-          <span>Headline or hook line</span>
-          <input type="text" data-hook placeholder="Replaces the project title">
-        </label>
-        <label class="studio__field">
-          <span>Project ID</span>
-          <select data-project>
-            <option value="">None</option>
-          </select>
-          <small>Adds “Project IDD-000 → isaiahdavis.com/000” to the caption and slide footers. Short links work after a release.</small>
-        </label>
-      </fieldset>
-
-      <fieldset class="studio__group">
-        <legend>Format</legend>
-        <div class="studio__segmented" role="radiogroup" aria-label="Format">
-          <label><input type="radio" name="format" value="post" checked><span>Post or carousel</span></label>
-          <label><input type="radio" name="format" value="reel"><span>Reel cover</span></label>
-          <label><input type="radio" name="format" value="story"><span>Story</span></label>
-        </div>
-        <label class="studio__field" data-ratio-field>
-          <span>Feed shape</span>
-          <select data-ratio>
-            <option value="4:5">4:5 · 1080 × 1350 (standard)</option>
-            <option value="3:4">3:4 · 1080 × 1440 (matches the grid)</option>
-            <option value="1:1">1:1 · 1080 × 1080</option>
-          </select>
-        </label>
-      </fieldset>
-
-      <fieldset class="studio__group" data-story-panel hidden>
-        <legend>Story extras</legend>
-        <label class="studio__check"><input type="checkbox" data-sticker checked> Show where the link sticker goes</label>
-        <label class="studio__field"><span>Sticker text</span><input type="text" data-sticker-text></label>
-        <label class="studio__field">
-          <span>Sticker position</span>
-          <input type="range" min="10" max="90" step="1" value="70" data-sticker-y>
-          <small>Add the sticker in Instagram (Stickers → Link). It isn't part of the image, and your account must have it.</small>
-        </label>
-        <label class="studio__field">
-          <span>Save to a Highlight</span>
-          <input type="text" data-highlight placeholder="Work">
-          <small>Stories disappear after 24 hours; Highlights stay on your profile.</small>
-        </label>
-      </fieldset>
-
-      <fieldset class="studio__group" data-slide-panel>
-        <legend>Slides</legend>
-        <ol class="studio__slides" data-slides></ol>
-        <div class="studio__slide-controls" data-slide-controls hidden>
-          <label class="studio__field"><span>Zoom</span><input type="range" min="1" max="3" step="0.01" data-zoom></label>
-          <label class="studio__field"><span>Move left / right</span><input type="range" min="0" max="1" step="0.01" data-focus-x></label>
-          <label class="studio__field"><span>Move up / down</span><input type="range" min="0" max="1" step="0.01" data-focus-y></label>
-          <label class="studio__field">
-            <span>Alt text for this slide</span>
-            <textarea rows="2" data-alt placeholder="Describe the image for people using screen readers"></textarea>
-          </label>
-          <div class="studio__row">
-            <button type="button" class="btn-secondary" data-first>Make first</button>
-            <button type="button" class="btn-secondary" data-move="-1">Move earlier</button>
-            <button type="button" class="btn-secondary" data-move="1">Move later</button>
-            <button type="button" class="btn-secondary" data-remove>Remove</button>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset class="studio__group">
-        <legend>Post details</legend>
-        <label class="studio__field"><span>Username</span><input type="text" data-handle autocomplete="off" placeholder="yourhandle"></label>
-        <label class="studio__field" data-caption-field>
-          <span>Caption <small data-count></small></span>
-          <textarea rows="8" data-caption placeholder="First line is the hook: about 125 characters show before “more”."></textarea>
-        </label>
-        <label class="studio__field" data-keywords-field>
-          <span>Search phrase you want to be found for</span>
-          <input type="text" data-keywords placeholder="design system storybook">
-        </label>
-        <label class="studio__check"><input type="checkbox" data-guides checked> Show crop and safe-area guides</label>
-      </fieldset>
-
-      <fieldset class="studio__group">
-        <legend>Export</legend>
-        <ul class="studio__checks" data-checks aria-live="polite"></ul>
-        <div class="studio__row">
-          <button type="button" class="btn-primary" data-download>Download images</button>
-          <button type="button" class="btn-secondary" data-copy="caption">Copy caption</button>
-          <button type="button" class="btn-secondary" data-copy="alt">Copy alt text</button>
-        </div>
-        <p class="studio__status" data-status role="status"></p>
-      </fieldset>
-    </form>
-
-    <section class="studio__preview" aria-label="Preview" data-drop>
-      <div class="studio__tabs" role="tablist" aria-label="Where it appears">
-        <button type="button" role="tab" id="tab-feed" aria-selected="true" aria-controls="view-panel" data-view="feed">Feed</button>
-        <button type="button" role="tab" id="tab-profile" aria-selected="false" aria-controls="view-panel" data-view="profile" tabindex="-1">Profile</button>
-        <button type="button" role="tab" id="tab-reels" aria-selected="false" aria-controls="view-panel" data-view="reels" tabindex="-1">Reels</button>
-        <button type="button" role="tab" id="tab-search" aria-selected="false" aria-controls="view-panel" data-view="search" tabindex="-1">Search</button>
-      </div>
-      <div class="studio__phone" id="view-panel" role="tabpanel" aria-labelledby="tab-feed" data-phone></div>
-      <p class="studio__note">A simulation based on published 2026 crop sizes. Instagram changes its layout often: check the first upload of a new format in the app.</p>
-    </section>
-  </div>
+  {{- if in (slice "services" "work" "process") $kind }}{{ partial "studio/cta.html" . }}{{ end }}
+  {{- if eq $kind "services" }}{{ partial "studio/schema.html" . }}{{ end }}
 </div>
-
-<link rel="stylesheet" href="{{ partial "asset-url.html" "js/studio/studio.css" }}">
-<script type="module" src="{{ partial "asset-url.html" "js/studio/studio.js" }}"></script>
 {{ end }}

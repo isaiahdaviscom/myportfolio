@@ -26,9 +26,9 @@ Sources: [Credit-based pricing plans](https://docs.netlify.com/manage/accounts-a
 | **isaiahdavis.com**: isaiahdavis project, production | `master` | 15 credits per production deploy |
 | **develop--isaiahdavis.netlify.app**: isaiahdavis project, branch deploy | `develop` | **free** |
 | PR deploy previews | PR branches | free |
-| myportfolio-develop project | — | builds stopped (kept for its old Forms data) |
 
-The develop site used to be a separate project whose production branch was `develop`, so
+The develop site used to be a separate project (myportfolio-develop; its two test feedback
+submissions were backed up and the project deleted on 2026-12-02) whose production branch was `develop`, so
 every PR merge, Decap CMS publish and Dependabot merge into `develop` was a paid production
 deploy. As a branch deploy of the isaiahdavis project it costs nothing, and the same
 `netlify.toml` settings apply (`[context.develop]` builds Storybook; the build marks it

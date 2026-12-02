@@ -1,17 +1,40 @@
 /**
- * Canvas rendering for the preview studio: export-size images (cover crop with
+ * Canvas rendering for the social preview tool: export-size images (cover crop with
  * zoom and focal point) and simple branded text slides from portfolio content.
  */
 import { SPECS } from './specs.js';
 
 const FONT = 'Inter, "Inter Fallback", system-ui, sans-serif';
-const COLORS = {
-  bg: '#f2f3f0',
-  ink: '#111715',
-  muted: '#46514b',
-  accent: '#0051e0',
-  white: '#ffffff'
+/**
+ * Slide colours per brand. Studio values come from the [data-brand='studio']
+ * tokens (src/css/theme/tokens.css); every pairing passes WCAG AA.
+ */
+const BRANDS = {
+  professional: {
+    bg: '#f2f3f0',
+    ink: '#111715',
+    muted: '#46514b',
+    accent: '#0051e0',
+    onImage: '#a5c0ff',
+    white: '#ffffff',
+    wordmark: 'isaiahdavis.com'
+  },
+  studio: {
+    bg: '#faf5d6',
+    ink: '#181818',
+    muted: '#4a4528',
+    accent: '#7a6400',
+    onImage: '#e6d34b',
+    white: '#ffffff',
+    wordmark: 'Isaiah Davis Designs'
+  }
 };
+let COLORS = BRANDS.professional;
+
+/** @param {string} name 'professional' or 'studio' */
+export function setBrand(name) {
+  COLORS = BRANDS[name] || BRANDS.professional;
+}
 
 /** @param {string} src @returns {Promise<HTMLImageElement>} */
 export function loadImage(src) {
@@ -154,7 +177,7 @@ export async function textSlide(o) {
   ctx.fillRect(x, base - 112, 72, 6);
   ctx.fillStyle = COLORS.muted;
   ctx.font = `600 30px ${FONT}`;
-  ctx.fillText(o.footer || 'isaiahdavis.com', x, base - 56);
+  ctx.fillText(o.footer || COLORS.wordmark, x, base - 56);
   return canvas.toDataURL('image/png');
 }
 
@@ -187,7 +210,7 @@ export async function hookSlide(o) {
   const gridBottom = (h + w / SPECS.gridRatio) / 2;
   const base = Math.min(h - (o.bottomInset || 0), Math.min(h, gridBottom)) - 120;
   let y = base - (lines.length - 1) * 96;
-  ctx.fillStyle = '#a5c0ff';
+  ctx.fillStyle = COLORS.onImage;
   ctx.font = `700 32px ${FONT}`;
   ctx.fillText(o.eyebrow.toUpperCase(), x, y - 112);
   ctx.fillStyle = COLORS.white;
@@ -197,6 +220,6 @@ export async function hookSlide(o) {
     y += 96;
   }
   ctx.font = `600 30px ${FONT}`;
-  ctx.fillText(o.footer || 'isaiahdavis.com', x, base + 72);
+  ctx.fillText(o.footer || COLORS.wordmark, x, base + 72);
   return canvas.toDataURL('image/jpeg', 0.92);
 }

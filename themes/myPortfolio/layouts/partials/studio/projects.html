@@ -1,0 +1,15 @@
+{{- /*
+  Studio-visible work: case studies with visibility.studio and permissions.publish,
+  in their usual order. The same records as /portfolio/, presented for clients.
+  Input: dict "limit" (0 = all).
+  Output: a list of pages (use with partial, not partialCached).
+*/ -}}
+{{- $out := slice -}}
+{{- range where site.RegularPages "Section" "portfolio" -}}
+  {{- if and .Params.visibility.studio .Params.permissions.publish -}}
+    {{- $out = $out | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $out = sort $out "Weight" -}}
+{{- with .limit }}{{ $out = first . $out }}{{ end -}}
+{{- return $out -}}

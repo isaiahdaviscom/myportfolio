@@ -1,0 +1,21 @@
+{{- /*
+  The three service pillars from data/site.yaml (decision S3).
+  Input: dict "detail" (true lists every service; false links to the services page).
+*/ -}}
+{{- $cfg := partialCached "site-config.html" . -}}
+{{- $detail := .detail -}}
+<ul class="studio-pillars" role="list">
+  {{- range $cfg.studio.pillars }}
+  <li class="studio-pillar" id="{{ .id }}">
+    <h2 class="studio-pillar__name">{{ .name }}</h2>
+    <p class="studio-pillar__summary">{{ .summary }}</p>
+    {{- if $detail }}
+    <ul class="studio-pillar__services" role="list">
+      {{- range .services }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- else }}
+    <a class="studio-pillar__more" data-event="service_view" data-event-service="{{ .id }}" href="{{ printf "%sservices/#%s" $cfg.studio.path .id | relURL }}">What's included {{ partial "icon.html" "arrow-right" }}</a>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
