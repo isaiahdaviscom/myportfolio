@@ -149,12 +149,12 @@ class BuildPipeline {
           );
           console.log('   Feedback widget built (development only)');
 
-          // Development-only Instagram preview studio (/preview-studio/, a draft page).
-          const studio = path.join(this.projectRoot, 'themes/myPortfolio/assets/js/studio/studio.js');
-          execSync(`npx esbuild ${studio} --bundle --format=esm --minify --outdir=static/js/studio`, {
+          // Development-only social preview tool (/social-preview/, a draft page).
+          const social = path.join(this.projectRoot, 'themes/myPortfolio/assets/js/social/social.js');
+          execSync(`npx esbuild ${social} --bundle --format=esm --minify --outdir=static/js/social`, {
             stdio: this.verbose ? 'inherit' : 'pipe'
           });
-          console.log('   Preview studio built (development only)');
+          console.log('   Social preview built (development only)');
         }
       } else {
         console.log('   No JavaScript source found, skipping');

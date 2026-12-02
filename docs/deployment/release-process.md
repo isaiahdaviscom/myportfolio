@@ -47,7 +47,7 @@ release, and what to verify afterwards.
 | **Build command** | `hugo server` / `npm run build:dev` | `npm run build:dev` | `npm run build:dev` + Storybook | `npm run build:dev` | `npm run build:prod` |
 | **Draft pages** (`draft: true`) | shown | shown | shown | shown | **hidden** |
 | **Search engines** | — | blocked (noindex header, dev `robots.txt`, no sitemap) | blocked | blocked | **indexed** (sitemap, production `robots.txt`) |
-| **Development toolbar** (feedback, Storybook, Instagram preview) | yes | yes | yes | yes | **no** |
+| **Development toolbar** (feedback, Storybook, social preview) | yes | yes | yes | yes | **no** |
 | **Storybook** | `localhost:6006` | links to develop's | `/storybook/` | links to develop's | no |
 | **Analytics** (after consent) | none | none | `GTM-N3DSBF6D` → test property | none | `GTM-W3VQVDR` → live property |
 | **CMS** (`/admin/`) | local backend | — | commits to `develop` | — | also commits to `develop` (live after the next release) |
@@ -323,7 +323,7 @@ node scripts/verify-deploy.js preview https://deploy-preview-80--isaiahdavis.net
 | Footer version = `package.json` | ✓ | — |
 | Tag Manager container | `GTM-W3VQVDR` | develop `GTM-N3DSBF6D`; previews none |
 | CSS/JS addresses versioned (cache safety) | ✓ | ✓ |
-| Development pages (`/preview-studio/`, `/kitchen-sink/`) | 404 | — |
+| Development pages (`/social-preview/`, `/kitchen-sink/`) | 404 | — |
 | Short link `/001` | 302 to the S&C case study | — |
 
 **Then by hand (2 minutes):**
