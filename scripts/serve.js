@@ -33,20 +33,38 @@ const MIME = {
   '.webmanifest': 'application/manifest+json'
 };
 
-const server = http.createServer((req, res) => {
-  let urlPath = req.url.split('?')[0]; // strip query string
-  let filePath = path.join(dir, urlPath === '/' ? 'index.html' : urlPath);
+const root = path.resolve(dir);
 
-  // For paths without extension, try index.html in that directory
-  if (!path.extname(filePath)) {
-    filePath = path.join(filePath, 'index.html');
+/**
+ * The file a request maps to, or null when it would leave the served folder
+ * (for example /../secret or an encoded %2e%2e%2f).
+ * @param {string} url
+ */
+function resolveFile(url) {
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(url.split('?')[0]); // strip the query string
+  } catch {
+    return null; // malformed escape sequence
   }
+  if (urlPath.includes('\0')) return null;
+  let filePath = path.resolve(root, '.' + path.posix.normalize('/' + urlPath));
+  // For paths without extension, try index.html in that directory
+  if (!path.extname(filePath)) filePath = path.join(filePath, 'index.html');
+  const inside = filePath === root || filePath.startsWith(root + path.sep);
+  return inside ? filePath : null;
+}
+
+const server = http.createServer((req, res) => {
+  const filePath = resolveFile(req.url || '/');
+  const notFound = () => {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('404 Not Found');
+  };
+  if (!filePath) return notFound();
 
   fs.readFile(filePath, (err, data) => {
-    if (err) {
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
-      return res.end('404 Not Found: ' + urlPath);
-    }
+    if (err) return notFound();
     const ext = path.extname(filePath).toLowerCase();
     res.writeHead(200, {
       'Content-Type': MIME[ext] || 'application/octet-stream',

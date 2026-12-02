@@ -56,6 +56,19 @@ test.describe('pages', () => {
   }
 });
 
+test('the test server never serves files outside the site folder', async ({ request }) => {
+  // package.json sits one level above public/, so any of these would leak it
+  for (const path of [
+    '/../package.json',
+    '/%2e%2e/package.json',
+    '/..%2fpackage.json',
+    '/%2e%2e%5cpackage.json'
+  ]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(404);
+  }
+});
+
 test('development-only pages are not published', async ({ page }) => {
   for (const path of [
     '/social-preview/',
