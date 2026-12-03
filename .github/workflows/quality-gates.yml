@@ -35,6 +35,9 @@ jobs:
 
     - name: Type-check JavaScript (tsc, JSDoc)
       run: npm run typecheck
+
+    - name: Unit tests (node:test)
+      run: npm run test:unit
     
     - name: Validate package.json
       run: |

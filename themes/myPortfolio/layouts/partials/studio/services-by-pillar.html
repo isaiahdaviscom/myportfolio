@@ -1,0 +1,23 @@
+{{- /*
+  Services from data/services.json (synced from the pricing matrix, phase 6B), grouped
+  for display: one entry per pillar in data/site.yaml order, then "Strategy" for groups
+  mapped to 'all' (offered with every pillar). No prices: the data has none (P1).
+  Output: slice of dict "id" "name" "services" (services carry "group" for labels).
+*/ -}}
+{{- $cfg := partialCached "site-config.html" . -}}
+{{- $groups := site.Data.services.groups | default slice -}}
+{{- $out := slice -}}
+{{- $sections := slice -}}
+{{- range $cfg.studio.pillars }}{{ $sections = $sections | append (dict "id" .id "name" .name) }}{{ end -}}
+{{- $sections = $sections | append (dict "id" "all" "name" "Strategy") -}}
+{{- range $sections -}}
+  {{- $pillar := .id -}}
+  {{- $name := .name -}}
+  {{- $services := slice -}}
+  {{- range where $groups "pillar" $pillar -}}
+    {{- $g := . -}}
+    {{- range .services }}{{ $services = $services | append (merge . (dict "group" $g.name)) }}{{ end -}}
+  {{- end -}}
+  {{- with $services }}{{ $out = $out | append (dict "id" $pillar "name" $name "services" .) }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

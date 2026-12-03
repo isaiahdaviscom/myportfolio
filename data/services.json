@@ -1,0 +1,476 @@
+{
+  "source": "Service Pricing Matrix",
+  "groups": [
+    {
+      "id": "graphic-design",
+      "name": "Graphic Design",
+      "pillar": "brand-design",
+      "services": [
+        {
+          "id": "graphic-design--branding-identity-package",
+          "name": "Branding Identity Package",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": [
+              "Product Mockup Design",
+              "Logo Design - Static Version",
+              "Consultation",
+              "Business Card Design",
+              "Template / Stationery Designs"
+            ],
+            "standard": [
+              "Product Mockup Design",
+              "Logo Design - Static Version",
+              "Consultation",
+              "Business Card Design",
+              "Template / Stationery Designs"
+            ],
+            "premium": [
+              "Product Mockup Design",
+              "Logo Design - Static Version",
+              "Consultation",
+              "Business Card Design",
+              "Template / Stationery Designs"
+            ]
+          }
+        },
+        {
+          "id": "graphic-design--logo-design",
+          "name": "Logo Design",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": [
+              "Static Version",
+              "2 initial concepts",
+              "Mockup Application Design",
+              "Animated Version"
+            ],
+            "standard": [
+              "Static Version",
+              "3 initial concepts",
+              "4 Mockup / Applications",
+              "Animated Version"
+            ],
+            "premium": [
+              "Static Version",
+              "5 initial concepts",
+              "5 Mockup / Applications",
+              "Animated Version"
+            ]
+          }
+        },
+        {
+          "id": "graphic-design--business-card-design",
+          "name": "Business Card Design",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["1 revision", "1 initial concept", "Printing service"],
+            "standard": ["2 revisions", "2 initial concepts", "Printing service"],
+            "premium": ["3 revisions", "3 initial concepts", "Printing service"]
+          }
+        },
+        {
+          "id": "graphic-design--flyer-design",
+          "name": "Flyer Design",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["1 revision", "1 initial concept"],
+            "standard": ["2 revisions", "2 initial concepts"],
+            "premium": ["3 revisions", "3 initial concepts"]
+          }
+        },
+        {
+          "id": "graphic-design--brochure-design",
+          "name": "Brochure Design",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["1 revision", "1 initial concept"],
+            "standard": ["2 revisions", "2 initial concepts"],
+            "premium": ["3 revisions", "3 initial concepts"]
+          }
+        },
+        {
+          "id": "graphic-design--social-media-graphics-design",
+          "name": "Social Media Graphics Design",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["1 revision", "1 initial concept"],
+            "standard": ["2 revisions", "2 initial concepts"],
+            "premium": ["3 revisions", "3 initial concepts"]
+          }
+        },
+        {
+          "id": "graphic-design--product-mockup-design",
+          "name": "Product Mockup Design",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["Up to 3 products"],
+            "standard": ["Up to 5 products"],
+            "premium": ["Up to 7 products"]
+          }
+        },
+        {
+          "id": "graphic-design--template-stationery-designs",
+          "name": "Template / Stationery Designs",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["Up to 3 stationery"],
+            "standard": ["Up to 5 stationery"],
+            "premium": ["Up to 7 stationery"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "pillar": "brand-design",
+      "services": [
+        {
+          "id": "photography--portrait-photos",
+          "name": "Portrait Photos",
+          "tiers": ["basic"],
+          "packages": {
+            "basic": ["Portrait session", "1 location", "2 Retouches"],
+            "standard": [],
+            "premium": []
+          }
+        },
+        {
+          "id": "photography--event-photos",
+          "name": "Event Photos",
+          "tiers": ["basic"],
+          "packages": {
+            "basic": ["Up to 4 hours coverage"],
+            "standard": [],
+            "premium": []
+          }
+        },
+        {
+          "id": "photography--product-photos",
+          "name": "Product Photos",
+          "tiers": ["basic"],
+          "packages": {
+            "basic": ["Up to 10 products"],
+            "standard": [],
+            "premium": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "videography",
+      "name": "Videography",
+      "pillar": "brand-design",
+      "services": [
+        {
+          "id": "videography--event-videos",
+          "name": "Event Videos",
+          "tiers": ["basic"],
+          "packages": {
+            "basic": ["Up to 4 hours coverage"],
+            "standard": [],
+            "premium": []
+          }
+        },
+        {
+          "id": "videography--product-videos",
+          "name": "Product Videos",
+          "tiers": ["basic"],
+          "packages": {
+            "basic": ["Up to 10 products"],
+            "standard": [],
+            "premium": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "web-design",
+      "name": "Web Design",
+      "pillar": "web-development",
+      "services": [
+        {
+          "id": "web-design--basic-website",
+          "name": "Basic Website",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["Basic SEO optimization", "Contact form", "Up to 5 pages", "Simple layout"],
+            "standard": [
+              "Basic SEO optimization",
+              "Contact form",
+              "Up to 10 pages",
+              "Custom layout"
+            ],
+            "premium": [
+              "Advanced SEO optimization",
+              "Contact form",
+              "Up to 15 pages",
+              "Premium custom layout"
+            ]
+          }
+        },
+        {
+          "id": "web-design--standard-website",
+          "name": "Standard Website",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["Basic SEO optimization", "Contact form", "Up to 10 pages", "Custom design"],
+            "standard": [
+              "Basic SEO optimization",
+              "Contact form",
+              "Up to 15 pages",
+              "Premium custom design"
+            ],
+            "premium": [
+              "Advanced SEO optimization",
+              "Contact form",
+              "Up to 20 pages",
+              "Premium custom design"
+            ]
+          }
+        },
+        {
+          "id": "web-design--premium-website",
+          "name": "Premium Website",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": [
+              "Basic SEO optimization",
+              "Contact form",
+              "Up to 15 pages",
+              "Premium custom design"
+            ],
+            "standard": [
+              "Advanced SEO optimization",
+              "Contact form",
+              "Up to 20 pages",
+              "Premium custom design"
+            ],
+            "premium": [
+              "Advanced SEO optimization",
+              "Contact form",
+              "Pages as scoped in the proposal",
+              "Premium custom design"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "web-development",
+      "name": "Web Development",
+      "pillar": "web-development",
+      "services": [
+        {
+          "id": "web-development--basic-functionality",
+          "name": "Basic Functionality",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": [
+              "Content management system integration",
+              "Responsive design",
+              "Basic website functionality"
+            ],
+            "standard": [
+              "Payment gateway integration",
+              "Advanced features integration",
+              "Enhanced website functionality"
+            ],
+            "premium": [
+              "Integration with third-party services",
+              "Custom features development",
+              "Comprehensive website functionality"
+            ]
+          }
+        },
+        {
+          "id": "web-development--e-commerce",
+          "name": "E-commerce",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": [
+              "Payment gateway integration",
+              "Shopping cart functionality",
+              "Basic e-commerce setup"
+            ],
+            "standard": [
+              "Customer account management",
+              "Product variation support",
+              "Advanced e-commerce features"
+            ],
+            "premium": [
+              "Inventory management system",
+              "Customization options",
+              "Complete e-commerce build"
+            ]
+          }
+        },
+        {
+          "id": "web-development--custom-solutions",
+          "name": "Custom Solutions",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["Database integration", "Customizable features", "Basic website development"],
+            "standard": [
+              "API integrations",
+              "Custom modules development",
+              "Advanced website development"
+            ],
+            "premium": [
+              "Architecture planned for growth",
+              "Tailored to specific business needs",
+              "Comprehensive website solution"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "consultation",
+      "name": "Consultation",
+      "pillar": "all",
+      "services": [
+        {
+          "id": "consultation--consultation",
+          "name": "Consultation",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["1-hour working session", "Basic strategy outline", "1 follow-up session"],
+            "standard": [
+              "2-hour working session",
+              "Detailed strategy development",
+              "2 follow-up sessions"
+            ],
+            "premium": [
+              "3-hour working session",
+              "Comprehensive strategy development",
+              "3 follow-up sessions"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ux-ui-design",
+      "name": "UX / UI Design",
+      "pillar": "brand-design",
+      "services": [
+        {
+          "id": "ux-ui-design--ux-ui-design",
+          "name": "UX/UI Design",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": [
+              "Basic analysis of user experience",
+              "Basic wireframes for key pages",
+              "Basic prototypes for key features",
+              "Basic UI design for key screens",
+              "Basic site structure setup"
+            ],
+            "standard": [
+              "Detailed analysis of user experience",
+              "Detailed wireframes for all pages",
+              "Interactive prototypes for all features",
+              "Custom UI design for all screens",
+              "Custom site architecture design"
+            ],
+            "premium": [
+              "Comprehensive analysis of user experience",
+              "Custom wireframes for complex interactions",
+              "High-fidelity prototypes for user testing",
+              "Premium UI design with animations and microinteractions",
+              "Advanced site architecture with content organization and tagging"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "organization",
+      "name": "Organization",
+      "pillar": "growth-measurement",
+      "services": [
+        {
+          "id": "organization--document-and-workflow-setup",
+          "name": "Document & Workflow Setup",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["Basic document organization", "Basic workflow setup", "Basic user training"],
+            "standard": [
+              "Custom document management system setup",
+              "Custom workflow automation integration",
+              "Comprehensive user training and ongoing support"
+            ],
+            "premium": [
+              "Advanced document management with metadata and version control",
+              "Advanced workflow automation with approval processes",
+              "Premium user training with dedicated support"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "analytics-and-measurement",
+      "name": "Analytics & Measurement",
+      "pillar": "growth-measurement",
+      "services": [
+        {
+          "id": "analytics-and-measurement--analytics-setup",
+          "name": "Analytics Setup",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["GA4 property and Tag Manager setup", "Consent-aware tracking", "1 report"],
+            "standard": [
+              "GA4 and Tag Manager with custom events",
+              "Consent-aware tracking",
+              "Monthly report template"
+            ],
+            "premium": [
+              "GA4 and Tag Manager with events, conversions and dashboards",
+              "Consent-aware tracking",
+              "Dashboard and handover review"
+            ]
+          }
+        },
+        {
+          "id": "analytics-and-measurement--seo",
+          "name": "SEO",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["Technical SEO audit", "Priority fix list", "Search Console setup"],
+            "standard": [
+              "Technical and content SEO audit",
+              "Prioritized fix plan",
+              "Search Console setup"
+            ],
+            "premium": [
+              "Audit, fixes and structured data",
+              "Implementation of fixes",
+              "Search Console setup and monitoring"
+            ]
+          }
+        },
+        {
+          "id": "analytics-and-measurement--conversion-optimization",
+          "name": "Conversion Optimization",
+          "tiers": ["basic", "standard", "premium"],
+          "packages": {
+            "basic": ["Funnel review of 1 key page", "Recommendations", "1 follow-up session"],
+            "standard": [
+              "Funnel review of up to 3 pages",
+              "Recommendations and 1 A/B test plan",
+              "2 follow-up sessions"
+            ],
+            "premium": [
+              "Funnel review across the site",
+              "Recommendations and first A/B test",
+              "3 follow-up sessions"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

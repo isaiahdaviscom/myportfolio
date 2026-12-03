@@ -1,0 +1,73 @@
+# Pricing matrix → data/services.json (MCMP v2 phase 6B).
+#
+# Reads the studio sheet's "Website" tab, published to the web as CSV (that tab has no
+# prices; never publish the pricing tab), and opens a pull request into develop when
+# the services or package wording changed. The change reaches the live site with the
+# next release.
+#
+# Setup:
+#   - Repository secret SERVICES_CSV_URL: the Website tab's "Publish to web" CSV link.
+#   - Settings → Actions → General → "Allow GitHub Actions to create and approve pull
+#     requests" must be on.
+# Pull requests opened with GITHUB_TOKEN don't start other workflows: close and reopen
+# the PR to run the checks.
+name: Sync services from the pricing sheet
+
+on:
+  schedule:
+    - cron: '0 14 * * 1' # Mondays 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Read the published Website tab
+        id: sync
+        env:
+          SERVICES_CSV_URL: ${{ secrets.SERVICES_CSV_URL }}
+        run: |
+          if [ -z "$SERVICES_CSV_URL" ]; then
+            echo "SERVICES_CSV_URL is not set: nothing to sync."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node scripts/sync-services.js "$SERVICES_CSV_URL" --out data/services.json --review services-review.md
+          if git diff --quiet -- data/services.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open a pull request into develop
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="chore/sync-services-$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/services.json
+          git commit -m "Sync services from the pricing sheet"
+          git push --force-with-lease origin "$branch"
+          {
+            echo "Services or package wording changed in the pricing sheet's Website tab."
+            echo
+            echo "Review the wording below before merging: it becomes public on the studio pages."
+            echo
+            cat services-review.md
+          } > body.md
+          gh pr create --base develop --head "$branch" --title "Sync services from the pricing sheet" --body-file body.md
