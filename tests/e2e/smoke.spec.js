@@ -40,6 +40,18 @@ async function dismissCookies(page) {
   if (await decline.isVisible().catch(() => false)) await decline.click();
 }
 
+test('home page shows three featured case studies, without availability wording', async ({
+  page
+}) => {
+  await page.goto('/');
+  const cards = page.locator('.home-work .home-work-card');
+  await expect(cards).toHaveCount(3);
+  await expect(page.locator('.home-work-card__img')).toHaveCount(3);
+  await expect(page.locator('.home-work-card--cta')).toHaveCount(0);
+  for (const href of await cards.evaluateAll(as => as.map(a => a.getAttribute('href'))))
+    expect(href).toMatch(/^\/portfolio\//);
+});
+
 test.describe('pages', () => {
   for (const { path, h1 } of PAGES) {
     test(`${path} loads cleanly`, async ({ page }) => {

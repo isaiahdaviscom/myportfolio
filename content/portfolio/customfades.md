@@ -3,6 +3,7 @@ title: "Custom Fades"
 description: "Rebuilt a barbershop's website in Preact and Vite with a Git-based CMS, then took it from a mobile Lighthouse performance score of 51 to 87 while cutting page weight by 76%."
 date: 2025-11-28T00:00:00Z
 draft: false
+feature: true
 weight: 45
 engagement_type: "freelance"
 # Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.
