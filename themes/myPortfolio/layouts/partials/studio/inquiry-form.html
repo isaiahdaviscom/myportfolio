@@ -31,10 +31,34 @@
     <input class="form-input" id="si-company" name="company" type="text" autocomplete="organization">
   </p>
 
+  {{- /* Services and packages from the pricing matrix (data/services.json, phase 6B).
+       Field names are fixed at build time so Netlify detects them: "service" (checkboxes,
+       "Group: Service") and "package-<service id>" (Basic / Standard / Premium). */}}
   <fieldset class="form-group studio-form__choices">
     <legend class="form-label">What do you need? Choose any that apply.</legend>
-    {{- range $cfg.studio.pillars }}
-    <label class="studio-form__choice"><input type="checkbox" name="service" value="{{ .name }}"> {{ .name }}</label>
+    <p class="form-hint">Open a section to see its services. Pick a package if you know it; we'll confirm the scope together.</p>
+    {{- range partial "studio/services-by-pillar.html" . }}
+    <details class="studio-choice-group">
+      <summary>{{ .name }} <span class="studio-choice-group__count">{{ len .services }} services</span></summary>
+      {{- range .services }}
+      <div class="studio-choice">
+        <label class="studio-form__choice"><input type="checkbox" name="service" value="{{ .group }}: {{ .name }}"> {{ .name }}</label>
+        {{- if gt (len .tiers) 1 }}
+        <label class="studio-choice__package">
+          <span class="sr-only">Package for {{ .name }}</span>
+          <select class="form-select" name="package-{{ .id }}">
+            <option value="">Package: not sure</option>
+            {{- range .tiers }}<option value="{{ . }}">{{ title . }}</option>{{ end }}
+          </select>
+        </label>
+        {{- end }}
+        <details class="studio-choice__details">
+          <summary>What's included</summary>
+          {{ partial "studio/package-table.html" . }}
+        </details>
+      </div>
+      {{- end }}
+    </details>
     {{- end }}
     <label class="studio-form__choice"><input type="checkbox" name="service" value="Not sure yet"> Not sure yet</label>
   </fieldset>

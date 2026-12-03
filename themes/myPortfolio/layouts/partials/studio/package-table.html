@@ -1,0 +1,13 @@
+{{- /* What each package includes, for one service (dict from data/services.json). */ -}}
+{{- $tiers := .tiers -}}
+{{- $rows := 0 -}}
+{{- range $tiers }}{{ $n := len (index $.packages .) }}{{ if gt $n $rows }}{{ $rows = $n }}{{ end }}{{ end -}}
+<table class="studio-packages">
+  <caption class="sr-only">What each {{ .name }} package includes</caption>
+  <thead><tr>{{ range $tiers }}<th scope="col">{{ title . }}</th>{{ end }}</tr></thead>
+  <tbody>
+    {{- range $i := seq 0 (sub $rows 1) }}
+    <tr>{{ range $tiers }}<td>{{ index (index $.packages .) $i | default "" }}</td>{{ end }}</tr>
+    {{- end }}
+  </tbody>
+</table>

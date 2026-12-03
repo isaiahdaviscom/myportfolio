@@ -13,6 +13,7 @@
     5. Inquiry form
     6. Call to action
     7. Home page block (5B.6)
+    8. Services and packages from the pricing matrix (6B)
 */
 
 @layer components {
@@ -357,5 +358,111 @@
     gap: var(--space-1);
     color: var(--color-accent);
     font-weight: var(--font-semibold);
+  }
+
+  /* -- 8. Services and packages from the pricing matrix (6B) ---------------- */
+
+  .studio-choice-group {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .studio-choice-group + .studio-choice-group {
+    margin-top: var(--space-2);
+  }
+
+  .studio-choice-group > summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+  }
+
+  .studio-choice-group__count {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: normal;
+  }
+
+  .studio-choice {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* grid items shrink, so a wide package table scrolls instead of widening the form */
+  .studio-choice > *,
+  .studio-pillar__packages > *,
+  .studio-strategy > * {
+    min-width: 0;
+  }
+
+  .studio-choice .studio-choice__details {
+    grid-column: 1 / -1;
+  }
+
+  .studio-choice__package .form-select {
+    min-width: 11rem;
+  }
+
+  .studio-choice__details > summary {
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+  }
+
+  .studio-pillar__packages,
+  .studio-strategy {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .studio-strategy {
+    margin-top: var(--space-10);
+  }
+
+  .studio-pillar__packages .studio-choice__details > summary,
+  .studio-strategy .studio-choice__details > summary {
+    color: inherit;
+    font-size: var(--text-base, 1rem);
+  }
+
+  /* One column per package; scrolls sideways on narrow screens instead of squeezing */
+  .studio-packages {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: var(--space-2);
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .studio-packages th,
+  .studio-packages td {
+    min-width: 9rem;
+    padding: var(--space-1) var(--space-3) var(--space-1) 0;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .studio-packages th {
+    color: var(--color-accent);
+    font-weight: var(--font-semibold);
+  }
+
+  @media (width <= 40rem) {
+    .studio-choice {
+      grid-template-columns: 1fr;
+    }
   }
 }
