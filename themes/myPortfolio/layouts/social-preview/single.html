@@ -131,9 +131,26 @@
         <legend>Slides</legend>
         <ol class="social__slides" data-slides></ol>
         <div class="social__slide-controls" data-slide-controls hidden>
-          <label class="social__field"><span>Zoom</span><input type="range" min="1" max="3" step="0.01" data-zoom></label>
-          <label class="social__field"><span>Move left / right</span><input type="range" min="0" max="1" step="0.01" data-focus-x></label>
-          <label class="social__field"><span>Move up / down</span><input type="range" min="0" max="1" step="0.01" data-focus-y></label>
+          <div class="social__photo-controls" data-photo-controls>
+            <p class="social__hint" data-photo-note hidden>The sliders move the photo; the text and design stay in place.</p>
+            <label class="social__field"><span>Zoom</span><input type="range" min="1" max="3" step="0.01" data-zoom></label>
+            <label class="social__field"><span>Move left / right</span><input type="range" min="0" max="1" step="0.01" data-focus-x></label>
+            <label class="social__field"><span>Move up / down</span><input type="range" min="0" max="1" step="0.01" data-focus-y></label>
+          </div>
+          <fieldset class="social__slide-text" data-slide-text hidden>
+            <legend>Slide text</legend>
+            <label class="social__field" data-text-field="eyebrow"><span>Small heading</span><input type="text" data-text="eyebrow" autocomplete="off"></label>
+            <label class="social__field" data-text-field="title"><span>Headline</span><input type="text" data-text="title" autocomplete="off"></label>
+            <label class="social__field" data-text-field="summary"><span>Body</span><textarea rows="3" data-text="summary"></textarea></label>
+            <label class="social__field" data-text-field="position">
+              <span>Text position</span>
+              <select data-text="position">
+                <option value="bottom">Bottom</option>
+                <option value="top">Top</option>
+              </select>
+            </label>
+            <small class="social__hint" data-overlay-note hidden>Text sits over the photo on a soft shade. Leave all three empty for no text.</small>
+          </fieldset>
           <label class="social__field">
             <span>Alt text for this slide</span>
             <textarea rows="2" data-alt placeholder="Describe the image for people using screen readers"></textarea>
