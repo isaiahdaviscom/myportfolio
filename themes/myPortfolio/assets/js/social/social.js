@@ -5,7 +5,15 @@
  */
 import './social.css';
 import { SPECS } from './specs.js';
-import { fitSlide, hookSlide, loadImage, renderCrop, setBrand, textSlide } from './render.js';
+import {
+  NO_CROP,
+  fitSlide,
+  hookSlide,
+  loadImage,
+  renderCrop,
+  setBrand,
+  textSlide
+} from './render.js';
 import { icon, renderView } from './views.js';
 
 /**
@@ -137,13 +145,16 @@ async function rerender(slide) {
   const g = slide.generated;
   if (g) {
     const image = g.source || (g.image ? await loadImage(g.image) : undefined);
+    // the sliders position the photo inside the design; text is drawn on top
+    const view = { zoom: slide.zoom, focusX: slide.focusX, focusY: slide.focusY };
     const source =
       g.kind === 'fit'
-        ? fitSlide(image, size())
+        ? fitSlide(image, size(), view)
         : g.kind === 'hook'
           ? await hookSlide({
               size: size(),
               image,
+              view,
               eyebrow: g.eyebrow,
               hook: g.hook,
               footer: footer(),
@@ -155,13 +166,20 @@ async function rerender(slide) {
               title: g.title,
               summary: g.summary,
               image,
+              view,
               footer: footer(),
               bottomInset: bottomInset()
             });
     slide.img = await loadImage(source);
+    // already composed at export size: export it as drawn
+    slide.out = renderCrop(slide.img, size(), NO_CROP);
+    return;
   }
   slide.out = renderCrop(slide.img, size(), slide);
 }
+
+/** A generated slide with no photo has nothing for the sliders to move. */
+const hasPhoto = s => !s.generated || Boolean(s.generated.image || s.generated.source);
 
 async function rerenderAll() {
   pending++;
@@ -473,6 +491,26 @@ function drawSlideList() {
   const s = state.slides[state.active];
   $('[data-slide-controls]').hidden = !s;
   if (!s) return;
+  const g = s.generated;
+  const photo = hasPhoto(s);
+  $('[data-photo-controls]')
+    .querySelectorAll('label')
+    .forEach(l => (l.hidden = !photo));
+  $('[data-photo-note]').hidden = !(g && photo && g.kind !== 'fit');
+  const editable = Boolean(g && g.kind !== 'fit');
+  $('[data-slide-text]').hidden = !editable;
+  if (editable) {
+    const values = {
+      eyebrow: g.eyebrow || '',
+      title: (g.kind === 'hook' ? g.hook : g.title) || '',
+      summary: g.summary || ''
+    };
+    $('[data-text-field="summary"]').hidden = g.kind === 'hook';
+    root.querySelectorAll('[data-text]').forEach(el => {
+      const field = /** @type {HTMLInputElement} */ (el);
+      if (document.activeElement !== field) field.value = values[field.dataset.text || ''] || '';
+    });
+  }
   $('[data-zoom]').value = String(s.zoom);
   $('[data-focus-x]').value = String(s.focusX);
   $('[data-focus-y]').value = String(s.focusY);
@@ -828,12 +866,22 @@ function debounce(fn, ms) {
   };
 }
 
-const redrawCrop = debounce(() => {
+const redrawCrop = debounce(async () => {
   const s = state.slides[state.active];
   if (!s) return;
-  s.out = renderCrop(s.img, size(), s);
+  // generated slides redraw the design around the moved photo
+  if (s.generated) await rerender(s);
+  else s.out = renderCrop(s.img, size(), s);
   draw();
 }, 60);
+
+/** Slide text edits redraw the active generated slide. */
+const redrawText = debounce(async () => {
+  const s = state.slides[state.active];
+  if (!s || !s.generated) return;
+  await rerender(s);
+  draw();
+}, 250);
 
 function crop(key, value) {
   const s = state.slides[state.active];
@@ -899,6 +947,19 @@ function bind() {
     if (state.slides[state.active]) state.slides[state.active].alt = e.target.value;
     draw();
   });
+  root.querySelectorAll('[data-text]').forEach(el =>
+    el.addEventListener('input', e => {
+      const s = state.slides[state.active];
+      if (!s || !s.generated) return;
+      const field = /** @type {HTMLInputElement} */ (e.target);
+      const key =
+        field.dataset.text === 'title' && s.generated.kind === 'hook'
+          ? 'hook'
+          : field.dataset.text || '';
+      s.generated[key] = field.value;
+      redrawText();
+    })
+  );
   $('[data-zoom]').addEventListener('input', e => crop('zoom', e.target.value));
   $('[data-focus-x]').addEventListener('input', e => crop('focusX', e.target.value));
   $('[data-focus-y]').addEventListener('input', e => crop('focusY', e.target.value));
