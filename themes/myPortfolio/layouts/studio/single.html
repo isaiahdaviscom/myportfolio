@@ -12,20 +12,7 @@
   <section class="studio-section">
     <div class="container">
       {{- if eq $kind "services" }}
-        {{ partial "studio/pillars.html" (dict "detail" true) }}
-        {{- /* groups offered with every pillar (data/site.yaml service_groups: 'all') */}}
-        {{- range where (partial "studio/services-by-pillar.html" .) "id" "all" }}
-        <section class="studio-strategy" aria-labelledby="studio-strategy">
-          <h2 class="studio-section__title" id="studio-strategy">{{ .name }}</h2>
-          <p class="studio-pillar__summary">Available on its own or alongside any of the services above.</p>
-          {{- range .services }}
-          <details class="studio-choice__details">
-            <summary>{{ .name }}</summary>
-            {{ partial "studio/package-table.html" . }}
-          </details>
-          {{- end }}
-        </section>
-        {{- end }}
+        {{ partial "studio/goal-cards.html" . }}
       {{- else if eq $kind "work" }}
         {{ partial "studio/work-cards.html" (dict "limit" 0) }}
       {{- else if eq $kind "process" }}

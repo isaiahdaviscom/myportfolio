@@ -13,17 +13,6 @@
     <ul class="studio-pillar__services" role="list">
       {{- range .services }}<li>{{ . }}</li>{{ end }}
     </ul>
-    {{- $pid := .id }}
-    {{- range where (partial "studio/services-by-pillar.html" $cfg) "id" $pid }}
-    <div class="studio-pillar__packages">
-      {{- range .services }}
-      <details class="studio-choice__details">
-        <summary>{{ .name }}</summary>
-        {{ partial "studio/package-table.html" . }}
-      </details>
-      {{- end }}
-    </div>
-    {{- end }}
     {{- else }}
     <a class="studio-pillar__more" data-event="service_view" data-event-service="{{ .id }}" href="{{ printf "%sservices/#%s" $cfg.studio.path .id | relURL }}">What's included {{ partial "icon.html" "arrow-right" }}</a>
     {{- end }}
