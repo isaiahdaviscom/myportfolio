@@ -75,7 +75,8 @@
 {{/* ═══════════════════════════════════════════════════════════════
      FEATURED WORK
      ═══════════════════════════════════════════════════════════════ */}}
-{{- $featured := where (where .Site.RegularPages "Section" "portfolio") ".Params.feature" true | first 3 }}
+{{- /* case studies with "feature: true" (CMS: Show on home page), in their usual order */}}
+{{- $featured := sort (where (where .Site.RegularPages "Section" "portfolio") "Params.feature" true) "Weight" | first 3 }}
 {{- if $featured }}
 <section class="home-work" aria-labelledby="home-work-heading">
   <div class="home-work__inner">
@@ -88,15 +89,16 @@
       <a href="/portfolio/" class="home-work__view-all">View all projects {{ partial "icon.html" "arrow-right" }}</a>
     </header>
 
+    {{- /* no availability card: availability wording waits on decision S4 (register C-112) */}}
     {{- $count   := len $featured }}
-    {{- $showCTA := or (eq $count 3) (and (eq (mod $count 2) 1) (gt $count 3)) }}
-    {{- $useTrio := and (eq $count 3) (not $showCTA) }}
+    {{- $showCTA := false }}
+    {{- $useTrio := eq $count 3 }}
     <div class="home-work__grid{{ if $useTrio }} home-work__grid--trio{{ end }}">
       {{- range $i, $p := $featured }}
       <a href="{{ $p.RelPermalink }}" class="home-work-card{{ if eq $i 0 }} home-work-card--featured{{ end }}"
          aria-label="{{ $p.Title }}">
-        {{- if $p.Params.cover }}
-        <img src="{{ $p.Params.cover }}" alt="{{ $p.Title }}" class="home-work-card__img"
+        {{- with $p.Params.featured_image }}
+        <img src="{{ . }}" alt="{{ $p.Title }}" class="home-work-card__img"
              width="800" height="500"
              loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}"
              {{- if eq $i 0 }} fetchpriority="high"{{ end }}
@@ -107,7 +109,7 @@
         <div class="home-work-card__overlay">
           {{- with partial "engagement-eyebrow.html" $p }}<p class="home-work-card__role">{{ . }}</p>{{- end }}
           <h3 class="home-work-card__title">{{ $p.Title }}</h3>
-          {{- with $p.Params.dates }}<p class="home-work-card__dates">{{ . }}</p>{{- end }}
+          {{- with (partial "resume-dates.html" $p).range }}<p class="home-work-card__dates">{{ . }}</p>{{- end }}
         </div>
       </a>
       {{- end }}

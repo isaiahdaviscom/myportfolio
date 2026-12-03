@@ -272,6 +272,14 @@ collections:
           - { label: 'Detail', name: 'detail', widget: 'text' }
 
       - { label: 'Featured Image', name: 'featured_image', widget: 'image', required: false }
+      - {
+          label: 'Show on home page',
+          name: 'feature',
+          widget: 'boolean',
+          required: false,
+          default: false,
+          hint: 'Up to three, in Sort order, appear under Selected Work on the home page.'
+        }
       - { label: 'Key visual (16:7)', name: 'story_image', widget: 'image', required: false }
       - { label: 'Key visual alt text', name: 'story_image_alt', widget: 'string', required: false }
       - { label: 'Process image (16:7)', name: 'process_image', widget: 'image', required: false }
