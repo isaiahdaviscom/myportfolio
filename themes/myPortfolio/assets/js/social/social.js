@@ -10,6 +10,7 @@ import {
   fitSlide,
   hookSlide,
   loadImage,
+  overlaySlide,
   renderCrop,
   setBrand,
   textSlide
@@ -18,7 +19,8 @@ import { icon, renderView } from './views.js';
 
 /**
  * @typedef {{kind:'text'|'hook'|'fit', eyebrow?:string, title?:string, summary?:string, image?:string, source?:HTMLImageElement, hook?:string}} Generated
- * @typedef {{img:HTMLImageElement, zoom:number, focusX:number, focusY:number, alt:string, out:string, generated?:Generated, opening?:boolean}} Slide
+ * @typedef {{eyebrow?:string, title?:string, body?:string, position?:'top'|'bottom'}} Overlay
+ * @typedef {{img:HTMLImageElement, zoom:number, focusX:number, focusY:number, alt:string, out:string, generated?:Generated, opening?:boolean, overlay?:Overlay}} Slide
  */
 
 const root = /** @type {HTMLElement} */ (document.querySelector('[data-social]'));
@@ -173,10 +175,20 @@ async function rerender(slide) {
     slide.img = await loadImage(source);
     // already composed at export size: export it as drawn
     slide.out = renderCrop(slide.img, size(), NO_CROP);
-    return;
-  }
-  slide.out = renderCrop(slide.img, size(), slide);
+  } else slide.out = renderCrop(slide.img, size(), slide);
+  // slides without their own text layer can carry overlay text, drawn last
+  const t = slide.overlay;
+  if (usesOverlay(slide) && t && (t.eyebrow || t.title || t.body))
+    slide.out = await overlaySlide({
+      size: size(),
+      base: slide.out,
+      ...t,
+      bottomInset: bottomInset()
+    });
 }
+
+/** Photos and screenshots take overlay text; generated text slides edit their own. */
+const usesOverlay = s => !s.generated || s.generated.kind === 'fit';
 
 /** A generated slide with no photo has nothing for the sliders to move. */
 const hasPhoto = s => !s.generated || Boolean(s.generated.image || s.generated.source);
@@ -497,20 +509,32 @@ function drawSlideList() {
     .querySelectorAll('label')
     .forEach(l => (l.hidden = !photo));
   $('[data-photo-note]').hidden = !(g && photo && g.kind !== 'fit');
-  const editable = Boolean(g && g.kind !== 'fit');
-  $('[data-slide-text]').hidden = !editable;
-  if (editable) {
-    const values = {
-      eyebrow: g.eyebrow || '',
-      title: (g.kind === 'hook' ? g.hook : g.title) || '',
-      summary: g.summary || ''
-    };
-    $('[data-text-field="summary"]').hidden = g.kind === 'hook';
-    root.querySelectorAll('[data-text]').forEach(el => {
-      const field = /** @type {HTMLInputElement} */ (el);
-      if (document.activeElement !== field) field.value = values[field.dataset.text || ''] || '';
-    });
-  }
+  // every slide's text is editable: its own text layer, or overlay text
+  const overlay = usesOverlay(s);
+  $('[data-slide-text]').hidden = false;
+  const o = s.overlay || {};
+  /** @type {Record<string, string>} */
+  const values = overlay
+    ? {
+        eyebrow: o.eyebrow || '',
+        title: o.title || '',
+        summary: o.body || '',
+        position: o.position || 'bottom'
+      }
+    : {
+        eyebrow: g.eyebrow || '',
+        title: (g.kind === 'hook' ? g.hook : g.title) || '',
+        summary: g.summary || ''
+      };
+  $('[data-text-field="summary"]').hidden = !overlay && g.kind === 'hook';
+  $('[data-text-field="position"]').hidden = !overlay;
+  $('[data-overlay-note]').hidden = !overlay;
+  root.querySelectorAll('[data-text]').forEach(el => {
+    const field = /** @type {HTMLInputElement} */ (el);
+    const key = field.dataset.text || '';
+    if (document.activeElement !== field)
+      field.value = values[key] || (key === 'position' ? 'bottom' : '');
+  });
   $('[data-zoom]').value = String(s.zoom);
   $('[data-focus-x]').value = String(s.focusX);
   $('[data-focus-y]').value = String(s.focusY);
@@ -869,16 +893,15 @@ function debounce(fn, ms) {
 const redrawCrop = debounce(async () => {
   const s = state.slides[state.active];
   if (!s) return;
-  // generated slides redraw the design around the moved photo
-  if (s.generated) await rerender(s);
-  else s.out = renderCrop(s.img, size(), s);
+  // redraw the design (or overlay text) around the moved photo
+  await rerender(s);
   draw();
 }, 60);
 
-/** Slide text edits redraw the active generated slide. */
+/** Slide text edits redraw the active slide. */
 const redrawText = debounce(async () => {
   const s = state.slides[state.active];
-  if (!s || !s.generated) return;
+  if (!s) return;
   await rerender(s);
   draw();
 }, 250);
@@ -950,13 +973,16 @@ function bind() {
   root.querySelectorAll('[data-text]').forEach(el =>
     el.addEventListener('input', e => {
       const s = state.slides[state.active];
-      if (!s || !s.generated) return;
+      if (!s) return;
       const field = /** @type {HTMLInputElement} */ (e.target);
-      const key =
-        field.dataset.text === 'title' && s.generated.kind === 'hook'
-          ? 'hook'
-          : field.dataset.text || '';
-      s.generated[key] = field.value;
+      const name = field.dataset.text || '';
+      if (usesOverlay(s)) {
+        const key = name === 'summary' ? 'body' : name;
+        s.overlay = { ...s.overlay, [key]: field.value };
+      } else {
+        const g = /** @type {Generated} */ (s.generated);
+        g[name === 'title' && g.kind === 'hook' ? 'hook' : name] = field.value;
+      }
       redrawText();
     })
   );
