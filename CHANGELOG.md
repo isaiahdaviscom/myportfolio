@@ -4,6 +4,22 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.6.0] - 2026-12-03
+
+### Fixed
+
+- Home page: Selected Work shows again (S&C Electric, IGA, Custom Fades). It had been empty since
+  the case-study fields changed; the "Available for new work" card is no longer shown (#102).
+
+### Added
+
+- Footer: a Cookie settings button that opens the cookie preferences from any page (#103).
+- Groundwork for the studio (hidden until launch): a three-step project builder for inquiries,
+  goal-based services page and service list from the pricing sheet without prices (#100, #101),
+  and an intake function that stays off until it is configured (#104).
+- Content editors can choose which case studies appear on the home page ("Show on home page")
+  (#102).
+
 ## [1.5.0] - 2026-12-02
 
 ### Added
