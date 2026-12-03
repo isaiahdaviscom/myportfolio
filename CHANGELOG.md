@@ -4,6 +4,14 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.6.1] - 2026-12-03
+
+### Changed
+
+- Development-only Social preview: the zoom and move sliders now move only the photo, while slide
+  text and design stay in place (#106); every slide's text is editable, including photo and
+  screenshot slides, and downloads include it (#107). No change for visitors.
+
 ## [1.6.0] - 2026-12-03
 
 ### Fixed
