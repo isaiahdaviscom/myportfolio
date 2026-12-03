@@ -1,0 +1,27 @@
+{{- /*
+  Client goals from data/site.yaml studio.goals, each with its services resolved
+  from data/services.json (synced from the pricing sheet, no prices).
+  Output: slice of dict id, label, summary, icon, services (service dicts with
+  "group"), tiered (first service with Basic / Standard / Premium, or nil).
+  The build fails if a goal names a service id that does not exist.
+*/ -}}
+{{- $cfg := partialCached "site-config.html" . -}}
+{{- $byId := dict -}}
+{{- range site.Data.services.groups -}}
+  {{- $g := . -}}
+  {{- range .services }}{{ $byId = merge $byId (dict .id (merge . (dict "group" $g.name))) }}{{ end -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- range $cfg.studio.goals -}}
+  {{- $goal := . -}}
+  {{- $services := slice -}}
+  {{- $tiered := false -}}
+  {{- range .services -}}
+    {{- $s := index $byId . -}}
+    {{- if not $s }}{{ errorf "data/site.yaml studio.goals %q: unknown service id %q (see data/services.json)" $goal.id . }}{{ end -}}
+    {{- $services = $services | append $s -}}
+    {{- if and (not $tiered) (eq (len $s.tiers) 3) }}{{ $tiered = $s }}{{ end -}}
+  {{- end -}}
+  {{- $out = $out | append (merge $goal (dict "services" $services "tiered" $tiered)) -}}
+{{- end -}}
+{{- return $out -}}

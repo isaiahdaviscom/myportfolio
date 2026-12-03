@@ -1,0 +1,29 @@
+{{- /*
+  Services page (/studio/services/): one card per client goal from data/site.yaml,
+  with the services it covers, a package comparison and a link that opens the
+  project builder with the goal chosen. No prices (decision P1).
+*/ -}}
+{{- $cfg := partialCached "site-config.html" . -}}
+<ul class="goal-grid" role="list">
+  {{- range partial "studio/goals.html" . }}
+  <li class="goal-tile" id="{{ .id }}">
+    <span class="goal-tile__icon" aria-hidden="true">{{ partial "icon.html" .icon }}</span>
+    <h2 class="goal-tile__title">{{ .label }}</h2>
+    <p class="goal-tile__summary">{{ .summary }}</p>
+    {{- if gt (len .services) 1 }}
+    <p class="goal-tile__includes">
+      {{- range $i, $s := .services }}{{ if $i }} · {{ end }}{{ $s.name }}{{ end -}}
+    </p>
+    {{- end }}
+    {{- with .tiered }}
+    <details class="goal-tile__compare">
+      <summary>Compare packages</summary>
+      <p class="goal-tile__shown">{{ .name }}</p>
+      {{ partial "studio/package-table.html" . }}
+    </details>
+    {{- end }}
+    <a class="goal-tile__start" href="{{ printf "%scontact/?goal=%s" $cfg.studio.path .id | relURL }}" data-cta="services-{{ .id }}">Start with this {{ partial "icon.html" "arrow-right" }}</a>
+  </li>
+  {{- end }}
+</ul>
+<p class="goal-grid__unsure">Not sure where to start? <a href="{{ printf "%scontact/?goal=strategy" $cfg.studio.path | relURL }}" data-cta="services-unsure">Book a strategy session</a> or <a href="{{ printf "%scontact/" $cfg.studio.path | relURL }}" data-cta="services-unsure-contact">tell me the problem</a>.</p>
