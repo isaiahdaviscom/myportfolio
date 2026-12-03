@@ -1,81 +1,162 @@
 {{- /*
-  Studio inquiry form (5B.5): Netlify form "studio-inquiry" with a honeypot.
-  Plain HTML POST with the browser's own validation, so it works without
-  JavaScript; Netlify stores it and emails a copy (decision S7). Nothing from
-  it goes to analytics.
+  Studio project builder (5B.5, redesigned): goals → project size → contact.
+  Netlify form "studio-inquiry". Without JavaScript every step shows on one page
+  and the form posts normally; assets/js/studio-builder.js turns it into steps
+  with a live summary. Field names are fixed at build time so Netlify detects
+  them: goal, service ("Group: Service"), size-<goal id>, name, email, company,
+  budget, timeline, message, consent. Nothing from it goes to analytics.
 */ -}}
 {{- $cfg := partialCached "site-config.html" . -}}
-<form class="studio-form" name="studio-inquiry" method="POST"
+{{- $goals := partial "studio/goals.html" . -}}
+{{- $data := dict -}}
+{{- range $goals -}}
+  {{- $services := dict -}}
+  {{- range .services }}{{ $services = merge $services (dict .id (dict "name" .name "tiers" .tiers "packages" .packages)) }}{{ end -}}
+  {{- $primary := "" }}{{ with .tiered }}{{ $primary = .id }}{{ end -}}
+  {{- $data = merge $data (dict .id (dict "label" .label "primary" $primary "services" $services)) -}}
+{{- end -}}
+<form class="studio-form builder" name="studio-inquiry" method="POST"
       action="{{ printf "%scontact/thanks/" $cfg.studio.path | relURL }}"
-      data-netlify="true" netlify-honeypot="bot-field">
+      data-netlify="true" netlify-honeypot="bot-field" data-builder>
   <input type="hidden" name="form-name" value="studio-inquiry">
   <p class="studio-form__trap" hidden>
     <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
   </p>
+  <script type="application/json" data-builder-data>{{ $data | jsonify | safeJS }}</script>
 
-  <p class="studio-form__note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+  <ol class="builder__progress" data-builder-progress hidden>
+    <li data-progress="1"><span class="builder__progress-label">Your goals</span></li>
+    <li data-progress="2"><span class="builder__progress-label">Project size</span></li>
+    <li data-progress="3"><span class="builder__progress-label">About you</span></li>
+  </ol>
 
-  <div class="studio-form__row">
-    <p class="form-group">
-      <label class="form-label" for="si-name">Name <span aria-hidden="true">*</span></label>
-      <input class="form-input" id="si-name" name="name" type="text" autocomplete="name" required>
-    </p>
-    <p class="form-group">
-      <label class="form-label" for="si-email">Email <span aria-hidden="true">*</span></label>
-      <input class="form-input" id="si-email" name="email" type="email" autocomplete="email" required>
-    </p>
+  <div class="builder__layout">
+    <div class="builder__main">
+
+      <fieldset class="builder__step" data-step="1">
+        <legend class="builder__title" tabindex="-1">What do you need help with?</legend>
+        <p class="builder__hint">Choose any that apply.</p>
+        <div class="builder__goals">
+          {{- range $goals }}
+          <label class="goal-card">
+            <input class="goal-card__input" type="checkbox" name="goal" value="{{ .label }}" data-goal="{{ .id }}">
+            <span class="goal-card__icon" aria-hidden="true">{{ partial "icon.html" .icon }}</span>
+            <span class="goal-card__label">{{ .label }}</span>
+            <span class="goal-card__summary">{{ .summary }}</span>
+          </label>
+          {{- end }}
+          <label class="goal-card">
+            <input class="goal-card__input" type="checkbox" name="goal" value="Not sure yet" data-goal="not-sure">
+            <span class="goal-card__icon" aria-hidden="true">{{ partial "icon.html" "help-circle" }}</span>
+            <span class="goal-card__label">Not sure yet</span>
+            <span class="goal-card__summary">Tell me the problem and we'll work out the rest.</span>
+          </label>
+        </div>
+        <p class="builder__error" data-builder-error role="alert"></p>
+      </fieldset>
+
+      <fieldset class="builder__step" data-step="2">
+        <legend class="builder__title" tabindex="-1">How big is the project?</legend>
+        <p class="builder__hint">A starting point only: we'll confirm the scope and a fixed price together.</p>
+        {{- range $goals }}
+        {{- $goal := . }}
+        <section class="builder__goal" data-goal-panel="{{ .id }}" aria-labelledby="goal-{{ .id }}">
+          <h3 class="builder__goal-title" id="goal-{{ .id }}">{{ .label }}</h3>
+          {{- if gt (len .services) 1 }}
+          <fieldset class="builder__services">
+            <legend class="builder__label">Which of these? <span class="builder__optional">Optional</span></legend>
+            <div class="builder__chips">
+              {{- range .services }}
+              <label class="chip-option"><input type="checkbox" name="service" value="{{ .group }}: {{ .name }}" data-service="{{ .id }}"><span>{{ .name }}</span></label>
+              {{- end }}
+            </div>
+          </fieldset>
+          {{- end }}
+          {{- with .tiered }}
+          <fieldset class="builder__tiers">
+            <legend class="builder__label">Size <span class="builder__shown-for" data-shown-for>{{ if gt (len $goal.services) 1 }}· shown for {{ .name }}{{ end }}</span></legend>
+            <div class="tier-cards">
+              {{- range .tiers }}
+              {{- $tier := . }}
+              <label class="tier-card">
+                <input class="tier-card__input" type="radio" name="size-{{ $goal.id }}" value="{{ $tier }}">
+                <span class="tier-card__name">{{ title $tier }}</span>
+                <ul class="tier-card__list" data-tier-list="{{ $tier }}">
+                  {{- range index $goal.tiered.packages $tier }}<li>{{ . }}</li>{{ end }}
+                </ul>
+              </label>
+              {{- end }}
+              <label class="tier-card tier-card--unsure">
+                <input class="tier-card__input" type="radio" name="size-{{ $goal.id }}" value="not sure">
+                <span class="tier-card__name">Not sure</span>
+                <span class="tier-card__note">Help me choose</span>
+              </label>
+            </div>
+          </fieldset>
+          {{- end }}
+        </section>
+        {{- end }}
+        <p class="builder__hint" data-builder-empty hidden>No size to choose for these. Continue to the last step.</p>
+      </fieldset>
+
+      <fieldset class="builder__step" data-step="3">
+        <legend class="builder__title" tabindex="-1">Where should I reply?</legend>
+        <div class="studio-form__row">
+          <p class="form-group">
+            <label class="builder__label" for="si-name">Your name</label>
+            <input class="form-input" id="si-name" name="name" type="text" autocomplete="name" required>
+          </p>
+          <p class="form-group">
+            <label class="builder__label" for="si-email">Email</label>
+            <input class="form-input" id="si-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+          </p>
+        </div>
+        <p class="form-group">
+          <label class="builder__label" for="si-company">Business or organization <span class="builder__optional">Optional</span></label>
+          <input class="form-input" id="si-company" name="company" type="text" autocomplete="organization">
+        </p>
+        <fieldset class="form-group">
+          <legend class="builder__label">Budget</legend>
+          <div class="builder__chips">
+            {{- range slice "Under $5,000" "$5,000 to $15,000" "$15,000 to $30,000" "Over $30,000" "Not sure yet" }}
+            <label class="chip-option"><input type="radio" name="budget" value="{{ . }}"><span>{{ . }}</span></label>
+            {{- end }}
+          </div>
+        </fieldset>
+        <fieldset class="form-group">
+          <legend class="builder__label">Timeline</legend>
+          <div class="builder__chips">
+            {{- range slice "Within a month" "1 to 3 months" "3 to 6 months" "Flexible" }}
+            <label class="chip-option"><input type="radio" name="timeline" value="{{ . }}"><span>{{ . }}</span></label>
+            {{- end }}
+          </div>
+        </fieldset>
+        <p class="form-group">
+          <label class="builder__label" for="si-message">Anything else? <span class="builder__optional">Optional</span></label>
+          <textarea class="form-textarea" id="si-message" name="message" rows="4" placeholder="What it's for, who it's for, and what a great result looks like"></textarea>
+        </p>
+        <p class="form-group">
+          <label class="studio-form__choice">
+            <input type="checkbox" name="consent" value="yes" required>
+            <span>I agree that my details are used to reply to this inquiry, as the <a href="{{ "privacy/" | relURL }}">privacy notice</a> describes.</span>
+          </label>
+        </p>
+        <button class="btn-primary builder__submit" type="submit">Send inquiry</button>
+      </fieldset>
+    </div>
+
+    <aside class="builder__aside" aria-label="Your project">
+      <div class="builder__summary" data-builder-summary hidden>
+        <h2 class="builder__aside-title">Your project</h2>
+        <ul class="builder__summary-list" data-summary-list role="list"></ul>
+        <p class="builder__summary-empty" data-summary-empty>Nothing chosen yet.</p>
+      </div>
+      <h2 class="builder__aside-title">What happens next</h2>
+      <ol class="builder__after">
+        <li>I reply by email.</li>
+        <li>We talk it through on a short call.</li>
+        <li>You get a written proposal with a fixed price.</li>
+      </ol>
+    </aside>
   </div>
-
-  <p class="form-group">
-    <label class="form-label" for="si-company">Business or organization</label>
-    <input class="form-input" id="si-company" name="company" type="text" autocomplete="organization">
-  </p>
-
-  <fieldset class="form-group studio-form__choices">
-    <legend class="form-label">What do you need? Choose any that apply.</legend>
-    {{- range $cfg.studio.pillars }}
-    <label class="studio-form__choice"><input type="checkbox" name="service" value="{{ .name }}"> {{ .name }}</label>
-    {{- end }}
-    <label class="studio-form__choice"><input type="checkbox" name="service" value="Not sure yet"> Not sure yet</label>
-  </fieldset>
-
-  <div class="studio-form__row">
-    <p class="form-group">
-      <label class="form-label" for="si-budget">Budget</label>
-      <select class="form-select" id="si-budget" name="budget">
-        <option value="">Prefer not to say</option>
-        <option>Under $5,000</option>
-        <option>$5,000 to $15,000</option>
-        <option>$15,000 to $30,000</option>
-        <option>Over $30,000</option>
-        <option>Not sure yet</option>
-      </select>
-    </p>
-    <p class="form-group">
-      <label class="form-label" for="si-timeline">Timeline</label>
-      <select class="form-select" id="si-timeline" name="timeline">
-        <option value="">No fixed date</option>
-        <option>Within a month</option>
-        <option>1 to 3 months</option>
-        <option>3 to 6 months</option>
-        <option>Later than 6 months</option>
-      </select>
-    </p>
-  </div>
-
-  <p class="form-group">
-    <label class="form-label" for="si-message">About the project <span aria-hidden="true">*</span></label>
-    <textarea class="form-textarea" id="si-message" name="message" rows="6" minlength="20" required
-              aria-describedby="si-message-hint"></textarea>
-    <span class="form-hint" id="si-message-hint">What it is, who it's for and what a good result looks like. At least 20 characters.</span>
-  </p>
-
-  <p class="form-group">
-    <label class="studio-form__choice">
-      <input type="checkbox" name="consent" value="yes" required>
-      <span>I agree that my details are used to reply to this inquiry, as the <a href="{{ "privacy/" | relURL }}">privacy notice</a> describes. <span aria-hidden="true">*</span></span>
-    </label>
-  </p>
-
-  <button class="btn-primary" type="submit">Send inquiry</button>
 </form>

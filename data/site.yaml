@@ -29,6 +29,98 @@ studio:
       id: 'growth-measurement'
       summary: 'Analytics, tag management, search and conversion work, so decisions rest on data.'
       services: ['GA4 and Tag Manager analytics', 'Marketing technology', 'SEO', 'Conversion']
+  # What clients come for, in their words (project builder and services page).
+  # Each goal lists service ids from data/services.json (generated from the pricing
+  # sheet); the build fails if an id is unknown. Edit the wording freely.
+  goals:
+    - id: 'brand'
+      label: 'A brand identity'
+      summary: 'Logo, colors, business cards and templates that look the same everywhere.'
+      icon: 'pen-tool'
+      services:
+        [
+          'graphic-design--branding-identity-package',
+          'graphic-design--logo-design',
+          'graphic-design--business-card-design',
+          'graphic-design--template-stationery-designs'
+        ]
+    - id: 'website'
+      label: 'A new website'
+      summary: 'Designed and built to be fast, accessible and easy for you to edit.'
+      icon: 'monitor'
+      services:
+        [
+          'web-design--basic-website',
+          'web-design--standard-website',
+          'web-design--premium-website',
+          'web-development--basic-functionality',
+          'web-development--custom-solutions'
+        ]
+    - id: 'store'
+      label: 'An online store'
+      summary: 'Payments, products and customer accounts.'
+      icon: 'shopping-cart'
+      services: ['web-development--e-commerce']
+    - id: 'graphics'
+      label: 'Marketing graphics'
+      summary: 'Flyers, brochures, social posts and product mockups.'
+      icon: 'image'
+      services:
+        [
+          'graphic-design--flyer-design',
+          'graphic-design--brochure-design',
+          'graphic-design--social-media-graphics-design',
+          'graphic-design--product-mockup-design'
+        ]
+    - id: 'photo-video'
+      label: 'Photo and video'
+      summary: 'Events, products and portraits.'
+      icon: 'camera'
+      services:
+        [
+          'photography--portrait-photos',
+          'photography--event-photos',
+          'photography--product-photos',
+          'videography--event-videos',
+          'videography--product-videos'
+        ]
+    - id: 'ux'
+      label: 'App or product design'
+      summary: 'Research, wireframes, prototypes and interface design.'
+      icon: 'smartphone'
+      services: ['ux-ui-design--ux-ui-design']
+    - id: 'growth'
+      label: 'Get found and measure results'
+      summary: 'Search, analytics and conversion work, so decisions rest on data.'
+      icon: 'trending-up'
+      services:
+        [
+          'analytics-and-measurement--seo',
+          'analytics-and-measurement--analytics-setup',
+          'analytics-and-measurement--conversion-optimization'
+        ]
+    - id: 'operations'
+      label: 'Organize documents and workflows'
+      summary: 'File structure, automation and training for your team.'
+      icon: 'folder'
+      services: ['organization--document-and-workflow-setup']
+    - id: 'strategy'
+      label: 'A strategy session'
+      summary: 'Plan the work before you build, with a written strategy.'
+      icon: 'lightbulb'
+      services: ['consultation--consultation']
+  # Pricing-matrix service groups → pillars (phase 6B, scripts/sync-services.js).
+  # 'all' = offered with every pillar (shown as its own "Strategy" choice).
+  service_groups:
+    'Graphic Design': 'brand-design'
+    'Photography': 'brand-design'
+    'Videography': 'brand-design'
+    'UX / UI Design': 'brand-design'
+    'Web Design': 'web-development'
+    'Web Development': 'web-development'
+    'Analytics & Measurement': 'growth-measurement'
+    'Organization': 'growth-measurement'
+    'Consultation': 'all'
 
 # Social preview tool (development only): share of planned Instagram grid posts
 # that should be studio posts, in percent. Instagram leads to /studio/ (MCMP v2 5B.10).

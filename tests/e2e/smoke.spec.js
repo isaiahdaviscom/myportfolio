@@ -40,6 +40,18 @@ async function dismissCookies(page) {
   if (await decline.isVisible().catch(() => false)) await decline.click();
 }
 
+test('home page shows three featured case studies, without availability wording', async ({
+  page
+}) => {
+  await page.goto('/');
+  const cards = page.locator('.home-work .home-work-card');
+  await expect(cards).toHaveCount(3);
+  await expect(page.locator('.home-work-card__img')).toHaveCount(3);
+  await expect(page.locator('.home-work-card--cta')).toHaveCount(0);
+  for (const href of await cards.evaluateAll(as => as.map(a => a.getAttribute('href'))))
+    expect(href).toMatch(/^\/portfolio\//);
+});
+
 test.describe('pages', () => {
   for (const { path, h1 } of PAGES) {
     test(`${path} loads cleanly`, async ({ page }) => {
@@ -247,6 +259,18 @@ test.describe('analytics', () => {
     const urls = await watchGtm(page);
     await page.locator('[data-cookie-banner] [data-consent-action="accept"]').click();
     await expect.poll(() => urls).toEqual([`${GTM}gtm.js?id=GTM-W3VQVDR`]);
+  });
+
+  test('the footer opens cookie settings; no privacy link while the notice is a draft', async ({
+    page
+  }) => {
+    await watchGtm(page);
+    await page.locator('[data-cookie-banner] [data-consent-action="reject"]').click();
+    const button = page.locator('.site-footer__legal[data-consent-action="open-settings"]');
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    await expect(page.locator('#cookie-panel')).toBeVisible();
+    await expect(page.locator('.site-footer a[href="/privacy/"]')).toHaveCount(0);
   });
 
   test('a choice can be changed later, more than once', async ({ page }) => {

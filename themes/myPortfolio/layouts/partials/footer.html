@@ -8,7 +8,8 @@
 {{/* ═══════════════  PRE-FOOTER CTA STRIP  ═══════════════ */}}
 {{- $avail := site.Data.settings.availability_mode | default "auto" -}}
 {{- $isAvailable := or (eq $avail "available") (and (eq $avail "auto") (gt (now.Hour) 8) (lt (now.Hour) 18) (gt (now.Weekday) 0) (lt (now.Weekday) 6)) -}}
-{{- if not (or .Params.plain_footer (eq .Type "about") (eq .Type "contact")) }}
+{{- /* studio pages carry their own call to action; availability wording waits on S4 */}}
+{{- if not (or .Params.plain_footer (eq .Type "about") (eq .Type "contact") (eq .Section "studio")) }}
 <div class="site-footer__cta">
   <div class="site-footer__cta-inner">
     <div>
@@ -137,6 +138,11 @@
         &copy; <span id="footer-year">{{ now.Year }}</span> Isaiah Davis
         &middot;
         {{- partial "version-badge.html" (dict "size" "xs" "href" "/badges/version.svg") }}
+        {{- /* the privacy notice is a draft until approved (5A.7): linked only where it is built */}}
+        {{- with site.GetPage "/privacy" }}
+        &middot; <a class="site-footer__legal" href="{{ .RelPermalink }}">Privacy</a>
+        {{- end }}
+        &middot; <button type="button" class="site-footer__legal" data-consent-action="open-settings" aria-haspopup="dialog" aria-controls="cookie-panel">Cookie settings</button>
       </p>
       <a href="#main-content" class="site-footer__back-to-top" aria-label="Back to top">
         Back to top

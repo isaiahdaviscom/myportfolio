@@ -3,6 +3,7 @@ title: "S&C Electric Company"
 description: "Frontend Developer on S&C's marketing web team: leading the design system and its governance, leading the consent management rollout, doing accessibility work aligned with WCAG AA, and building reporting that helps marketing benchmark its key pages and initiatives."
 date: 2021-06-01T00:00:00Z
 draft: false
+feature: true
 weight: 10
 engagement_type: "employment"
 # Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.

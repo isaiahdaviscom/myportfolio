@@ -3,6 +3,7 @@ title: "IGA"
 description: "Web Designer on IGA's marketing team: HubSpot templates and modules for marketing self-service, KPI reporting dashboards, Google Analytics and Tag Manager on retailer e-commerce sites, and a cloud migration I led."
 date: 2019-01-01T00:00:00Z
 draft: false
+feature: true
 weight: 20
 engagement_type: "employment"
 # Audiences (MCMP v2): one record, presented per audience. Employment work is never studio-visible.
