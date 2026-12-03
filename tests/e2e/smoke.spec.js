@@ -261,6 +261,18 @@ test.describe('analytics', () => {
     await expect.poll(() => urls).toEqual([`${GTM}gtm.js?id=GTM-W3VQVDR`]);
   });
 
+  test('the footer opens cookie settings; no privacy link while the notice is a draft', async ({
+    page
+  }) => {
+    await watchGtm(page);
+    await page.locator('[data-cookie-banner] [data-consent-action="reject"]').click();
+    const button = page.locator('.site-footer__legal[data-consent-action="open-settings"]');
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    await expect(page.locator('#cookie-panel')).toBeVisible();
+    await expect(page.locator('.site-footer a[href="/privacy/"]')).toHaveCount(0);
+  });
+
   test('a choice can be changed later, more than once', async ({ page }) => {
     await watchGtm(page);
     const settings = page.locator('.cookie-settings-fab');

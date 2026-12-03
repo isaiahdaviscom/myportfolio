@@ -324,6 +324,22 @@
     }
   }
 
+  /* Privacy and cookie settings: a link and a button that look alike */
+  .site-footer__legal {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .site-footer__legal:hover {
+    color: var(--color-text-invert, #fff);
+  }
+
   /* ── Layout wrappers ────────────────────────────────────────────────── */
 
   /* CTA inner container */
