@@ -52,7 +52,18 @@
   {{- range sort .pages "Params.start_date" "desc" }}
   {{- $when := partial "resume-dates.html" . }}
   <li class="print-cv__entry">
+    {{- /* the project's cover as the icon: the 214px copy when there is one, else the
+         cover itself; the first letter only when a project has no image */}}
+    {{- with .Params.featured_image }}
+    {{- $icon := . }}
+    {{- $small := replace . "/images/514/" "/images/214/" }}
+    {{- if and (ne $small .) (fileExists (printf "static%s" $small)) }}{{ $icon = $small }}{{ end }}
+    <div class="print-cv__entry-icon print-cv__entry-icon--image" aria-hidden="true">
+      <img src="{{ $icon }}" alt="" width="88" height="88" loading="lazy" decoding="async">
+    </div>
+    {{- else }}
     <div class="print-cv__entry-icon" aria-hidden="true">{{ substr .Title 0 1 }}</div>
+    {{- end }}
     <div class="print-cv__entry-body">
       <h3 class="print-cv__job-title">{{ .Params.role }}</h3>
       <p class="print-cv__company">

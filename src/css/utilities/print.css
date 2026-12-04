@@ -217,6 +217,19 @@
     color: #333;
   }
 
+  .print-cv__entry-icon--image {
+    overflow: hidden;
+    padding: 0;
+    background: #fff;
+  }
+
+  .print-cv__entry-icon--image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   .print-cv__entry-body > * {
     margin: 0;
   }

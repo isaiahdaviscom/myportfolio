@@ -150,6 +150,20 @@
     color: var(--color-accent);
   }
 
+  /* project cover instead of a letter: cropped square, no tint behind it */
+  .print-cv--screen .print-cv__entry-icon--image {
+    overflow: hidden;
+    border-color: var(--color-border);
+    background: var(--color-surface-subtle);
+  }
+
+  .print-cv__entry-icon--image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   .print-cv--screen .print-cv__entry-body > * {
     margin: 0;
   }
