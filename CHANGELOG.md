@@ -4,6 +4,13 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.6.2] - 2026-12-03
+
+### Changed
+
+- Résumé: each job and project shows its project image instead of a letter icon, on the page
+  and in the printed résumé (#109).
+
 ## [1.6.1] - 2026-12-03
 
 ### Changed
