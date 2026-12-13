@@ -77,3 +77,11 @@ Every number on this site needs a source and a method before it is published. Cl
 - **Tests run against the production build.** Playwright and Lighthouse check what visitors get, not a development server.
 - **Type checking without TypeScript source.** JSDoc and `checkJs` add type safety without changing the stack or the build.
 - **One markup for the résumé.** The printable résumé and the [résumé page](/resume/) render from the same template, so they can't drift apart.
+
+## More on GitHub
+
+Smaller personal projects from 2022, each public:
+
+- **React design system:** components documented in Storybook (MDX), with Chromatic visual-review CI that I set up ([source](https://github.com/isaiahdaviscom/design-system), [live Storybook](https://isaiahdaviscom.github.io/design-system/)).
+- **Google Apps Script automation in TypeScript,** deployed by a GitHub Actions pipeline ([source](https://github.com/isaiahdaviscom/Google-App-Script)).
+- **A spreadsheet UI in TypeScript** with an HTML canvas grid, built from my own mockup; unfinished ([source](https://github.com/isaiahdaviscom/Google-Sheets)).
