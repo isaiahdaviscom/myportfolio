@@ -4,6 +4,16 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.6.3] - 2026-12-13
+
+### Changed
+
+- Custom Fades case study: told as my 2023 Next.js/React build (v1) and the 2025 Preact + Vite
+  rebuild (v2), with what the first version taught me. Measured results are unchanged (#112).
+- Engineering: a "More on GitHub" list of smaller personal projects: a React design system in
+  Storybook, Apps Script automation in TypeScript and a TypeScript canvas spreadsheet (#112).
+- About: skills now list React / Next.js and TypeScript (tsc + JSDoc) (#112).
+
 ## [1.6.2] - 2026-12-03
 
 ### Changed
