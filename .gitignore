@@ -77,3 +77,6 @@ test-results/
 # Lighthouse CI reports (CI artifact)
 lighthouse-reports/
 .lighthouseci/
+
+# Machine-local Prettier ignores for private paths (see .prettierignore)
+.prettierignore.local
