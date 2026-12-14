@@ -52,6 +52,9 @@ devtools.json
 # Generated CSS/JS analysis reports
 css-cleanup-dryrun-report.json
 used-classes.json
+unused-classes.json
+unused-css-report.md
+css-cleanup-suggestions.json
 
 # Storybook static build output (generated — do not commit)
 storybook-static/
@@ -59,6 +62,8 @@ storybook-static/
 scripts/
 # Local Netlify folder
 .netlify
+# Written by `netlify dev` for edge functions (this site has none)
+deno.lock
 
 # Development-only feedback widget build output (scripts/build-pipeline.js)
 static/js/feedback/
