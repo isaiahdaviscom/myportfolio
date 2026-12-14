@@ -3,6 +3,15 @@ node_modules/
 public/
 storybook-static/
 .chrome-debug-profile/
+# Local-only paths that are never committed (CI never sees them).
+# Put any other machine-local paths in .prettierignore.local (gitignored);
+# npm run format / format:check read it too.
+.claude/
+private/
+content/for/
+# Generated bundles (gitignored; rebuilt by scripts/build-pipeline.js)
+static/js/feedback/
+static/js/social/
 .git/
 .github/
 *.min.js
