@@ -1,6 +1,6 @@
 ---
 title: "Custom Fades"
-description: "Rebuilt a barbershop's website in Preact and Vite with a Git-based CMS, then took it from a mobile Lighthouse performance score of 51 to 87 while cutting page weight by 76%."
+description: "I built a barbershop's first website in Next.js and React in 2023, measured it two years later, and rebuilt it in Preact and Vite with a Git-based CMS: mobile Lighthouse performance went from 51 to 87 and page weight fell by 76%."
 date: 2025-11-28T00:00:00Z
 draft: false
 feature: true
@@ -11,7 +11,8 @@ audiences: [employer, client, technical]
 visibility: { professional: true, studio: true }
 permissions: { publish: true, logo: false, metrics: true }
 role: "UX Developer"
-start_date: "2025-11"
+start_date: "2023-11"
+end_date: "2025-11"
 year: "2025"
 client: "Custom Fades"
 project_url: "https://customfades.com"
@@ -25,6 +26,7 @@ tags:
   - JavaScript
   - Netlify
 technologies:
+  - Next.js and React (2023 build)
   - Preact
   - Vite
   - CSS Modules
@@ -51,8 +53,8 @@ component_system:
 spotlight_cards:
   - icon: "search"
     title: "Situation"
-    headline: "A live site that was slow on phones"
-    copy: "The previous Next.js build scored 51 for mobile performance, with about five seconds of main-thread blocking and a 2.9 MB page."
+    headline: "My first build was slow on phones"
+    copy: "My 2023 Next.js build scored 51 for mobile performance, with about five seconds of main-thread blocking and a 2.9 MB page."
     href: "#cs-problem-heading"
     label: "See the problem"
   - icon: "layers"
@@ -69,7 +71,7 @@ spotlight_cards:
     label: "See the results"
 
 # Lighthouse 12.8.2 lab data, 2026-11-27, median of three mobile runs (simulated throttling).
-# "Before" = the previous live site; "after" = the rebuild's production build served locally.
+# "Before" = my 2023 Next.js build, still the live site; "after" = the rebuild's production build served locally.
 # Reports: robertswebsite/docs/lighthouse/2026-11-27/.
 metrics:
   - value: "51 → 87"
@@ -98,18 +100,18 @@ story_image_alt: "The rebuilt Custom Fades site on three phone screens: hero, se
 
 full_bleed_sections:
   - image: "/images/customfades/previous-site.webp"
-    alt: "The previous Custom Fades home page: an arched Custom Fades wordmark over a dark clipper photo"
+    alt: "My 2023 Custom Fades home page: an arched Custom Fades wordmark over a dark clipper photo"
     eyebrow: "Before"
-    headline: "The previous live site"
-    copy: "A Next.js build: mobile performance 51, about five seconds of blocking JavaScript and React hydration errors in the console."
+    headline: "Version 1: my 2023 Next.js build"
+    copy: "Still the live site: mobile performance 51, about five seconds of blocking JavaScript and React hydration errors in the console."
   - image: "/images/customfades/rebuild-hero.webp"
     alt: "The rebuilt Custom Fades hero: CUSTOM FADES in a serif display face over a clipper photo, with a gold call-to-action button"
     eyebrow: "After"
-    headline: "The rebuild"
+    headline: "Version 2: the 2025 rebuild"
     copy: "Preact and Vite with content from a Git-based CMS: mobile performance 87 and 100 for accessibility, best practices and SEO in the same lab test."
 
 process_image: "/images/customfades/lighthouse-previous-desktop.webp"
-process_image_alt: "Lighthouse report for the previous live site on desktop: performance 75, accessibility 95, best practices 96, SEO 100"
+process_image_alt: "Lighthouse report for my 2023 build, the live site, on desktop: performance 75, accessibility 95, best practices 96, SEO 100"
 
 artifact_image: "/images/customfades/lighthouse-final-desktop.webp"
 artifact_image_alt: "Lighthouse report for the rebuilt site on desktop: performance 97, accessibility 100, best practices 100, SEO 100"
@@ -126,22 +128,26 @@ gallery:
     caption: "The Wall of Fades: ten CMS-managed photos converted to WebP, about 75% lighter with no visible loss."
 
 timeline:
-  - phase: "Rebuild"
-    desc: "Replaced the previous Next.js site with a Preact SPA built by Vite: preact-router pages, CSS Modules and a legacy bundle for older browsers."
+  - phase: "First build (2023)"
+    desc: "Built the shop's first site in Next.js and React, starting from Netlify's Next.js starter: the shop's pages, an embedded booking form and analytics tagging."
+  - phase: "Rebuild (2025)"
+    desc: "Replaced my Next.js site with a Preact SPA built by Vite: preact-router pages, CSS Modules and a legacy bundle for older browsers."
   - phase: "Content model"
     desc: "Moved services, prices, the gallery, blog posts, forms and site settings into Decap CMS collections stored as Markdown and JSON in the repository."
   - phase: "Production prep"
     desc: "Audited the build for deployment: browser-safe content loading, removed debug logging, security headers and an SPA fallback in netlify.toml."
   - phase: "Measure"
-    desc: "Ran Lighthouse against the live site and the new production build (three mobile runs each, plus desktop) to find what actually cost time and points."
+    desc: "Ran Lighthouse against my live 2023 build and the new production build (three mobile runs each, plus desktop) to find what actually cost time and points."
   - phase: "Optimise"
     desc: "Converted photos and the profile to WebP, replaced the traced logo SVG, preloaded the hero, loaded fonts without blocking, fixed contrast and heading order, and replaced template metadata."
   - phase: "Verify"
     desc: "Re-ran the same Lighthouse set, checked the home, contact and blog pages, and committed the reports with their method next to the code."
 
 lessons:
+  - insight: "Choose the stack for the site, not out of habit"
+    detail: "My first version used a full React framework for what is mostly a brochure site. Preact keeps the same component model with far less JavaScript to download and run, which is where most of the blocking time went."
   - insight: "Measure the live site before rewriting it"
-    detail: "The first audit showed the biggest costs were images and blocking JavaScript, not the layout, which set the priorities for everything after."
+    detail: "Auditing my own first build showed the biggest costs were images and blocking JavaScript, not the layout, which set the priorities for everything after."
   - insight: "Template leftovers are a real SEO bug"
     detail: "The new build still shipped a starter's title, description, manifest and social tags; search engines and link previews would have described the wrong business."
   - insight: "Fix contrast with tokens, not one-off colours"
@@ -150,13 +156,14 @@ lessons:
 
 ## Introduction
 
-Custom Fades is a barbershop that takes bookings online. My practice, Isaiah Davis Designs, built the
-shop's site. This case study covers the 2025 rebuild of that site and a measured
-performance and accessibility pass on it.
+Custom Fades is a barbershop that takes bookings online. Through my practice, Isaiah Davis Designs, I
+built the shop's first site in Next.js and React in 2023. In 2025 I measured that build, found it was
+slow on phones, and rebuilt it in Preact and Vite. This case study covers both versions: what the first
+one taught me, and the measured performance and accessibility pass on the second.
 
 ## The Challenge
 
-The live site, a Next.js build, worked but was slow on phones. In a Lighthouse lab test it scored
+My 2023 site, still the live one, worked but was slow on phones. In a Lighthouse lab test it scored
 **51 for mobile performance**, with roughly **five seconds of main-thread blocking** and a **2.9 MB**
 home page. Its console also logged React hydration errors.
 
@@ -166,10 +173,18 @@ existing Google Calendar appointment page.
 
 ## My Role
 
-As the developer at Isaiah Davis Designs I handled the whole build: architecture, the CMS content model,
-components and styling, the Netlify configuration, and the Lighthouse audit and optimisation work.
+I built both versions as the developer at Isaiah Davis Designs. For the rebuild I handled architecture,
+the CMS content model, components and styling, the Netlify configuration, and the Lighthouse audit and
+optimisation work.
 
-## What I Built
+## Version 1: Next.js (2023)
+
+I started from Netlify's Next.js starter and built the shop's pages in React, with an embedded booking
+form and analytics tagging. It did the job, and it is still the live site. Two years later, measuring it
+showed what it cost on a phone: a framework's worth of JavaScript to download and hydrate for a site that
+is mostly static content, and hydration errors where the server and browser renders didn't match.
+
+## Version 2: What I Built (2025)
 
 - A **Preact** single-page app built with **Vite**: routing with preact-router, styling with CSS Modules,
   code splitting, and a legacy bundle for older browsers
@@ -181,7 +196,7 @@ components and styling, the Netlify configuration, and the Lighthouse audit and 
 
 ## Measuring and Optimising
 
-I ran Lighthouse 12.8.2 three times on mobile and once on desktop, first against the live site and then
+I ran Lighthouse 12.8.2 three times on mobile and once on desktop, first against my live 2023 build and then
 against the rebuild's production build, and worked through what the reports showed:
 
 - **Images:** gallery photos and the profile image now ship as WebP (gallery 1.68 MB → 418 KB, profile
@@ -201,7 +216,7 @@ against the rebuild's production build, and worked through what the reports show
 
 Lighthouse 12.8.2, lab data, median of three mobile runs:
 
-| | Previous live site | Rebuild |
+| | 2023 build (live) | 2025 rebuild |
 | --- | --- | --- |
 | Performance (mobile) | 51 | 87 |
 | Performance (desktop) | 75 | 97 |
@@ -215,10 +230,10 @@ The contact and blog pages also score 100 for accessibility.
 
 ## Limitations
 
-- **The rebuild is not deployed yet.** customfades.com still serves the previous build, so the "after"
+- **The rebuild is not deployed yet.** customfades.com still serves my 2023 build, so the "after"
   column comes from the production build served locally with `vite preview`, which does not compress
   files. Netlify does, so deployed transfer sizes should be the same or smaller.
 - These are **lab measurements**, not field data from real visitors. Field Core Web Vitals will only be
   available once the rebuild is live and has traffic.
-- The before and after columns are **two different codebases**, the previous site and the rebuild, not the
+- The before and after columns are **two different codebases**, my 2023 build and the rebuild, not the
   same code before and after a change.

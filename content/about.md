@@ -9,6 +9,8 @@ tagline: "Frontend Developer · Chicago, IL"
 skills:
   frontend:
     - JavaScript (ES2025)
+    - React / Next.js
+    - TypeScript (tsc + JSDoc)
     - HTML5 / Semantic markup
     - CSS3 / Custom Properties
     - Tailwind CSS
