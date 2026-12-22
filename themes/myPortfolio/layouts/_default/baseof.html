@@ -20,12 +20,15 @@
   {{- /* SEO and Robot Control */ -}}
   {{- /* Per-page `robots` front-matter overrides environment default.
        e.g.  robots: "noindex"  in a page's front matter prevents indexing
-       even when HUGO_ENV=production (used for transient pages like /contact/success/). */ -}}
+       even when HUGO_ENV=production (used for transient pages like /contact/success/).
+       The 404 page has no front matter: it gets "noindex, follow" (out of search results, links
+       still followed) and no canonical URL, since it is served at whatever URL was requested. */ -}}
   {{- $envDefault := cond (eq hugo.Environment "production") "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" "noindex, nofollow, noarchive, nosnippet, noimageindex" -}}
   {{- $private := eq .Params.private true -}}
-  {{- $robotsContent := cond $private "noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate" (.Params.robots | default $envDefault) -}}
+  {{- $is404 := eq .Kind "404" -}}
+  {{- $robotsContent := cond $private "noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate" (.Params.robots | default (cond $is404 "noindex, follow" $envDefault)) -}}
   <meta name="robots" content="{{ $robotsContent }}">
-  {{- if and (eq hugo.Environment "production") (not .Params.robots) (not $private) }}
+  {{- if and (eq hugo.Environment "production") (not .Params.robots) (not $private) (not $is404) }}
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="bingbot" content="index, follow">
   {{- else }}
@@ -70,9 +73,9 @@
   <meta name="twitter:description" content="{{ $seoDesc }}">
   <meta name="twitter:image" content="{{ $ogImage }}">
 
-  <link rel="canonical" href="{{ .Permalink }}">
+  {{ if not $is404 }}<link rel="canonical" href="{{ .Permalink }}">
   <link rel="alternate" hreflang="en-us" href="{{ .Permalink }}">
-  <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}
   <link rel="author" href="{{ "about/" | absURL }}">
   <link rel="alternate" type="text/plain" title="LLM-readable site summary" href="{{ "llms.txt" | absURL }}">
   {{- if and (eq hugo.Environment "production") (not (eq .Kind "term")) (not (eq .Kind "taxonomy")) }}

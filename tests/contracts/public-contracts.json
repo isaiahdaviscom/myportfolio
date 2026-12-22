@@ -284,8 +284,8 @@
   ],
   "pages": {
     "/404.html": {
-      "canonical": "/404.html",
-      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "canonical": null,
+      "robots": "noindex, follow",
       "jsonLd": [
         "BreadcrumbList",
         "ImageObject",
