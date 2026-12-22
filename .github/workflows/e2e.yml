@@ -8,6 +8,8 @@ on:
     branches: [master, develop]
   pull_request:
     branches: [master, develop]
+    # `labeled` lets the update-visual label re-render screenshot baselines.
+    types: [opened, synchronize, reopened, labeled]
 
 permissions:
   contents: read
@@ -55,8 +57,23 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
 
-      - name: Run smoke tests
+      - name: Run smoke and visual tests
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'update-visual') }}
         run: npm run test:e2e
+
+      # With the update-visual label: re-render every screenshot baseline on Linux and upload
+      # them. Download the artifact, commit tests/e2e/visual.spec.js-snapshots/, remove the label.
+      - name: Re-render visual baselines (update-visual label)
+        if: ${{ contains(github.event.pull_request.labels.*.name, 'update-visual') }}
+        run: npx playwright test tests/e2e/visual.spec.js --project=desktop --update-snapshots=all
+
+      - name: Upload visual baselines
+        if: ${{ contains(github.event.pull_request.labels.*.name, 'update-visual') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: tests/e2e/visual.spec.js-snapshots/
+          retention-days: 7
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
