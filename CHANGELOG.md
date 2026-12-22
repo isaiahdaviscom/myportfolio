@@ -4,6 +4,23 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.6.4] - 2026-12-22
+
+### Changed
+
+- The "Page not found" page asks search engines not to list it, and no longer names itself as
+  the canonical page (#119).
+- The footer banner and the Links page status no longer depend on the time the site was built:
+  they show "Heads down on projects" unless availability is switched on in the CMS (#123).
+- Site scripts (cookie consent, menu, header) load as one cached file instead of being repeated
+  in every page (#122). No visible change.
+
+### Internal
+
+- New checks on every pull request: design-token lint, public contract snapshot, build-output
+  diff and screenshot comparison (#118); Markdown lint (#120).
+- Removed 15 unused npm scripts (#121) and a duplicate breadcrumb template (#117).
+
 ## [1.6.3] - 2026-12-13
 
 ### Changed

@@ -29,6 +29,12 @@ jobs:
     
     - name: Lint CSS with Stylelint
       run: npx stylelint "src/**/*.css" "themes/**/*.css"
+
+    - name: Design-token lint (no new raw colours)
+      run: npm run lint:tokens
+
+    - name: Lint Markdown
+      run: npm run lint:md
     
     - name: Lint JavaScript with ESLint
       run: npx eslint "themes/**/assets/js/**/*.js" "static/js/**/*.js"

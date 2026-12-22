@@ -10,7 +10,16 @@ module.exports = [
       'node_modules/**',
       'public/**',
       '.chrome-debug-profile/**',
-      'themes/myPortfolio/exampleSite/**'
+      'themes/myPortfolio/exampleSite/**',
+      // Local-only paths that are never committed (CI never sees them)
+      '.claude/**',
+      'private/**',
+      'content/for/**',
+      'storybook-static/**',
+      // Generated bundles (gitignored; rebuilt by scripts/build-pipeline.js)
+      'static/js/main.js',
+      'static/js/feedback/**',
+      'static/js/social/**'
     ]
   },
   // Base JS config

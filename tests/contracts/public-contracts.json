@@ -1,0 +1,1162 @@
+{
+  "routes": [
+    "/404.html",
+    "/_redirects",
+    "/about/index.html",
+    "/categories/branding/index.html",
+    "/categories/branding/index.xml",
+    "/categories/design/index.html",
+    "/categories/design/index.xml",
+    "/categories/editorial/index.html",
+    "/categories/editorial/index.xml",
+    "/categories/engineering/index.html",
+    "/categories/engineering/index.xml",
+    "/categories/index.html",
+    "/categories/index.xml",
+    "/categories/ux/index.html",
+    "/categories/ux/index.xml",
+    "/categories/web-design/index.html",
+    "/categories/web-design/index.xml",
+    "/contact/index.html",
+    "/contact/success/index.html",
+    "/engineering/index.html",
+    "/fonts/README.txt",
+    "/index.html",
+    "/index.json",
+    "/index.xml",
+    "/links/index.html",
+    "/llms-full.txt",
+    "/llms.txt",
+    "/portfolio/customfades/index.html",
+    "/portfolio/empire/index.html",
+    "/portfolio/iga/index.html",
+    "/portfolio/index.html",
+    "/portfolio/index.xml",
+    "/portfolio/isaiahdavisdesigns/index.html",
+    "/portfolio/loveislikeacandle/index.html",
+    "/portfolio/macncheesebar/index.html",
+    "/portfolio/premier/index.html",
+    "/portfolio/sandc/index.html",
+    "/portfolio/spark/index.html",
+    "/portfolio/toms/index.html",
+    "/posts/accessibility-is-a-design-constraint/index.html",
+    "/posts/building-a-design-system-from-scratch-with-storybook/index.html",
+    "/posts/design-system-figma-tokens-single-source-of-truth/index.html",
+    "/posts/design-system-vscode-developer-workflow/index.html",
+    "/posts/index.html",
+    "/posts/index.xml",
+    "/posts/what-building-a-hugo-portfolio-taught-me/index.html",
+    "/posts/why-i-reach-for-vanilla-js-first/index.html",
+    "/resume/index.html",
+    "/robots-dev.txt",
+    "/robots-prod.txt",
+    "/robots.txt",
+    "/series/design-system-series/index.html",
+    "/series/design-system-series/index.xml",
+    "/series/index.html",
+    "/series/index.xml",
+    "/sitemap.xml",
+    "/tags/accessibility/index.html",
+    "/tags/accessibility/index.xml",
+    "/tags/analytics/index.html",
+    "/tags/analytics/index.xml",
+    "/tags/architecture/index.html",
+    "/tags/architecture/index.xml",
+    "/tags/branding/index.html",
+    "/tags/branding/index.xml",
+    "/tags/component-library/index.html",
+    "/tags/component-library/index.xml",
+    "/tags/css/index.html",
+    "/tags/css/index.xml",
+    "/tags/design-systems/index.html",
+    "/tags/design-systems/index.xml",
+    "/tags/design-tokens/index.html",
+    "/tags/design-tokens/index.xml",
+    "/tags/developer-experience/index.html",
+    "/tags/developer-experience/index.xml",
+    "/tags/editorial-design/index.html",
+    "/tags/editorial-design/index.xml",
+    "/tags/figma/index.html",
+    "/tags/figma/index.xml",
+    "/tags/frontend/index.html",
+    "/tags/frontend/index.xml",
+    "/tags/html/index.html",
+    "/tags/html/index.xml",
+    "/tags/hubspot/index.html",
+    "/tags/hubspot/index.xml",
+    "/tags/hugo/index.html",
+    "/tags/hugo/index.xml",
+    "/tags/index.html",
+    "/tags/index.xml",
+    "/tags/javascript/index.html",
+    "/tags/javascript/index.xml",
+    "/tags/marketing-technology/index.html",
+    "/tags/marketing-technology/index.xml",
+    "/tags/netlify/index.html",
+    "/tags/netlify/index.xml",
+    "/tags/opinion/index.html",
+    "/tags/opinion/index.xml",
+    "/tags/performance/index.html",
+    "/tags/performance/index.xml",
+    "/tags/static-sites/index.html",
+    "/tags/static-sites/index.xml",
+    "/tags/storybook/index.html",
+    "/tags/storybook/index.xml",
+    "/tags/tooling/index.html",
+    "/tags/tooling/index.xml",
+    "/tags/typography/index.html",
+    "/tags/typography/index.xml",
+    "/tags/ui-design/index.html",
+    "/tags/ui-design/index.xml",
+    "/tags/ux/index.html",
+    "/tags/ux/index.xml",
+    "/tags/vscode/index.html",
+    "/tags/vscode/index.xml",
+    "/tags/wcag/index.html",
+    "/tags/wcag/index.xml"
+  ],
+  "redirects": [
+    "/001 /portfolio/sandc/?utm_source=shortlink&utm_campaign=idd-001 302",
+    "/002 /portfolio/iga/?utm_source=shortlink&utm_campaign=idd-002 302",
+    "/003 /portfolio/premier/?utm_source=shortlink&utm_campaign=idd-003 302",
+    "/004 /portfolio/isaiahdavisdesigns/?utm_source=shortlink&utm_campaign=idd-004 302",
+    "/005 /portfolio/customfades/?utm_source=shortlink&utm_campaign=idd-005 302",
+    "/006 /portfolio/loveislikeacandle/?utm_source=shortlink&utm_campaign=idd-006 302",
+    "/007 /portfolio/macncheesebar/?utm_source=shortlink&utm_campaign=idd-007 302",
+    "/008 /series/design-system-series/?utm_source=shortlink&utm_campaign=idd-008 302",
+    "/009 /portfolio/toms/?utm_source=shortlink&utm_campaign=idd-009 302",
+    "/010 /portfolio/empire/?utm_source=shortlink&utm_campaign=idd-010 302",
+    "/011 /portfolio/spark/?utm_source=shortlink&utm_campaign=idd-011 302"
+  ],
+  "sitemap": [
+    "/",
+    "/about/",
+    "/categories/",
+    "/categories/branding/",
+    "/categories/design/",
+    "/categories/editorial/",
+    "/categories/engineering/",
+    "/categories/ux/",
+    "/categories/web-design/",
+    "/contact/",
+    "/engineering/",
+    "/links/",
+    "/portfolio/",
+    "/portfolio/customfades/",
+    "/portfolio/empire/",
+    "/portfolio/iga/",
+    "/portfolio/isaiahdavisdesigns/",
+    "/portfolio/loveislikeacandle/",
+    "/portfolio/macncheesebar/",
+    "/portfolio/premier/",
+    "/portfolio/sandc/",
+    "/portfolio/spark/",
+    "/portfolio/toms/",
+    "/posts/",
+    "/posts/accessibility-is-a-design-constraint/",
+    "/posts/building-a-design-system-from-scratch-with-storybook/",
+    "/posts/design-system-figma-tokens-single-source-of-truth/",
+    "/posts/design-system-vscode-developer-workflow/",
+    "/posts/what-building-a-hugo-portfolio-taught-me/",
+    "/posts/why-i-reach-for-vanilla-js-first/",
+    "/resume/",
+    "/series/",
+    "/series/design-system-series/",
+    "/tags/",
+    "/tags/accessibility/",
+    "/tags/analytics/",
+    "/tags/architecture/",
+    "/tags/branding/",
+    "/tags/component-library/",
+    "/tags/css/",
+    "/tags/design-systems/",
+    "/tags/design-tokens/",
+    "/tags/developer-experience/",
+    "/tags/editorial-design/",
+    "/tags/figma/",
+    "/tags/frontend/",
+    "/tags/html/",
+    "/tags/hubspot/",
+    "/tags/hugo/",
+    "/tags/javascript/",
+    "/tags/marketing-technology/",
+    "/tags/netlify/",
+    "/tags/opinion/",
+    "/tags/performance/",
+    "/tags/static-sites/",
+    "/tags/storybook/",
+    "/tags/tooling/",
+    "/tags/typography/",
+    "/tags/ui-design/",
+    "/tags/ux/",
+    "/tags/vscode/",
+    "/tags/wcag/"
+  ],
+  "robots": [
+    "# robots.txt — production",
+    "# Policy: be discoverable by search engines AND by AI answer/search assistants",
+    "# (so the site can be cited), while opting out of bulk model-training crawlers.",
+    "",
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /admin/",
+    "Disallow: /.netlify/",
+    "Disallow: /api/",
+    "Disallow: /_draft/",
+    "Disallow: /contact/success/",
+    "",
+    "# ── AI search / answer-engine retrieval agents: ALLOWED (citations, GEO/AIO) ──",
+    "User-agent: OAI-SearchBot",
+    "Allow: /",
+    "",
+    "User-agent: ChatGPT-User",
+    "Allow: /",
+    "",
+    "User-agent: Claude-SearchBot",
+    "Allow: /",
+    "",
+    "User-agent: Claude-User",
+    "Allow: /",
+    "",
+    "User-agent: PerplexityBot",
+    "Allow: /",
+    "",
+    "User-agent: Perplexity-User",
+    "Allow: /",
+    "",
+    "User-agent: DuckAssistBot",
+    "Allow: /",
+    "",
+    "User-agent: Applebot",
+    "Allow: /",
+    "",
+    "User-agent: Amazonbot",
+    "Allow: /",
+    "",
+    "# ── Model-training-only crawlers: BLOCKED ─────────────────────────────────────",
+    "# To let these use the site for training as well, delete the matching block.",
+    "User-agent: GPTBot",
+    "Disallow: /",
+    "",
+    "User-agent: ClaudeBot",
+    "Disallow: /",
+    "",
+    "User-agent: anthropic-ai",
+    "Disallow: /",
+    "",
+    "User-agent: Google-Extended",
+    "Disallow: /",
+    "",
+    "User-agent: Applebot-Extended",
+    "Disallow: /",
+    "",
+    "User-agent: CCBot",
+    "Disallow: /",
+    "",
+    "User-agent: Bytespider",
+    "Disallow: /",
+    "",
+    "User-agent: cohere-ai",
+    "Disallow: /",
+    "",
+    "User-agent: Meta-ExternalAgent",
+    "Disallow: /",
+    "",
+    "User-agent: FacebookBot",
+    "Disallow: /",
+    "",
+    "User-agent: Diffbot",
+    "Disallow: /",
+    "",
+    "User-agent: ImagesiftBot",
+    "Disallow: /",
+    "",
+    "User-agent: Omgilibot",
+    "Disallow: /",
+    "",
+    "User-agent: PetalBot",
+    "Disallow: /",
+    "",
+    "# Sitemap and LLM-readable summaries",
+    "Sitemap: https://isaiahdavis.com/sitemap.xml",
+    "# llms.txt: https://isaiahdavis.com/llms.txt",
+    "# llms-full.txt: https://isaiahdavis.com/llms-full.txt"
+  ],
+  "pages": {
+    "/404.html": {
+      "canonical": null,
+      "robots": "noindex, follow",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/about/": {
+      "canonical": "/about/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "AdministrativeArea",
+        "BreadcrumbList",
+        "City",
+        "Country",
+        "GeoCoordinates",
+        "ImageObject",
+        "ListItem",
+        "LocalBusiness",
+        "Organization",
+        "Person",
+        "PostalAddress",
+        "ProfessionalService",
+        "ProfilePage",
+        "WebSite"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/admin/": {
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "jsonLd": [],
+      "events": [],
+      "consentUi": false
+    },
+    "/categories/branding/": {
+      "canonical": "/categories/branding/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/categories/design/": {
+      "canonical": "/categories/design/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/categories/editorial/": {
+      "canonical": "/categories/editorial/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/categories/engineering/": {
+      "canonical": "/categories/engineering/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/categories/": {
+      "canonical": "/categories/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/categories/ux/": {
+      "canonical": "/categories/ux/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/categories/web-design/": {
+      "canonical": "/categories/web-design/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/contact/": {
+      "canonical": "/contact/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "AdministrativeArea",
+        "BreadcrumbList",
+        "City",
+        "ContactPage",
+        "Country",
+        "GeoCoordinates",
+        "ImageObject",
+        "ListItem",
+        "LocalBusiness",
+        "Organization",
+        "Person",
+        "PostalAddress",
+        "ProfessionalService",
+        "WebSite"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/contact/success/": {
+      "canonical": "/contact/success/",
+      "robots": "noindex",
+      "jsonLd": [
+        "AdministrativeArea",
+        "BreadcrumbList",
+        "City",
+        "ContactPage",
+        "Country",
+        "GeoCoordinates",
+        "ImageObject",
+        "ListItem",
+        "LocalBusiness",
+        "Organization",
+        "Person",
+        "PostalAddress",
+        "ProfessionalService",
+        "WebSite"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/engineering/": {
+      "canonical": "/engineering/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/": {
+      "canonical": "/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "AdministrativeArea",
+        "City",
+        "Country",
+        "GeoCoordinates",
+        "ImageObject",
+        "LocalBusiness",
+        "Organization",
+        "Person",
+        "PostalAddress",
+        "ProfessionalService",
+        "WebPage",
+        "WebSite"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/links/": {
+      "canonical": "/links/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/portfolio/customfades/": {
+      "canonical": "/portfolio/customfades/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/portfolio/empire/": {
+      "canonical": "/portfolio/empire/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/portfolio/iga/": {
+      "canonical": "/portfolio/iga/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/portfolio/": {
+      "canonical": "/portfolio/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ItemList",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/portfolio/isaiahdavisdesigns/": {
+      "canonical": "/portfolio/isaiahdavisdesigns/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/portfolio/loveislikeacandle/": {
+      "canonical": "/portfolio/loveislikeacandle/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/portfolio/macncheesebar/": {
+      "canonical": "/portfolio/macncheesebar/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/portfolio/premier/": {
+      "canonical": "/portfolio/premier/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/portfolio/sandc/": {
+      "canonical": "/portfolio/sandc/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "Organization",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/portfolio/spark/": {
+      "canonical": "/portfolio/spark/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/portfolio/toms/": {
+      "canonical": "/portfolio/toms/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CreativeWork",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [
+        "case_study_view"
+      ],
+      "consentUi": true
+    },
+    "/posts/accessibility-is-a-design-constraint/": {
+      "canonical": "/posts/accessibility-is-a-design-constraint/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/posts/building-a-design-system-from-scratch-with-storybook/": {
+      "canonical": "/posts/building-a-design-system-from-scratch-with-storybook/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/posts/design-system-figma-tokens-single-source-of-truth/": {
+      "canonical": "/posts/design-system-figma-tokens-single-source-of-truth/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/posts/design-system-vscode-developer-workflow/": {
+      "canonical": "/posts/design-system-vscode-developer-workflow/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/posts/": {
+      "canonical": "/posts/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/posts/what-building-a-hugo-portfolio-taught-me/": {
+      "canonical": "/posts/what-building-a-hugo-portfolio-taught-me/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/posts/why-i-reach-for-vanilla-js-first/": {
+      "canonical": "/posts/why-i-reach-for-vanilla-js-first/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BlogPosting",
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/resume/": {
+      "canonical": "/resume/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "ImageObject",
+        "ListItem",
+        "WebPage"
+      ],
+      "events": [
+        "resume_download"
+      ],
+      "consentUi": true
+    },
+    "/series/design-system-series/": {
+      "canonical": "/series/design-system-series/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/series/": {
+      "canonical": "/series/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/accessibility/": {
+      "canonical": "/tags/accessibility/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/analytics/": {
+      "canonical": "/tags/analytics/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/architecture/": {
+      "canonical": "/tags/architecture/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/branding/": {
+      "canonical": "/tags/branding/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/component-library/": {
+      "canonical": "/tags/component-library/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/css/": {
+      "canonical": "/tags/css/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/design-systems/": {
+      "canonical": "/tags/design-systems/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/design-tokens/": {
+      "canonical": "/tags/design-tokens/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/developer-experience/": {
+      "canonical": "/tags/developer-experience/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/editorial-design/": {
+      "canonical": "/tags/editorial-design/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/figma/": {
+      "canonical": "/tags/figma/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/frontend/": {
+      "canonical": "/tags/frontend/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/html/": {
+      "canonical": "/tags/html/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/hubspot/": {
+      "canonical": "/tags/hubspot/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/hugo/": {
+      "canonical": "/tags/hugo/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/": {
+      "canonical": "/tags/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/javascript/": {
+      "canonical": "/tags/javascript/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/marketing-technology/": {
+      "canonical": "/tags/marketing-technology/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/netlify/": {
+      "canonical": "/tags/netlify/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/opinion/": {
+      "canonical": "/tags/opinion/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/performance/": {
+      "canonical": "/tags/performance/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/static-sites/": {
+      "canonical": "/tags/static-sites/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/storybook/": {
+      "canonical": "/tags/storybook/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/tooling/": {
+      "canonical": "/tags/tooling/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/typography/": {
+      "canonical": "/tags/typography/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/ui-design/": {
+      "canonical": "/tags/ui-design/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/ux/": {
+      "canonical": "/tags/ux/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/vscode/": {
+      "canonical": "/tags/vscode/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    },
+    "/tags/wcag/": {
+      "canonical": "/tags/wcag/",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "jsonLd": [
+        "BreadcrumbList",
+        "CollectionPage",
+        "ImageObject",
+        "ListItem"
+      ],
+      "events": [],
+      "consentUi": true
+    }
+  },
+  "analytics": {
+    "sourceEvents": [
+      "audience_navigation",
+      "cta_click"
+    ],
+    "pageEvents": [
+      "case_study_view",
+      "resume_download"
+    ]
+  },
+  "consentHooks": {
+    "writerSetsAttribute": true,
+    "writerDispatchesEvent": true,
+    "readerChecksAttribute": true,
+    "readerListensForEvent": true
+  }
+}

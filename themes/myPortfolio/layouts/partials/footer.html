@@ -7,7 +7,9 @@
 
 {{/* ═══════════════  PRE-FOOTER CTA STRIP  ═══════════════ */}}
 {{- $avail := site.Data.settings.availability_mode | default "auto" -}}
-{{- $isAvailable := or (eq $avail "available") (and (eq $avail "auto") (gt (now.Hour) 8) (lt (now.Hour) 18) (gt (now.Weekday) 0) (lt (now.Weekday) 6)) -}}
+{{- /* Only an explicit "available" shows available wording. Static HTML can't follow the
+     visitor's clock, and the build server's hour froze whichever wording matched the last deploy. */ -}}
+{{- $isAvailable := eq $avail "available" -}}
 {{- /* studio pages carry their own call to action; availability wording waits on S4 */}}
 {{- if not (or .Params.plain_footer (eq .Type "about") (eq .Type "contact") (eq .Section "studio")) }}
 <div class="site-footer__cta">

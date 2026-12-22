@@ -124,6 +124,7 @@ npm run build:prod       # Production build verification
 - **Code Reviews**: Pull request feedback and collaboration
 
 ### **📚 Resources for Contributors**
+
 | Resource | Purpose | Link |
 |----------|---------|------|
 | **Setup Guide** | Development environment | [Getting Started](../getting-started/README.md) |

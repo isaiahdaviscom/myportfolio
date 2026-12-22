@@ -62,6 +62,7 @@ Add the project folder to your Windows PATH environment variable for global `por
 ## 🎯 **Command Categories**
 
 ### 📖 **Core Commands**
+
 | Command | Description | Example |
 |---------|-------------|---------|
 | `help` | Show complete help with all commands | `portfolio help` |
@@ -70,6 +71,7 @@ Add the project folder to your Windows PATH environment variable for global `por
 | `info` | Show project info and environment URLs | `portfolio info` |
 
 ### 🛠️ **Build Commands**
+
 | Command | Description | Example |
 |---------|-------------|---------|
 | `build [--prod\|--dev]` | Run build pipeline (default: dev) | `portfolio build --prod` |
@@ -78,6 +80,7 @@ Add the project folder to your Windows PATH environment variable for global `por
 | `clean [level]` | Clean artifacts (light\|deep\|nuclear\|cache) | `portfolio clean deep` |
 
 ### 🌐 **Development Commands**
+
 | Command | Description | Example |
 |---------|-------------|---------|
 | `serve` | Start Hugo development server | `portfolio serve` |
@@ -86,6 +89,7 @@ Add the project folder to your Windows PATH environment variable for global `por
 | `content` | Content management workflow | `portfolio content` |
 
 ### 📝 **CMS Commands**
+
 | Command | Description | Example |
 |---------|-------------|---------|
 | `cms [local\|prod]` | Open CMS interface (auto-detect) | `portfolio cms local` |
@@ -94,6 +98,7 @@ Add the project folder to your Windows PATH environment variable for global `por
 | `cms:prod` | Open production CMS interface | `portfolio cms:prod` |
 
 ### 🎯 **Workflow Commands**
+
 | Command | Description | Example |
 |---------|-------------|---------|
 | `workflow:dev` | Full development workflow | `portfolio workflow:dev` |
@@ -101,6 +106,7 @@ Add the project folder to your Windows PATH environment variable for global `por
 | `workflow:build` | Complete build and test workflow | `portfolio workflow:build` |
 
 ### 🧪 **Quality Commands**
+
 | Command | Description | Example |
 |---------|-------------|---------|
 | `test` | Run complete test suite | `portfolio test` |
@@ -109,6 +115,7 @@ Add the project folder to your Windows PATH environment variable for global `por
 | `css:audit` | Complete CSS analysis and cleanup | `portfolio css:audit` |
 
 ### 📚 **Documentation Commands**
+
 | Command | Description | Example |
 |---------|-------------|---------|
 | `docs` | Open main documentation hub | `portfolio docs` |
@@ -171,6 +178,7 @@ portfolio content              # Hugo + CMS
 ## 📊 **Environment Integration**
 
 ### **🌐 Environment URLs**
+
 | Environment | Site URL | CMS URL | CLI Command |
 |-------------|----------|---------|-------------|
 | **Local Development** | `http://localhost:1313` | `http://localhost:1313/admin/` | `portfolio cms local` |
