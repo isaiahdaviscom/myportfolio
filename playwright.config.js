@@ -20,6 +20,9 @@ module.exports = defineConfig({
   workers: process.env.CI ? undefined : 2,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  // CI never writes a missing screenshot baseline on its own: a new or changed baseline must be
+  // generated on purpose (the `update-visual` PR label) and committed. See tests/e2e/visual.spec.js.
+  updateSnapshots: process.env.CI ? 'none' : 'missing',
   reporter: process.env.CI
     ? [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]]
     : [['list']],

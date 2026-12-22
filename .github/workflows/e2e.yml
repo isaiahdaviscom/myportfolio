@@ -8,6 +8,8 @@ on:
     branches: [master, develop]
   pull_request:
     branches: [master, develop]
+    # `labeled` lets the update-visual label re-render screenshot baselines.
+    types: [opened, synchronize, reopened, labeled]
 
 permissions:
   contents: read
@@ -19,6 +21,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # Full history, so the build-output diff can check out the base branch.
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -41,8 +46,34 @@ jobs:
       - name: Build the production site
         run: NODE_ENV=production npm run build:prod
 
-      - name: Run smoke tests
+      - name: Public contract snapshot
+        run: npm run test:contracts
+        env:
+          CONTRACTS_DIR: public
+
+      - name: Build output diff against the base branch
+        if: ${{ github.event_name == 'pull_request' }}
+        run: node scripts/build-diff.js --ref "origin/$BASE_REF" --head HEAD --summary "$GITHUB_STEP_SUMMARY"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+
+      - name: Run smoke and visual tests
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'update-visual') }}
         run: npm run test:e2e
+
+      # With the update-visual label: re-render every screenshot baseline on Linux and upload
+      # them. Download the artifact, commit tests/e2e/visual.spec.js-snapshots/, remove the label.
+      - name: Re-render visual baselines (update-visual label)
+        if: ${{ contains(github.event.pull_request.labels.*.name, 'update-visual') }}
+        run: npx playwright test tests/e2e/visual.spec.js --project=desktop --update-snapshots=all
+
+      - name: Upload visual baselines
+        if: ${{ contains(github.event.pull_request.labels.*.name, 'update-visual') }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: tests/e2e/visual.spec.js-snapshots/
+          retention-days: 7
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}

@@ -27,3 +27,5 @@ themes/myPortfolio/layouts/**/*.json
 static/css/styles.css
 static/js/main.js
 unused-classes.json
+# Generated snapshots (scripts/contracts.js, scripts/token-lint.js write them)
+tests/contracts/*.json
