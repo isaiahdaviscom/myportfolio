@@ -49,6 +49,12 @@ async function settle(page, path) {
       .querySelectorAll('img[loading="lazy"]')
       .forEach(img => img.setAttribute('loading', 'eager'));
     document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible'));
+    // Résumé durations ("5 yrs 7 mos") are computed from the build date; pin them so the
+    // baseline doesn't drift every month. The date ranges themselves stay checked.
+    document.querySelectorAll('.print-cv__dates').forEach(el => {
+      const [range] = (el.textContent || '').split(' · ');
+      el.textContent = `${range} · 9 yrs 9 mos`;
+    });
     // Wait for every image to load or fail, at most 5 s each.
     await Promise.all(
       [...document.images].map(img =>
