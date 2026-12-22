@@ -1,0 +1,13 @@
+# Read by markdownlint-cli (npm run lint:md).
+node_modules/
+public/
+resources/
+storybook-static/
+playwright-report/
+test-results/
+# Local-only paths that are never committed (CI never sees them)
+.claude/
+private/
+content/for/
+# Plain-text design-system prompt, not Markdown (box drawing, literal * and /* */)
+styleguide.md
