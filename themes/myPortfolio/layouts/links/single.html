@@ -16,7 +16,9 @@
 
 {{/* ── Availability ── */}}
 {{- $avail := site.Data.settings.availability_mode | default "auto" -}}
-{{- $isAvailable := or (eq $avail "available") (and (eq $avail "auto") (gt (now.Hour) 8) (lt (now.Hour) 18) (gt (now.Weekday) 0) (lt (now.Weekday) 6)) -}}
+{{- /* Only an explicit "available" shows available wording. Static HTML can't follow the
+     visitor's clock, and the build server's hour froze whichever wording matched the last deploy. */ -}}
+{{- $isAvailable := eq $avail "available" -}}
 {{- $availLabel := site.Data.settings.available_label | default "Available for new projects" -}}
 {{- $awayLabel  := site.Data.settings.away_label      | default "Heads down on a project"    -}}
 
