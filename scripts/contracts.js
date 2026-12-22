@@ -107,7 +107,7 @@ function sourceEvents() {
  * Consent hooks other scripts rely on, checked in source.
  */
 function consentHooks() {
-  const writer = fs.readFileSync(path.join(ROOT, 'themes/myPortfolio/layouts/partials/foot/js.html'), 'utf8');
+  const writer = fs.readFileSync(path.join(ROOT, 'themes/myPortfolio/assets/js/site/footer.js'), 'utf8');
   const reader = fs.readFileSync(path.join(ROOT, 'themes/myPortfolio/assets/js/analytics-events.js'), 'utf8');
   return {
     writerSetsAttribute: writer.includes("setAttribute('data-consent-analytics'"),
