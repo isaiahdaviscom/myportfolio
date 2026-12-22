@@ -81,3 +81,10 @@ To accept an intended visual change:
 3. Remove the label. The next push runs the normal comparison.
 
 Each baseline is about 0.6 MB, so add pages sparingly.
+
+## Markdown lint
+
+`npm run lint:md` (CI: Quality Gates) checks every Markdown file with the rules in
+`.markdownlint.json`. Table column alignment (MD060) and list numbering (MD029) are off: tables are
+often edited in the CMS, and numbered steps continue across code blocks. `.markdownlintignore` skips
+build output, local-only folders and `styleguide.md` (a plain-text prompt, not Markdown).
