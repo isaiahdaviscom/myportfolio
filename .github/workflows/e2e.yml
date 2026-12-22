@@ -19,6 +19,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # Full history, so the build-output diff can check out the base branch.
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -40,6 +43,17 @@ jobs:
 
       - name: Build the production site
         run: NODE_ENV=production npm run build:prod
+
+      - name: Public contract snapshot
+        run: npm run test:contracts
+        env:
+          CONTRACTS_DIR: public
+
+      - name: Build output diff against the base branch
+        if: ${{ github.event_name == 'pull_request' }}
+        run: node scripts/build-diff.js --ref "origin/$BASE_REF" --head HEAD --summary "$GITHUB_STEP_SUMMARY"
+        env:
+          BASE_REF: ${{ github.base_ref }}
 
       - name: Run smoke tests
         run: npm run test:e2e

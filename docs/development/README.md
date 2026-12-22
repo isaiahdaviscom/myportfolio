@@ -24,6 +24,7 @@ Technical implementation guides and optimization strategies for the Hugo portfol
   - CSS cleanup strategies
   - Analysis tool implementation
   - Maintenance workflows
+- **[Deterministic Gates](deterministic-gates.md)** - Token lint, public contract snapshot and build-output diff
 
 ### � **Versioning**
 - **[Versioning Guide](versioning.md)** - Semantic versioning and release workflow
