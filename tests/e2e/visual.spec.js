@@ -62,6 +62,10 @@ async function settle(page, path) {
       )
     );
     await document.fonts.ready;
+    // Start from the top, so sticky header and jump links sit where a visitor first sees
+    // them (a focus or anchor scroll would otherwise bake them in mid-page).
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
   });
 }
 
