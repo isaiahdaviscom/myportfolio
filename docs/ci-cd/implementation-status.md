@@ -48,6 +48,7 @@ graph LR
 ```
 
 ### **Branch Strategy**
+
 | Branch | Environment | Auto-Deploy | Purpose |
 |--------|-------------|-------------|---------|
 | `master` | Production | ✅ Yes | Live site deployment |
