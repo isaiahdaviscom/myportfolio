@@ -16,6 +16,10 @@
  *   INTAKE_SECRET      same value as Netlify's INTAKE_SECRET
  *   CLIENTS_FOLDER_ID  Drive folder that holds one folder per client
  *   BOOKING_URL        Calendar appointment schedule link for discovery calls
+ *   NOTIFY_QUERY       optional: Gmail search that finds Netlify's form emails
+ *
+ * A daily check (checkMissedInquiries) compares Netlify's notification emails
+ * with the Leads tab and emails you about any inquiry that was never filed.
  * Setup and deployment: README.md next to this file.
  */
 
@@ -28,7 +32,9 @@ const SHEETS = {
 const LEAD_COLUMNS = [
   'submission_id', 'received_at', 'name', 'email', 'organization', 'goals', 'services',
   'sizes', 'budget', 'timeline', 'message', 'estimate_min', 'estimate_max', 'client_id',
-  'status', 'drive_folder', 'draft_link'
+  'status', 'drive_folder', 'draft_link',
+  // new columns go last, so sheets that already hold leads stay aligned
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'
 ];
 const CLIENT_COLUMNS = [
   'client_id', 'name', 'email', 'organization', 'first_contact', 'last_contact',
@@ -38,7 +44,8 @@ const CLIENT_COLUMNS = [
 /**
  * Goals on the website (data/site.yaml studio.goals) → services in the matrix
  * ("Group: Service"). The first is used for the estimate when the visitor picks
- * a size but no specific service. Keep in step with data/site.yaml.
+ * a size but no specific service. tests/unit/intake.test.js fails if this list and
+ * data/site.yaml differ.
  */
 const GOALS = {
   brand: ['Graphic Design: Branding Identity Package', 'Graphic Design: Logo Design', 'Graphic Design: Business Card Design', 'Graphic Design: Template / Stationery Designs'],
@@ -52,6 +59,21 @@ const GOALS = {
   strategy: ['Consultation: Consultation']
 };
 const TIERS = ['basic', 'standard', 'premium'];
+
+/**
+ * Services that are versions of one thing: a client buys one of them, so they
+ * give a range, never a sum. With none chosen, the goal's estimate spans them all
+ * ("Premium" alone could mean the Basic Website's premium size or a Premium Website).
+ */
+const ALTERNATIVES = ['Web Design: Basic Website', 'Web Design: Standard Website', 'Web Design: Premium Website'];
+
+/** Services a package already contains: not charged again next to the package. */
+const INCLUDED = {
+  'Graphic Design: Branding Identity Package': [
+    'Graphic Design: Logo Design', 'Graphic Design: Business Card Design',
+    'Graphic Design: Template / Stationery Designs', 'Graphic Design: Product Mockup Design'
+  ]
+};
 
 /* ── Pure helpers (also run by tests/unit/intake.test.js) ───────────────── */
 
@@ -98,9 +120,24 @@ function parseMatrix(rows) {
 }
 
 /**
+ * Text from the form is untrusted. A cell that starts with = + - or @ would run as
+ * a formula next to your prices and leads, so those get a leading apostrophe, which
+ * Sheets hides and treats as "this is text".
+ */
+function safeCell(v) {
+  return typeof v === 'string' && /^[\s]*[=+\-@]/.test(v) ? "'" + v : v;
+}
+
+/** One plain address: a list would send the draft to people who never wrote. */
+function validEmail(v) {
+  return /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(String(v || '').trim());
+}
+
+/**
  * Estimate range for a submission's fields.
  * A chosen size counts once per service; "not sure" or no size spans Basic to
- * Premium; single-package services use their one price.
+ * Premium; single-package services use their one price. Website types are
+ * alternatives (a range), and a package's own contents are not added twice.
  * @returns {{min:number, max:number, lines:string[]}}
  */
 function estimate(fields, prices) {
@@ -109,9 +146,7 @@ function estimate(fields, prices) {
   const lines = [];
   let min = 0;
   let max = 0;
-  const add = (key, size) => {
-    const p = prices[key];
-    if (!p) return;
+  const range = (p, size) => {
     let lo, hi;
     if (p.tiers === 1) lo = hi = p.basic;
     else if (TIERS.indexOf(size) >= 0) lo = hi = p[size];
@@ -119,16 +154,42 @@ function estimate(fields, prices) {
       lo = p.basic;
       hi = p.premium;
     }
-    min += lo;
-    max += hi;
-    lines.push(key + ' · ' + (p.tiers === 1 ? 'single package' : TIERS.indexOf(size) >= 0 ? size : 'not sure') + ' · ' + (lo === hi ? lo : lo + '–' + hi));
+    return [lo, hi];
   };
+  const write = (label, p, size, r) => {
+    min += r[0];
+    max += r[1];
+    lines.push(label + ' · ' + (p.tiers === 1 ? 'single package' : TIERS.indexOf(size) >= 0 ? size : 'not sure') + ' · ' + (r[0] === r[1] ? r[0] : r[0] + '–' + r[1]));
+  };
+  const add = (key, size) => {
+    const p = prices[key];
+    // a renamed service must not quietly vanish from the estimate
+    if (!p) return lines.push(key + ' · NOT IN THE PRICING TAB: price by hand');
+    write(key, p, size, range(p, size));
+  };
+  const addOneOf = (keys, size, why) => {
+    const found = keys.filter(k => prices[k]);
+    if (!found.length) return lines.push(keys.join(' / ') + ' · NOT IN THE PRICING TAB: price by hand');
+    const ranges = found.map(k => range(prices[k], size));
+    const names = found.map(k => k.split(': ')[1]).join(' or ');
+    write(names + ' (' + why + ')', prices[found[0]], size, [Math.min(...ranges.map(r => r[0])), Math.max(...ranges.map(r => r[1]))]);
+  };
+  const covered = {};
+  chosenServices.forEach(s => (INCLUDED[s] || []).forEach(k => (covered[k] = s)));
   Object.keys(GOALS).forEach(id => {
     const services = GOALS[id];
     const size = fields['size-' + id];
     const picked = services.filter(s => chosenServices.indexOf(s) >= 0);
-    if (picked.length) picked.forEach(s => add(s, size));
-    else if (size) add(services[0], size);
+    const versions = picked.filter(s => ALTERNATIVES.indexOf(s) >= 0);
+    if (versions.length > 1) addOneOf(versions, size, 'several types ticked: ask which');
+    picked.forEach(s => {
+      if (covered[s]) lines.push(s + ' · included in ' + covered[s].split(': ')[1]);
+      else if (versions.length < 2 || versions.indexOf(s) < 0) add(s, size);
+    });
+    if (!picked.length && size) {
+      if (ALTERNATIVES.indexOf(services[0]) >= 0) addOneOf(ALTERNATIVES, size, 'type not chosen: ask which');
+      else add(services[0], size);
+    }
   });
   if (!lines.length && goalLabels.length) lines.push('No package chosen: scope on the call');
   return { min, max, lines };
@@ -148,6 +209,7 @@ function doPost(e) {
   if (!req.secret || req.secret !== props.getProperty('INTAKE_SECRET')) return json({ ok: false, error: 'forbidden' });
   const sub = req.submission || {};
   if (!sub.id || !sub.fields || !sub.fields.email) return json({ ok: false, error: 'missing fields' });
+  if (!validEmail(sub.fields.email)) return json({ ok: false, error: 'bad email address' });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -172,12 +234,14 @@ function fileSubmission(sub, props) {
   const draft = createDraft(f, props);
   const sizes = Object.keys(f).filter(k => k.indexOf('size-') === 0).map(k => k.slice(5) + ': ' + f[k]).join(', ');
 
-  leads.appendRow([
+  const row = [
     sub.id, sub.created_at || new Date().toISOString(), f.name || '', email, f.company || '',
     [].concat(f.goal || []).join(', '), [].concat(f.service || []).join(', '), sizes,
     f.budget || '', f.timeline || '', f.message || '', est.min, est.max, client.id,
-    client.isNew ? 'New' : 'Returning', client.folderUrl, draft
-  ]);
+    client.isNew ? 'New' : 'Returning', client.folderUrl, draft,
+    f.utm_source || '', f.utm_medium || '', f.utm_campaign || '', f.utm_content || ''
+  ];
+  leads.appendRow(row.map(safeCell));
   // the estimate's working, for you only, as a note on the estimate cell
   leads.getRange(leads.getLastRow(), LEAD_COLUMNS.indexOf('estimate_min') + 1).setNote(est.lines.join('\n'));
   return { ok: true, client: client.isNew ? 'new' : 'returning' };
@@ -190,6 +254,7 @@ function findOrAddClient(ss, f, email, props) {
   for (let i = 1; i < rows.length; i++) {
     if (String(rows[i][2]).trim().toLowerCase() === email) {
       clients.getRange(i + 1, 6).setValue(now); // last_contact
+      clients.getRange(i + 1, 9).setValue(retainUntil(now));
       return { id: rows[i][0], isNew: false, folderUrl: rows[i][6] };
     }
   }
@@ -200,9 +265,14 @@ function findOrAddClient(ss, f, email, props) {
     const name = (f.company || f.name || email) + ' (' + now.getFullYear() + ')';
     folderUrl = DriveApp.getFolderById(parentId).createFolder(name).getUrl();
   }
-  const retain = new Date(now.getFullYear() + 3, now.getMonth(), now.getDate()); // S7: 3 years after last contact
-  clients.appendRow([id, f.name || '', email, f.company || '', now, now, folderUrl, 'Lead', retain]);
+  const retain = retainUntil(now);
+  clients.appendRow([id, f.name || '', email, f.company || '', now, now, folderUrl, 'Lead', retain].map(safeCell));
   return { id, isNew: true, folderUrl };
+}
+
+/** Decision S7: 3 years after the last contact. */
+function retainUntil(d) {
+  return new Date(d.getFullYear() + 3, d.getMonth(), d.getDate());
 }
 
 function createDraft(f, props) {
@@ -236,17 +306,70 @@ function sheet(ss, name, columns) {
   if (s.getLastRow() === 0) {
     s.appendRow(columns);
     s.setFrozenRows(1);
+  } else if (s.getLastColumn() < columns.length) {
+    // columns added since this tab was made
+    const from = s.getLastColumn();
+    s.getRange(1, from + 1, 1, columns.length - from).setValues([columns.slice(from)]);
   }
   return s;
 }
 
+/* ── Daily check for inquiries that never arrived ───────────────────────── */
+
+/**
+ * Which notification emails have no lead? An email matches when it contains the
+ * address of a filed lead, so this doesn't depend on how Netlify lays it out.
+ * @param {string[]} bodies notification texts
+ * @param {string[]} leadEmails
+ * @returns {number[]} positions of the unmatched notifications
+ */
+function unmatched(bodies, leadEmails) {
+  const known = leadEmails.map(e => String(e).trim().toLowerCase()).filter(Boolean);
+  return bodies.reduce((out, b, i) => {
+    const text = String(b).toLowerCase();
+    if (!known.some(e => text.indexOf(e) >= 0)) out.push(i);
+    return out;
+  }, []);
+}
+
+/**
+ * Runs daily (installed by setup). Needs Netlify's form notifications to go to
+ * this Gmail account. Emails only you, once per missed inquiry. Limit: a second
+ * inquiry from an address that already has a lead counts as filed.
+ */
+function checkMissedInquiries() {
+  const props = PropertiesService.getScriptProperties();
+  const query = props.getProperty('NOTIFY_QUERY') || 'from:netlify.com "studio-inquiry" newer_than:4d';
+  const told = JSON.parse(props.getProperty('MISSED_TOLD') || '[]');
+  const since = Date.now() - 4 * 24 * 3600 * 1000;
+  // Gmail groups same-subject notifications into one thread: look at every message
+  const messages = [].concat(...GmailApp.search(query, 0, 50).map(t => t.getMessages()))
+    .filter(m => m.getDate().getTime() > since && told.indexOf(m.getId()) < 0);
+  if (!messages.length) return;
+  const leads = sheet(SpreadsheetApp.getActive(), SHEETS.leads, LEAD_COLUMNS);
+  const emails = leads.getRange(2, 4, Math.max(leads.getLastRow() - 1, 1), 1).getValues().map(r => r[0]);
+  const missed = unmatched(messages.map(m => m.getPlainBody()), emails).map(i => messages[i]);
+  if (!missed.length) return;
+  MailApp.sendEmail(
+    Session.getEffectiveUser().getEmail(),
+    'Studio: ' + missed.length + (missed.length > 1 ? ' inquiries were' : ' inquiry was') + ' not filed',
+    ['These reached Netlify but not your Leads tab, so no draft reply exists. Reply by hand:', '']
+      .concat(missed.map(m => '- ' + m.getDate() + ' · ' + m.getThread().getPermalink()))
+      .concat(['', 'Why: Netlify → Logs → Functions → submission-created, look for "NOT FILED".'])
+      .join('\n')
+  );
+  props.setProperty('MISSED_TOLD', JSON.stringify(told.concat(missed.map(m => m.getId())).slice(-200)));
+}
+
 /* ── Manual checks (run from the editor) ────────────────────────────────── */
 
-/** Creates the Leads and Clients tabs with their headers. Run once. */
+/** Creates the Leads and Clients tabs and the daily check. Safe to run again. */
 function setup() {
   const ss = SpreadsheetApp.getActive();
   sheet(ss, SHEETS.leads, LEAD_COLUMNS);
   sheet(ss, SHEETS.clients, CLIENT_COLUMNS);
+  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'checkMissedInquiries'))
+    ScriptApp.newTrigger('checkMissedInquiries').timeBased().everyDays(1).atHour(8).create();
 }
 
 /** Files a fake submission addressed to you, to check the whole flow. */
