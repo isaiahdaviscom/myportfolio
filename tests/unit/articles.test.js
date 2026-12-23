@@ -46,9 +46,14 @@ test('new published posts have a plain summary, sources, a question and a next s
       `${file}: needs at least one source with a title and url`
     );
     assert.ok(meta.next?.label && meta.next?.url, `${file}: "next" is empty`);
-    assert.match(body, /\{\{% check /, `${file}: no check-yourself question`);
+    assert.match(body, /\{\{< check /, `${file}: no check-yourself question`);
     assert.doesNotMatch(body, /<!--/, `${file}: template notes left in`);
   }
+});
+
+test('folded parts use the form that survives production', () => {
+  for (const { file, body } of posts)
+    assert.doesNotMatch(body, /\{\{% *(check|deeper)/, `${file}: use {{< … >}}, not {{% … %}}`);
 });
 
 test('the CMS offers the same levels and audiences', () => {
