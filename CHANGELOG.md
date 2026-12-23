@@ -8,20 +8,20 @@ What each release of isaiahdavis.com changed. Versions follow
 
 ### Added
 
-- Articles state their level and who they are for; the blog list filters by both.
+- Articles state their level and who they are for; the blog list filters by both (#126).
 - Articles list their own sections, and can carry a plain-words summary, a contrast demo, folded
-  detail, questions, sources and a next step.
+  detail, questions, sources and a next step (#126).
 
 ### Changed
 
 - The accessibility article is refreshed: corrected contrast ratios, a sourced figure for automated
-  testing, a demo and a quiz.
+  testing, a demo and a quiz (#127).
 
 ### Studio (not public yet)
 
 - The inquiry function reports inquiries that were not filed and retries once on a connection error.
 - Estimates give a range when the website type is not chosen and never charge package contents twice.
-- Campaign tags travel from studio links to the inquiry form; nothing is stored on the device.
+- Campaign tags travel from studio links to the inquiry form; nothing is stored on the device (#125).
 
 ## [1.6.4] - 2026-12-22
 
