@@ -173,6 +173,20 @@ test.describe('articles', () => {
       await expect(page.locator(`[id="${href.slice(1)}"]`), href).toHaveCount(1);
     await expect(links.filter({ hasText: 'Focus Management' })).toHaveCount(1);
   });
+
+  test('demo and folded answers work', async ({ page }) => {
+    await page.goto('/posts/accessibility-is-a-design-constraint/');
+    await dismissCookies(page); // the banner can cover the question
+    const demo = page.locator('[data-contrast-demo]');
+    await demo.getByLabel('Text').fill('#2563eb');
+    await expect(demo.locator('[data-ratio]')).toHaveText('5.17');
+    await expect(demo.locator('[data-needs="4.5"]')).toHaveText('passes');
+
+    const question = page.locator('details.fold--check').first();
+    await expect(question.locator('p').first()).toBeHidden();
+    await question.locator('summary').click();
+    await expect(question.locator('p').first()).toBeVisible();
+  });
 });
 
 test.describe('keyboard', () => {

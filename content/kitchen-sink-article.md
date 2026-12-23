@@ -23,7 +23,7 @@ sitemap:
 
 Sample paragraph.
 
-{{% deeper "sample detail" %}}
+{{< deeper "sample detail" >}}
 
 Sample **Markdown** and code:
 
@@ -31,12 +31,12 @@ Sample **Markdown** and code:
 color: var(--color-text-primary);
 ```
 
-{{% /deeper %}}
+{{< /deeper >}}
 
 ## Check yourself
 
-{{% check "Sample question?" %}}
+{{< check "Sample question?" >}}
 
 Sample answer.
 
-{{% /check %}}
+{{< /check >}}

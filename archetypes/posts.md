@@ -24,11 +24,11 @@ next: { label: "", url: "" } # the one thing this reader should do now
 
 <!-- The explanation you gave aloud, with one picture. -->
 
-{{ "{{% deeper \"the technical part\" %}}" }}
+{{ "{{< deeper \"the technical part\" >}}" }}
 
 <!-- Code and edge cases. -->
 
-{{ "{{% /deeper %}}" }}
+{{ "{{< /deeper >}}" }}
 
 ## What I got wrong
 
@@ -36,8 +36,8 @@ next: { label: "", url: "" } # the one thing this reader should do now
 
 ## Check yourself
 
-{{ "{{% check \"Question?\" %}}" }}
+{{ "{{< check \"Question?\" >}}" }}
 
 Answer, and why.
 
-{{ "{{% /check %}}" }}
+{{ "{{< /check >}}" }}

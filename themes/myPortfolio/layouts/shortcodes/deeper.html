@@ -1,6 +1,7 @@
-{{- /* Folded technical detail. Usage: {{% deeper "How the ratio is calculated" %}} Markdown {{% /deeper %}} */ -}}
+{{- /*
+  Folded technical detail. Usage: {{< deeper "how the ratio is worked out" >}} Markdown {{< /deeper >}}
+  Use the < > form: production strips raw HTML from Markdown, so the % form would lose the fold.
+*/ -}}
 <details class="fold"><summary>Go deeper: {{ .Get 0 | default "the details" }}</summary>
-
-{{ .Inner }}
-
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
 </details>
