@@ -4,6 +4,8 @@ description: "Accessibility works best not as a remediation task but as a struct
 date: 2026-02-24T09:00:00-06:00
 lastmod: 2026-02-24T09:00:00-06:00
 draft: false
+level: some
+audience: [designers, developers]
 tags:
   - accessibility
   - wcag

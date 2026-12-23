@@ -1,0 +1,14 @@
+# Labels on articles: `level` and `audience` in a post's front matter use these ids.
+# Same ids in static/admin/config.yml; tests/unit/articles.test.js fails if they differ.
+levels:
+  - { id: start, label: 'Start here', hint: 'No technical knowledge needed' }
+  - {
+      id: some,
+      label: 'Some experience',
+      hint: "You've edited a website or worked with a designer"
+    }
+  - { id: deep, label: 'In depth', hint: 'You write code or design systems' }
+audiences:
+  - { id: business, label: 'Business owners' }
+  - { id: designers, label: 'Designers' }
+  - { id: developers, label: 'Developers' }

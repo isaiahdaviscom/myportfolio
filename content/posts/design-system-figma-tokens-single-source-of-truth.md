@@ -4,6 +4,8 @@ description: "Part 2 of 3 — How to connect your Storybook design system to Fig
 date: 2026-04-10T09:00:00-06:00
 lastmod: 2026-04-10T09:00:00-06:00
 draft: false
+level: deep
+audience: [designers, developers]
 tags:
   - design-systems
   - figma

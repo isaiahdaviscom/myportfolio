@@ -4,6 +4,8 @@ description: "Part 1 of 3 — How I used Storybook as the foundation for a produ
 date: 2026-04-08T09:00:00-06:00
 lastmod: 2026-04-08T09:00:00-06:00
 draft: false
+level: deep
+audience: [designers, developers]
 tags:
   - design-systems
   - storybook
