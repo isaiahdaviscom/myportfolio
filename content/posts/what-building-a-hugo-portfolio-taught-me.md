@@ -4,6 +4,8 @@ description: "I built my own portfolio on Hugo with a custom CLI, PostCSS pipeli
 date: 2026-03-12T09:00:00-06:00
 lastmod: 2026-03-12T09:00:00-06:00
 draft: false
+level: deep
+audience: [developers]
 tags:
   - hugo
   - static-sites

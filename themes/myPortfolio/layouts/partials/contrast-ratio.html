@@ -1,0 +1,16 @@
+{{- /*
+  WCAG contrast ratio of two #rrggbb colours: (dict "a" "#2563EB" "b" "#ffffff").
+  Returns the unrounded ratio. Same formula as assets/js/site/articles.js.
+*/ -}}
+{{- $lum := slice -}}
+{{- range slice .a .b -}}
+  {{- $hex := strings.TrimPrefix "#" . -}}
+  {{- $l := 0.0 -}}
+  {{- range $i, $weight := slice 0.2126 0.7152 0.0722 -}}
+    {{- $c := div (float (int (printf "0x%s" (substr $hex (mul $i 2) 2)))) 255.0 -}}
+    {{- $lin := cond (le $c 0.04045) (div $c 12.92) (math.Pow (div (add $c 0.055) 1.055) 2.4) -}}
+    {{- $l = add $l (mul $weight $lin) -}}
+  {{- end -}}
+  {{- $lum = $lum | append $l -}}
+{{- end -}}
+{{- return (div (add (math.Max $lum) 0.05) (add (math.Min $lum) 0.05)) -}}

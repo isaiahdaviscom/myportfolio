@@ -4,6 +4,8 @@ description: "A framework-agnostic developer isn't a framework-averse developer.
 date: 2026-03-08T09:00:00-06:00
 lastmod: 2026-03-08T09:00:00-06:00
 draft: false
+level: deep
+audience: [developers]
 tags:
   - javascript
   - frontend

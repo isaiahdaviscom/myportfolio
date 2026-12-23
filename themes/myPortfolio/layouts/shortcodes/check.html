@@ -1,0 +1,6 @@
+{{- /* A question whose answer is folded. Usage: {{% check "Does passing mean easy to read?" %}} Answer {{% /check %}} */ -}}
+<details class="fold fold--check"><summary>{{ .Get 0 }}</summary>
+
+{{ .Inner }}
+
+</details>

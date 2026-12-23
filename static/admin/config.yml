@@ -95,6 +95,44 @@ collections:
           - { label: 'Process', value: 'process' }
           - { label: 'Career', value: 'career' }
         hint: 'High-level content area. Pick one or two.'
+      # Ids from data/article_levels.yaml
+      - label: 'Level'
+        name: 'level'
+        widget: 'select'
+        default: 'start'
+        options:
+          - { label: 'Start here', value: 'start' }
+          - { label: 'Some experience', value: 'some' }
+          - { label: 'In depth', value: 'deep' }
+      - label: 'Audience'
+        name: 'audience'
+        widget: 'select'
+        multiple: true
+        options:
+          - { label: 'Business owners', value: 'business' }
+          - { label: 'Designers', value: 'designers' }
+          - { label: 'Developers', value: 'developers' }
+      - {
+          label: 'In plain words',
+          name: 'plain',
+          widget: 'text',
+          required: false,
+          hint: 'Three sentences anyone can follow. Required to publish a new article.'
+        }
+      - label: 'Sources'
+        name: 'sources'
+        widget: 'list'
+        required: false
+        fields:
+          - { label: 'Title', name: 'title', widget: 'string' }
+          - { label: 'URL', name: 'url', widget: 'string' }
+      - label: 'Next step'
+        name: 'next'
+        widget: 'object'
+        required: false
+        fields:
+          - { label: 'Button text', name: 'label', widget: 'string', required: false }
+          - { label: 'Link', name: 'url', widget: 'string', required: false }
       - label: 'Tags'
         name: 'tags'
         widget: 'relation'

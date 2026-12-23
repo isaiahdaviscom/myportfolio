@@ -1,0 +1,28 @@
+{{- /*
+  Try two colours and see whether text in them is readable (WCAG AA).
+  Usage: {{< contrast-demo text="#767676" background="#ffffff" >}}   (#rrggbb only)
+  Without JavaScript the starting colours and their result still show; the pickers
+  appear once assets/js/site/articles.js can act on them.
+*/ -}}
+{{- $text := .Get "text" | default "#767676" | lower -}}
+{{- $bg := .Get "background" | default "#ffffff" | lower -}}
+{{- range slice $text $bg }}{{ if not (findRE `^#[0-9a-f]{6}$` .) }}{{ errorf "contrast-demo: %q is not a #rrggbb colour (%s)" . $.Position }}{{ end }}{{ end -}}
+{{- $ratio := partial "contrast-ratio.html" (dict "a" $text "b" $bg) -}}
+{{- $id := printf "contrast-%d" .Ordinal -}}
+<section class="try-it not-prose" data-contrast-demo aria-labelledby="{{ $id }}">
+  <h3 class="try-it__title" id="{{ $id }}">Can people read this?</h3>
+  <div class="try-it__controls" data-controls hidden>
+    <label>Text <input type="color" name="text" value="{{ $text }}"></label>
+    <label>Background <input type="color" name="background" value="{{ $bg }}"></label>
+  </div>
+  <div class="try-it__sample" data-sample style="{{ printf "--demo-text:%s;--demo-bg:%s" $text $bg | safeCSS }}">
+    <p class="try-it__sample-large">Open today until 6</p>
+    <p>Walk-ins welcome. Call ahead for groups of five or more.</p>
+  </div>
+  <p class="try-it__ratio">Contrast: <strong><span data-ratio>{{ printf "%.2f" $ratio }}</span> to 1</strong></p>
+  <ul class="try-it__results">
+    <li>Normal text needs 4.5: <strong data-needs="4.5">{{ cond (ge $ratio 4.5) "passes" "fails" }}</strong></li>
+    <li>Large text needs 3: <strong data-needs="3">{{ cond (ge $ratio 3.0) "passes" "fails" }}</strong></li>
+  </ul>
+  <p class="sr-only" role="status" data-status></p>
+</section>
