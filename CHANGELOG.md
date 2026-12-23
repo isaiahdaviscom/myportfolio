@@ -4,6 +4,25 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.7.0] - 2026-12-23
+
+### Added
+
+- Articles state their level and who they are for; the blog list filters by both.
+- Articles list their own sections, and can carry a plain-words summary, a contrast demo, folded
+  detail, questions, sources and a next step.
+
+### Changed
+
+- The accessibility article is refreshed: corrected contrast ratios, a sourced figure for automated
+  testing, a demo and a quiz.
+
+### Studio (not public yet)
+
+- The inquiry function reports inquiries that were not filed and retries once on a connection error.
+- Estimates give a range when the website type is not chosen and never charge package contents twice.
+- Campaign tags travel from studio links to the inquiry form; nothing is stored on the device.
+
 ## [1.6.4] - 2026-12-22
 
 ### Changed
