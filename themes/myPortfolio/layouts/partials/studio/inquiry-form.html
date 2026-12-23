@@ -4,7 +4,8 @@
   and the form posts normally; assets/js/studio-builder.js turns it into steps
   with a live summary. Field names are fixed at build time so Netlify detects
   them: goal, service ("Group: Service"), size-<goal id>, name, email, company,
-  budget, timeline, message, consent. Nothing from it goes to analytics.
+  budget, timeline, message, consent, and utm_* (which post or link brought the visitor,
+  filled from the page address by studio-builder.js). Nothing from it goes to analytics.
 */ -}}
 {{- $cfg := partialCached "site-config.html" . -}}
 {{- $goals := partial "studio/goals.html" . -}}
@@ -19,6 +20,9 @@
       action="{{ printf "%scontact/thanks/" $cfg.studio.path | relURL }}"
       data-netlify="true" netlify-honeypot="bot-field" data-builder>
   <input type="hidden" name="form-name" value="studio-inquiry">
+  {{- range slice "utm_source" "utm_medium" "utm_campaign" "utm_content" }}
+  <input type="hidden" name="{{ . }}" value="" data-campaign-field>
+  {{- end }}
   <p class="studio-form__trap" hidden>
     <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
   </p>
