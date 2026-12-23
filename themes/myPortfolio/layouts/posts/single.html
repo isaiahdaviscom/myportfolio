@@ -24,6 +24,7 @@
 {{- $cover       := .Params.cover -}}
 {{- $prev        := .PrevInSection -}}
 {{- $next        := .NextInSection -}}
+{{- $labels      := partial "article-labels.html" . -}}
 
 {{- /* ── Series data ──────────────────────────────────────────────────── */ -}}
 {{- $isSeries   := and .Params.series .Params.seriesOrder -}}
@@ -102,6 +103,14 @@
           {{ $readingTime }} min read
         </span>
 
+        {{- /* Who it is for */ -}}
+        {{- with $labels.level }}
+        <span class="bs-chip bs-chip--muted" role="listitem" title="{{ .hint }}">{{ .label }}</span>
+        {{- end }}
+        {{- with $labels.audiences }}
+        <span class="bs-chip bs-chip--muted" role="listitem">For {{ delimit (apply . "index" "." "label") ", " " and " | lower }}</span>
+        {{- end }}
+
         {{- /* Word count */ -}}
         <span class="bs-chip bs-chip--muted" role="listitem">
           {{ $wordCount }} words
@@ -142,8 +151,14 @@
 
   {{- $jump := slice
     (dict "href" "#bs-overview" "label" "Overview")
-    (dict "href" "#bs-article" "label" "Article")
   -}}
+  {{- /* the article's own sections (h2) */ -}}
+  {{- range .Fragments.Headings }}{{ range .Headings -}}
+    {{- $jump = $jump | append (dict "href" (printf "#%s" .ID) "label" (.Title | plainify | htmlUnescape)) -}}
+  {{- end }}{{ end -}}
+  {{- with .Params.sources -}}
+    {{- $jump = $jump | append (dict "href" "#bs-sources" "label" "Sources") -}}
+  {{- end -}}
   {{- with $tags -}}
     {{- $jump = $jump | append (dict "href" "#bs-tags" "label" "Topics") -}}
   {{- end -}}
@@ -193,8 +208,29 @@
       {{- end -}}
 
       <article class="bs-article prose prose-lg" id="bs-article">
+        {{- with .Params.plain }}
+        <section class="plain-words" aria-labelledby="bs-plain">
+          <h2 class="plain-words__title" id="bs-plain">In plain words</h2>
+          <p>{{ . }}</p>
+        </section>
+        {{- end }}
         {{ .Content }}
       </article>
+
+      {{- with .Params.sources }}
+      <section class="bs-sources" id="bs-sources" aria-labelledby="bs-sources-title">
+        <h2 class="bs-sources__title" id="bs-sources-title">Sources</h2>
+        <ul>
+          {{- range . }}
+          <li><a href="{{ .url }}">{{ .title }}</a></li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+
+      {{- with .Params.next }}{{ if .url }}
+      <p class="bs-next"><a class="btn-primary" href="{{ .url | relURL }}">{{ .label }}</a></p>
+      {{- end }}{{ end }}
 
       {{- /* ── Tags footer row */ -}}
       {{- with $tags }}
@@ -310,4 +346,5 @@
   </main>
 
 </div>{{/* /.bs-page */}}
+{{- if .HasShortcode "contrast-demo" }}{{ partial "article-script.html" . }}{{ end }}
 {{ end }}

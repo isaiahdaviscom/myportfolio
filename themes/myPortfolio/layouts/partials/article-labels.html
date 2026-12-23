@@ -1,0 +1,10 @@
+{{- /*
+  Level and audience of a post, from its front matter and data/article_levels.yaml.
+  Returns (dict "level" <entry or false> "audiences" <entries>).
+*/ -}}
+{{- $data := site.Data.article_levels -}}
+{{- $level := false -}}
+{{- range $data.levels }}{{ if eq .id $.Params.level }}{{ $level = . }}{{ end }}{{ end -}}
+{{- $audiences := slice -}}
+{{- range $data.audiences }}{{ if in ($.Params.audience | default slice) .id }}{{ $audiences = $audiences | append . }}{{ end }}{{ end -}}
+{{- return (dict "level" $level "audiences" $audiences) -}}

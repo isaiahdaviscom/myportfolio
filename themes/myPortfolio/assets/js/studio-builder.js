@@ -14,6 +14,31 @@
  * - ?goal=<id> preselects a goal (links from the services page).
  */
 
+carryCampaign();
+
+/**
+ * Keep a link's campaign tags (?utm_…) with the visitor from the landing page to the
+ * form, so an inquiry records which post brought it. The tags travel in the studio
+ * links themselves: nothing is stored on the device, so no consent is involved.
+ */
+function carryCampaign() {
+  const here = new URLSearchParams(location.search);
+  const tags = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
+    .map(k => [k, (here.get(k) || '').replace(/[^\w .-]/g, '').slice(0, 100)])
+    .filter(([, v]) => v);
+  if (!tags.length) return;
+  document.querySelectorAll('a[href^="/studio/"]').forEach(el => {
+    const a = /** @type {HTMLAnchorElement} */ (el);
+    const url = new URL(a.href);
+    tags.forEach(([k, v]) => url.searchParams.set(k, v));
+    a.href = url.pathname + url.search + url.hash;
+  });
+  tags.forEach(([k, v]) => {
+    const field = document.querySelector(`input[data-campaign-field][name="${k}"]`);
+    if (field instanceof HTMLInputElement) field.value = v;
+  });
+}
+
 const root = /** @type {HTMLFormElement | null} */ (document.querySelector('[data-builder]'));
 
 if (root) init(root);

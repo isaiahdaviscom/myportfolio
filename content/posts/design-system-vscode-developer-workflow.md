@@ -4,6 +4,8 @@ description: "Part 3 of 3 — Closing the design system loop with VS Code. How t
 date: 2026-04-12T09:00:00-06:00
 lastmod: 2026-04-12T09:00:00-06:00
 draft: false
+level: deep
+audience: [developers]
 tags:
   - design-systems
   - vscode

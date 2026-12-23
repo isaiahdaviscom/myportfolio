@@ -115,6 +115,7 @@
   }
 
   .jumplinks__label {
+    flex-shrink: 0; /* a long section list scrolls; it must not squeeze the label */
     margin: 0;
     font-size: var(--text-xs);
     font-weight: var(--font-semibold);

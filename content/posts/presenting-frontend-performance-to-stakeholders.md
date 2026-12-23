@@ -6,6 +6,8 @@ lastmod: 2026-11-30T09:00:00-06:00
 # Draft. Rewritten 2026-11-30 as a general essay: every figure below is a hypothetical example, and no
 # employer project, figure or person is described (confidentiality review).
 draft: true
+level: some
+audience: [developers]
 tags:
   - performance
   - communication

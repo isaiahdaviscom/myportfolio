@@ -12,10 +12,36 @@
   <section class="blog-list">
     <div class="container">
       {{ if .Pages }}
+      {{- /* Filter: only useful, and only shown, once articles have different levels */ -}}
+      {{- $levels := slice }}{{ range .Pages }}{{ with .Params.level }}{{ $levels = $levels | append . }}{{ end }}{{ end }}
+      {{- $showFilter := gt (len (uniq $levels)) 1 }}
+      {{- if $showFilter }}
+      <form class="blog-filter" data-article-filter hidden aria-label="Filter articles">
+        <label>Level
+          <select name="level">
+            <option value="">Any</option>
+            {{- range site.Data.article_levels.levels }}{{ if in $levels .id }}
+            <option value="{{ .id }}">{{ .label }}</option>
+            {{- end }}{{ end }}
+          </select>
+        </label>
+        <label>For
+          <select name="audience">
+            <option value="">Everyone</option>
+            {{- range site.Data.article_levels.audiences }}{{ if where $.Pages "Params.audience" "intersect" (slice .id) }}
+            <option value="{{ .id }}">{{ .label }}</option>
+            {{- end }}{{ end }}
+          </select>
+        </label>
+        <p class="blog-filter__status" role="status"></p>
+      </form>
+      {{ partial "article-script.html" . }}
+      {{- end }}
       <div class="blog-list__grid">
         {{ range .Pages.ByDate.Reverse }}
           {{- $post := . -}}
-          <article class="blog-card">
+          {{- $labels := partial "article-labels.html" . -}}
+          <article class="blog-card" data-level="{{ .Params.level }}" data-audience="{{ delimit (.Params.audience | default slice) " " }}">
             {{/* Cover image if available */}}
             {{- with $post.Params.cover }}
             <a href="{{ $post.RelPermalink }}" tabindex="-1" aria-hidden="true">
@@ -25,10 +51,13 @@
             {{- end }}
             <div class="blog-card__body">
               {{/* Category badges */}}
-              {{- with .Params.categories }}
+              {{- if or .Params.categories $labels.level }}
               <div class="blog-card__categories">
-                {{- range first 2 . }}
+                {{- range first 2 .Params.categories }}
                 <span class="blog-card__category">{{ . }}</span>
+                {{- end }}
+                {{- with $labels.level }}
+                <span class="blog-card__category blog-card__category--level">{{ .label }}</span>
                 {{- end }}
               </div>
               {{- end }}

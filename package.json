@@ -1,6 +1,6 @@
 {
   "name": "myportfolio",
-  "version": "1.6.4",
+  "version": "1.7.0",
   "description": "- [Hugo Project Setup in Existing Directory](#hugo-project-setup-in-existing-directory)\r   - [Prerequisites](#prerequisites)\r   - [Initialize Hugo](#initialize-hugo)\r   - [Configuration Steps](#configuration-steps)\r     - [1. Change Directory](#1-change-directory)\r     - [2. Theme Setup](#2-theme-setup)\r     - [3. Configure Your Theme](#3-configure-your-theme)\r     - [4. Create Content](#4-create-content)\r     - [5. Start the Server](#5-start-the-server)\r   - [Build Your Site](#build-your-site)\r   - [Deployment](#deployment)\r   - [Version Control](#version-control)\r   - [Conclusion](#conclusion)",
   "main": "index.js",
   "scripts": {
@@ -82,6 +82,7 @@
     "eslint": "^9.39.3",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-html": "^8.2.1",
+    "js-yaml": "^4.3.3",
     "markdownlint-cli": "^0.50.1",
     "modern-screenshot": "^4.7.0",
     "postcss": "^8.5.3",

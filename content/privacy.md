@@ -26,7 +26,7 @@ portfolio of Isaiah Davis, and the pages of his studio, Isaiah Davis Designs, LL
 | A record of that choice (choice, time, page address) | When you choose | To show what you agreed to and when | Netlify Forms |
 | Your theme preference (light or dark) | When you switch | To keep the theme you picked | Your browser |
 | Contact form: name, email, optional phone, subject, message | When you send it | To reply to you | Netlify Forms and my email |
-| Project inquiry (studio): name, email, company, service, budget range, timeline, message | When you send it | To answer and scope your project | Netlify Forms and my email |
+| Project inquiry (studio): name, email, company, service, budget range, timeline, message, and the link or post that brought you | When you send it | To answer and scope your project | Netlify Forms and my email |
 | Analytics: pages viewed, how you arrived, device and browser type, approximate location | Only if you accept analytics | To see which pages are useful and improve the site | Google Analytics, through Google Tag Manager |
 | Server logs: IP address, browser, time, page | Every visit | To deliver and secure the site | Netlify |
 

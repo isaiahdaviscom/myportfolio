@@ -147,6 +147,48 @@ test.describe('navigation', () => {
   });
 });
 
+test.describe('articles', () => {
+  test('the list filters by level and reader, and says how many are left', async ({ page }) => {
+    await page.goto('/posts/');
+    const cards = page.locator('.blog-card');
+    const total = await cards.count();
+    const filter = page.getByRole('form', { name: 'Filter articles' });
+    await expect(filter.getByRole('status')).toHaveText(`${total} of ${total} articles`);
+
+    await filter.getByLabel('Level').selectOption('deep');
+    const deep = await page.locator('.blog-card[data-level="deep"]').count();
+    await expect(page.locator('.blog-card:visible')).toHaveCount(deep);
+    await expect(filter.getByRole('status')).toHaveText(`${deep} of ${total} articles`);
+
+    await filter.getByLabel('Level').selectOption('');
+    await filter.getByLabel('For').selectOption('designers');
+    const designers = await page.locator('.blog-card[data-audience~="designers"]').count();
+    await expect(page.locator('.blog-card:visible')).toHaveCount(designers);
+  });
+
+  test('an article lists its own sections', async ({ page }) => {
+    await page.goto('/posts/accessibility-is-a-design-constraint/');
+    const links = page.locator('nav[aria-label="Blog post jump links"] a');
+    for (const href of await links.evaluateAll(els => els.map(a => a.getAttribute('href') || '')))
+      await expect(page.locator(`[id="${href.slice(1)}"]`), href).toHaveCount(1);
+    await expect(links.filter({ hasText: 'Focus Management' })).toHaveCount(1);
+  });
+
+  test('demo and folded answers work', async ({ page }) => {
+    await page.goto('/posts/accessibility-is-a-design-constraint/');
+    await dismissCookies(page); // the banner can cover the question
+    const demo = page.locator('[data-contrast-demo]');
+    await demo.getByLabel('Text').fill('#2563eb');
+    await expect(demo.locator('[data-ratio]')).toHaveText('5.17');
+    await expect(demo.locator('[data-needs="4.5"]')).toHaveText('passes');
+
+    const question = page.locator('details.fold--check').first();
+    await expect(question.locator('p').first()).toBeHidden();
+    await question.locator('summary').click();
+    await expect(question.locator('p').first()).toBeVisible();
+  });
+});
+
 test.describe('keyboard', () => {
   test('first Tab reaches the skip link, and it moves focus to the content', async ({
     page,

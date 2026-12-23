@@ -1,0 +1,7 @@
+{{- /*
+  A question whose answer is folded. Usage: {{< check "Does passing mean easy to read?" >}} Answer {{< /check >}}
+  Use the < > form: production strips raw HTML from Markdown, so the % form would lose the question.
+*/ -}}
+<details class="fold fold--check"><summary>{{ .Get 0 }}</summary>
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</details>
