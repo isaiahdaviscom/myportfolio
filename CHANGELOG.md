@@ -4,6 +4,26 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.9.0] - 2026-12-29
+
+### Added
+
+- The social preview tool, which stays off the live site, has an audience selector: local businesses by
+  default, or employers and peers. The posts are edited in the CMS (#137).
+
+### Changed
+
+- Public pages show their main content sooner: smaller font files, styles sent with the page, and
+  homepage card images that wait their turn. In CI, the homepage's Lighthouse performance score went
+  from 82 to 99 (#138).
+- The sign-in widget no longer loads on public pages. Invite and password reset links are passed on to
+  the admin page (#138).
+- CI fails when a page's Lighthouse performance score drops below 85, up from 70 (#138).
+
+### Fixed
+
+- Case study pages no longer scroll down by themselves when they load (#138).
+
 ## [1.8.1] - 2026-12-29
 
 ### Security
