@@ -4,6 +4,13 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.7.1] - 2026-12-28
+
+### Fixed
+
+- The footer no longer says both "Not taking new work" and "Open to work". It follows one setting, and
+  mentions availability only when that setting is "available" (#129).
+
 ## [1.7.0] - 2026-12-23
 
 ### Added
