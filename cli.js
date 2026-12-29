@@ -229,7 +229,7 @@ async function runClean(level) {
 async function runServe(withCms = false, noCss = false, withStorybook = false) {
   const hugoCmd = 'hugo server -D --config hugo.toml,config.development.toml';
   const cssCmd = 'npm run watch';
-  const cmsCmd = 'npx netlify-cms-proxy-server';
+  const cmsCmd = 'npm run cms:local';
   const sbCmd = 'npm run storybook';
 
   const rows = [];
@@ -564,7 +564,7 @@ async function runCms(openBrowser = false) {
     ['\u00b7', 'Admin proxy', col('bold', 'http://localhost:1313/admin/')]
   ]);
   if (openBrowser) await runProcess('npm', ['run', 'cms:admin']);
-  await runProcess('npx', ['netlify-cms-proxy-server']);
+  await runProcess('npm', ['run', 'cms:local']);
 }
 
 // ─── pf status ───────────────────────────────────────────────────────────────
