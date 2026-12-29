@@ -1,0 +1,12 @@
+{{- /*
+  A built stylesheet from static/, written into the page so the first paint waits
+  for no extra request (production only).
+  Input : the path under static/, for example "css/styles.min.css".
+  Use root-relative or data: addresses in url(): relative ones would break here.
+*/ -}}
+{{- $file := printf "static/%s" . -}}
+{{- if not (fileExists $file) -}}
+  {{- errorf "inline-css: %s is missing; run npm run build:prod" $file -}}
+{{- end -}}
+{{- $css := resources.FromString (printf "inline/%s" .) (readFile $file) | minify -}}
+<style>{{ $css.Content | safeCSS }}</style>

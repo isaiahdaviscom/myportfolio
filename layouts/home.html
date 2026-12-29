@@ -89,6 +89,7 @@
       <a href="/portfolio/" class="home-work__view-all">View all projects {{ partial "icon.html" "arrow-right" }}</a>
     </header>
 
+    {{- /* The first screen is text: every card image loads after it, or the text waits (LCP). */}}
     {{- /* no availability card: availability wording waits on decision S4 (register C-112) */}}
     {{- $count   := len $featured }}
     {{- $showCTA := false }}
@@ -100,9 +101,7 @@
         {{- with $p.Params.featured_image }}
         <img src="{{ . }}" alt="{{ $p.Title }}" class="home-work-card__img"
              width="800" height="500"
-             loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}"
-             {{- if eq $i 0 }} fetchpriority="high"{{ end }}
-             decoding="{{ if eq $i 0 }}sync{{ else }}async{{ end }}">
+             loading="lazy" decoding="async">
         {{- else }}
         <div class="home-work-card__fallback" aria-hidden="true">{{ substr $p.Title 0 1 }}</div>
         {{- end }}
