@@ -4,6 +4,13 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.8.1] - 2026-12-29
+
+### Security
+
+- Removed an unused lint plugin that pulled in a vulnerable `domutils`, and updated `semver`. Both are
+  development tools; the site itself was not affected (#135).
+
 ## [1.8.0] - 2026-12-29
 
 ### Added
