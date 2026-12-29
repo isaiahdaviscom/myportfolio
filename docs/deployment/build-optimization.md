@@ -45,7 +45,11 @@ npm run clean:nuclear  # Includes node_modules, requires npm install
 - **Use Case:** Hugo cache issues, report cleanup
 
 ### ☢️ **Nuclear Clean (`npm run clean:nuclear`)**
-**Use for:** Monthly maintenance, major updates
+
+> This also deletes `package-lock.json`, which pins every dependency. Run `git restore package-lock.json`,
+> then `npm ci`, straight after. It is not needed as routine maintenance.
+
+**Use for:** Dependency problems nothing else fixes
 - Removes: Everything including node_modules
 - Requires: `npm install` after cleaning
 - **Speed:** Slow 🐌 (requires reinstall)
@@ -77,7 +81,7 @@ npm run clean:deep && npm run build:prod
 ### Monthly Maintenance
 ```bash
 # Full refresh (once per month)
-npm run clean:nuclear && npm install && npm run build:prod
+npm run clean:deep && npm ci && npm run build:prod
 ```
 
 ## ⚖️ **Pros vs Cons Summary**
@@ -146,3 +150,13 @@ Your existing VS Code tasks can benefit from targeted cleaning:
 5. **Maintenance**: Monthly `npm run clean:nuclear` (full refresh)
 
 This gives you **maximum development speed** with **reliable production builds** and **easy troubleshooting** when needed! 🚀
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [CSS optimization](../development/css-optimization.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

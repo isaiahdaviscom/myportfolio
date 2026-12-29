@@ -108,8 +108,8 @@ See individual guides for environment-specific variables.
 
 ### **Common Issues**
 - **Build fails**: Check [Release process](release-process.md#16-troubleshooting)
-- **CSS not loading**: See [Quick Start](netlify-quick-start.md#quick-troubleshooting) 
-- **Slow builds**: Review [Build Optimization](build-optimization.md#performance-impact-analysis)
+- **CSS not loading**: See [Quick Start](netlify-quick-start.md#-quick-troubleshooting) 
+- **Slow builds**: Review [Build Optimization](build-optimization.md#-performance-impact-analysis)
 - **Environment issues**: Check [Release process](release-process.md#16-troubleshooting)
 
 ### **Getting Help**
@@ -126,3 +126,13 @@ See individual guides for environment-specific variables.
 ---
 
 **Ready to deploy your Hugo portfolio? Start with the [Quick Start Guide](netlify-quick-start.md)! 🚀**
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Environments, pull requests and releases](release-process.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

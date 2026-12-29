@@ -29,7 +29,7 @@ portfolio storybook serve
 # Run Storybook + CSS watch together
 npm run workflow:design
 # or
-portfolio workflow:design
+portfolio design
 ```
 
 ## 📚 Component Stories
@@ -148,3 +148,13 @@ While Storybook provides isolated component development, components can be integ
 **Local Development**: http://localhost:6006  
 **Build Output**: `/storybook-static`  
 **CLI Commands**: Run `portfolio help` for full command list
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [CSS architecture](../docs/development/css-architecture.md)
+
+[Documentation home](../docs/README.md) · [Commands](../docs/commands.md)
+
+<!-- docs-map:end -->

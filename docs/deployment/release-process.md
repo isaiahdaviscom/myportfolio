@@ -496,3 +496,13 @@ and release deliberately. Details: [Netlify credits](netlify-credits.md).
 - [Build optimization](build-optimization.md): cleaning and build performance
 - [`CHANGELOG.md`](../../CHANGELOG.md): what each release changed
 - `netlify.toml`, `scripts/build-pipeline.js`, `scripts/verify-deploy.js`, `.github/workflows/`: the setup itself
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Netlify credits](netlify-credits.md) · [Versioning](../development/versioning.md) · [Deterministic gates](../development/deterministic-gates.md) · [Changelog](../../CHANGELOG.md) · [Deployment overview](README.md) · [Search protection](../development/seo-protection.md) · [CI/CD overview](../ci-cd/README.md) · [CMS usage](../content-management/cms-usage-guide.md) · [Site feedback](../development/feedback-pull.md) · [Studio intake script](../../integrations/google-apps-script/README.md) · [Contributing](../community/contributing.md) · [First Netlify deploy](netlify-quick-start.md) · [GitHub and Netlify setup](github-integration.md) · [Multi-environment strategy](multi-environment.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

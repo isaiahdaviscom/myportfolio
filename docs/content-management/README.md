@@ -162,3 +162,13 @@ CMS:  https://isaiahdavis.com/admin/
 
 *For technical implementation details, see [CMS Implementation Guide](cms-implementation.md).*  
 *For complete setup and usage, see [CMS Usage Guide](cms-usage-guide.md).*
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [CMS usage](cms-usage-guide.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

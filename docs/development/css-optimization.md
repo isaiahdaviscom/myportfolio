@@ -161,3 +161,13 @@ Modify `css-analyzer.js` to scan additional file types or directories.
 - ✅ **Documentation**: Complete usage and maintenance guides
 
 Your Hugo portfolio now has enterprise-level CSS optimization with minimal maintenance overhead and significant performance improvements! 🚀
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Unused CSS](unused-css-analysis.md) · [Build cleaning](../deployment/build-optimization.md) · [CSS architecture](css-architecture.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

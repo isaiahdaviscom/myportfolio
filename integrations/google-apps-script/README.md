@@ -104,3 +104,13 @@ again. It can't spot a second inquiry from someone who already has a lead.
   as a processor before launch (5A.7).
 - Retention: Clients rows carry `retain_until` (3 years after last contact,
   decision S7). Review and delete expired rows and folders yearly.
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Environments, pull requests and releases](../../docs/deployment/release-process.md)
+
+[Documentation home](../../docs/README.md) · [Commands](../../docs/commands.md)
+
+<!-- docs-map:end -->

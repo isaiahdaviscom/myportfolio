@@ -595,3 +595,13 @@ npx lhci server --port=9001 --storage.storageMethod=sql
 ```
 
 This comprehensive Lighthouse CI setup ensures your portfolio meets Google's Core Web Vitals and maintains excellent performance scores! 🚀
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Deterministic gates](../../development/deterministic-gates.md) · [Archived setup proposals](README.md)
+
+[Documentation home](../../README.md) · [Commands](../../commands.md)
+
+<!-- docs-map:end -->

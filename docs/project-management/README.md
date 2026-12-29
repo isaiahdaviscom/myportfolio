@@ -161,3 +161,13 @@ graph LR
 
 *For current project status and recent changes, see [Development Journal](journal.md).*  
 *For technical insights and best practices, see [Knowledge Base](knowledge-base.md).*
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Project journal](journal.md) · [Lessons learned](knowledge-base.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

@@ -715,3 +715,13 @@ module.exports = HealthMonitor;
 - [ ] Disaster recovery testing
 
 This blue-green deployment setup provides enterprise-grade reliability with zero-downtime deployments and instant rollback capabilities! 🔄
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Archived setup proposals](README.md)
+
+[Documentation home](../../README.md) · [Commands](../../commands.md)
+
+<!-- docs-map:end -->

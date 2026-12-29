@@ -283,3 +283,13 @@ After initial setup, deployments are automatic:
 - **GitHub Integration**: [docs.netlify.com/git/repo-permissions-linking](https://docs.netlify.com/git/repo-permissions-linking/)
 
 Your Hugo portfolio is now ready for seamless GitHub → Netlify deployment! 🚀
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Environments, pull requests and releases](release-process.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

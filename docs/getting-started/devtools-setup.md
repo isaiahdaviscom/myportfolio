@@ -124,3 +124,13 @@ chrome --remote-debugging-port=9222 --user-data-dir=./.chrome-debug-profile --di
 - `Ctrl+Shift+I`: DevTools (alternative)
 
 This setup provides a professional development environment with seamless integration between VS Code, Hugo, and Chrome DevTools for efficient web development.
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Getting started](README.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

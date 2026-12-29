@@ -110,3 +110,13 @@ Pass, Fail (with a finding), Fixed (failed, then fixed in this review), or **NVD
 1. Every row has a result; every Fail has a merged fix or a written exception.
 2. Update `/engineering/` (Accessibility and Known limitations) with the date and scope.
 3. Keep the wording: "Reviewed manually against WCAG 2.2 AA on <date> (scope: …)".
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Deterministic gates](../development/deterministic-gates.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

@@ -225,3 +225,13 @@ For detailed implementation of future enhancements, see [Future Enhancements Gui
 ---
 
 *CI/CD pipeline is fully operational and continuously improving with each iteration.*
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Deterministic gates](../development/deterministic-gates.md) · [CI/CD overview](README.md) · [Advanced testing ideas](advanced-features.md) · [Future automation ideas](future-enhancements.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

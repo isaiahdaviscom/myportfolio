@@ -62,3 +62,13 @@ Consequences of the move:
 3. **Check Usage & billing before a release**, given the reported credit glitches.
 4. **Watch bandwidth on the live site.** Each GB served costs 20 credits; keep images
    optimised (WebP) and pages light.
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Environments, pull requests and releases](release-process.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->
