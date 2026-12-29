@@ -237,6 +237,7 @@ Rarely needed; most run behind the commands above.
 | `scripts/css-optimizer.js` | Older one-off CSS optimizer. The build pipeline replaces it |
 | `scripts/concurrent.js` | Runs several commands at once |
 | `scripts/serve.js` | The small web server behind `serve`: `node scripts/serve.js <folder> <port>` |
+| `scripts/cms-shared.js` | What `npm run dev:cms:shared` runs |
 | `scripts/build-pipeline.js`, `scripts/migrate-to-prod.js`, `scripts/clean-command.js` | Behind `build`, `migrate` and `clean` |
 | `scripts/css-analyzer.js`, `scripts/css-cleanup.js`, `scripts/unused-css-detector.js` | Behind the CSS tools |
 | `scripts/token-lint.js`, `scripts/contracts.js`, `scripts/build-diff.js`, `scripts/performance-test.js` | Behind the checks |
