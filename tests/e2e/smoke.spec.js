@@ -196,6 +196,31 @@ test('the footer never says both open and not open to work', async ({ page }) =>
   expect(text).toMatch(/typical response/i);
 });
 
+test('no page claims availability unless the setting says so', async ({ page }) => {
+  const claim =
+    /open to (new |full-time|contract|work)|available (for|now)|currently (available|accepting)/i;
+  for (const path of [
+    '/',
+    '/about/',
+    '/contact/',
+    '/links/',
+    '/posts/why-i-reach-for-vanilla-js-first/'
+  ]) {
+    await page.goto(path);
+    const text = await page.locator('body').evaluate(body => {
+      const copy = /** @type {HTMLElement} */ (body.cloneNode(true));
+      copy.querySelectorAll('script, style').forEach(el => el.remove());
+      return copy.textContent.replace(/\s+/g, ' ');
+    });
+    expect(text, path).not.toMatch(claim);
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description, path).not.toMatch(claim);
+  }
+  for (const path of ['/llms.txt', '/llms-full.txt']) {
+    expect(await (await page.request.get(path)).text(), path).not.toMatch(claim);
+  }
+});
+
 test.describe('keyboard', () => {
   test('first Tab reaches the skip link, and it moves focus to the content', async ({
     page,

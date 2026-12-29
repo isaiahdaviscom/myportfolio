@@ -65,5 +65,4 @@ to deliver outcomes that matter to the business.
 
 **Résumé:** [view or print it](/resume/).
 
-**Currently:** Open to new full-time, contract, and freelance opportunities. Chicago-based;
-remote-friendly.
+**Based in:** Chicago; remote-friendly.

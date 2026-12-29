@@ -145,5 +145,5 @@ debugging a dependency conflict is an hour you spend building something that mat
 
 ---
 
-*Want to talk through a framework choice for your specific context? [I'm available for
-consulting engagements](/contact/) — happy to work through the trade-offs.*
+*Want to talk through a framework choice for your specific context? [Send me a
+message](/contact/) — happy to work through the trade-offs.*

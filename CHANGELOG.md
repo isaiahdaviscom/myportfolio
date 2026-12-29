@@ -4,6 +4,17 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [Unreleased]
+
+### Added
+
+- A command catalog, and guides that link to each other, with a check that keeps the links working (#131).
+
+### Changed
+
+- No page says "open to work" or "available" unless the availability setting is "available". The
+  About, Contact, Home and Links pages, the stories panel and the files for AI assistants are neutral.
+
 ## [1.7.1] - 2026-12-28
 
 ### Fixed

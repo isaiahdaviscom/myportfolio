@@ -73,14 +73,15 @@
             </ul>
           </div>
 
-          {{/* Availability */}}
+          {{/* Availability wording only when the setting says "available"; otherwise reply time alone */}}
+          {{- $isAvailable := eq (site.Data.settings.availability_mode | default "auto") "available" }}
           <div class="availability-badge">
             <div class="availability-badge__header">
               <span class="availability-badge__dot" aria-hidden="true"></span>
-              <p class="availability-badge__label">Open to new work</p>
+              <p class="availability-badge__label">{{ cond $isAvailable "Open to new work" "I read every message" }}</p>
             </div>
             <p class="availability-badge__body">
-              Currently accepting freelance, contract, and full-time opportunities.
+              {{ if $isAvailable }}Currently accepting freelance, contract, and full-time opportunities.{{ end }}
               Typical response time: <strong>1 business day</strong>.
             </p>
           </div>

@@ -3,7 +3,7 @@
 {{- $about := site.GetPage "/about" -}}
 # {{ $r.name }} — full context
 
-> {{ $r.name }} is a {{ $r.jobTitle }} based in {{ $r.location.city }}, {{ $r.location.regionName }}, {{ $r.location.countryName }} ({{ $r.workMode | lower }}). Available for freelance, contract and full-time work.
+> {{ $r.name }} is a {{ $r.jobTitle }} based in {{ $r.location.city }}, {{ $r.location.regionName }}, {{ $r.location.countryName }} ({{ $r.workMode | lower }}).
 
 Canonical site: {{ "/" | absURL }} · Contact: {{ $r.email }} · LinkedIn: {{ $r.linkedin }} · GitHub: {{ $r.github }}
 

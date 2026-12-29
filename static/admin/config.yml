@@ -514,7 +514,7 @@ collections:
           - label: 'Availability Mode'
             name: 'availability_mode'
             widget: 'select'
-            hint: 'Controls the coloured ring and status dot in the site header'
+            hint: 'Controls the header ring and all availability wording. Only "Available" says the site is open to work.'
             options:
               - { label: '🕐 Auto — follow business hours (Mon–Fri 9 AM–6 PM CT)', value: 'auto' }
               - { label: '🟢 Available — force gradient ring on', value: 'available' }
@@ -539,7 +539,7 @@ collections:
             name: 'away_message'
             widget: 'string'
             required: false
-            hint: 'Optional — overrides the default next-open text in the stories panel. Leave blank to use automatic text.'
+            hint: 'Optional — shown in the stories panel only when the mode is Away. Leave blank to use automatic text.'
           - label: 'Available Label'
             name: 'available_label'
             widget: 'string'
