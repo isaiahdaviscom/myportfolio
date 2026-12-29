@@ -85,7 +85,8 @@ breaks: [rolling back](deployment/release-process.md#12-rolling-back).
 |---|---|---|
 | `node cli.js serve` | Site and styles together, rebuilt as you edit | `localhost:1313`. The easiest way to work |
 | `npm run dev:full` | The same, plus the local editor | Adds the CMS proxy |
-| `npm run dev:cms` | Site and local editor, no style rebuilds | For writing |
+| `npm run dev:cms` | Site and editor, saving to your own files | For writing. No sign-in |
+| `npm run dev:cms:shared` | Site and editor, saving to GitHub | Saving opens a public draft pull request ([how](content-management/cms-usage-guide.md#shared-content)) |
 | `npm run hugo` | Site only, drafts included | |
 | `npm run watch` | Rebuilds styles when CSS changes | Run beside `npm run hugo` |
 | `npm run start` | Styles, then site | On Windows the site waits for the first part, which never ends. Use `node cli.js serve` |
