@@ -78,8 +78,8 @@
           <span id="slide-status-dot" class="stories-status-indicator stories-status-indicator--closed"></span>
           <span id="slide-status-text">Checking…</span>
         </span>
-        <h2 id="stories-headline" class="stories-headline">Available for<br />new work.</h2>
-        <p id="stories-subtext" class="stories-subtext">Mon–Fri · 9 AM–6 PM CT<br />Response within 24 hours.</p>
+        <h2 id="stories-headline" class="stories-headline">Have a question<br />or an idea?</h2>
+        <p id="stories-subtext" class="stories-subtext">Mon–Fri · 9 AM–6 PM CT<br />Typical response: 1 business day.</p>
         <a href="/contact" class="stories-cta" id="stories-cta-btn">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -286,7 +286,7 @@
       if (day === 6) return 'Back Mon 9 AM CT'; // Saturday
       if (h < 9) return 'Opens today at 9 AM CT';
       if (h >= 18) return day === 5 ? 'Back Mon 9 AM CT' : 'Back tomorrow 9 AM CT';
-      return 'Available now';
+      return 'Online now';
     }
 
     /* ── DOM refs ─────────────────────────────── */
@@ -409,22 +409,23 @@
 
       /* Header text label */
       if (label) {
-        label.textContent = open ? 'Available now' : nextOpenText();
+        label.textContent = open ? 'Online now' : nextOpenText();
         label.className = 'text-xs truncate ' + (open ? 'availability-open' : 'availability-closed');
       }
 
       /* Slide 0 content */
       if (open) {
         slideDot.className = 'stories-status-indicator stories-status-indicator--open';
-        slideTxt.textContent = 'Available now';
-        setLines(slideHead, ['Available for', 'new work.']);
-        setLines(slideSub, ['Mon\u2013Fri \u00b7 9\u202fAM\u20136\u202fPM CT', 'Response within 24 hours.']);
+        /* Only the explicit setting claims availability for work; office hours don't. */
+        slideTxt.textContent = mode === 'available' ? 'Available now' : 'Online now';
+        setLines(slideHead, mode === 'available' ? ['Available for', 'new work.'] : ['Have a question', 'or an idea?']);
+        setLines(slideSub, ['Mon\u2013Fri \u00b7 9\u202fAM\u20136\u202fPM CT', 'Typical response: 1 business day.']);
         slideCtaBtn.style.display = '';
       } else {
         slideDot.className = 'stories-status-indicator stories-status-indicator--closed';
         slideTxt.textContent = 'Currently away';
-        setLines(slideHead, ['Open to new', 'opportunities.']);
-        var customMsg = ring.getAttribute('data-away-message');
+        setLines(slideHead, ['Have a question', 'or an idea?']);
+        var customMsg = mode === 'away' ? ring.getAttribute('data-away-message') : '';
         var awayLine  = customMsg ? customMsg : nextOpenText() + '.';
         setLines(slideSub, [awayLine, 'Leave a message any time.']);
         slideCtaBtn.style.display = '';
