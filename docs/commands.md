@@ -85,7 +85,8 @@ breaks: [rolling back](deployment/release-process.md#12-rolling-back).
 |---|---|---|
 | `node cli.js serve` | Site and styles together, rebuilt as you edit | `localhost:1313`. The easiest way to work |
 | `npm run dev:full` | The same, plus the local editor | Adds the CMS proxy |
-| `npm run dev:cms` | Site and local editor, no style rebuilds | For writing |
+| `npm run dev:cms` | Site and editor, saving to your own files | For writing. No sign-in |
+| `npm run dev:cms:shared` | Site and editor, saving to GitHub | Saving opens a public draft pull request ([how](content-management/cms-usage-guide.md#shared-content)) |
 | `npm run hugo` | Site only, drafts included | |
 | `npm run watch` | Rebuilds styles when CSS changes | Run beside `npm run hugo` |
 | `npm run start` | Styles, then site | On Windows the site waits for the first part, which never ends. Use `node cli.js serve` |
@@ -236,6 +237,7 @@ Rarely needed; most run behind the commands above.
 | `scripts/css-optimizer.js` | Older one-off CSS optimizer. The build pipeline replaces it |
 | `scripts/concurrent.js` | Runs several commands at once |
 | `scripts/serve.js` | The small web server behind `serve`: `node scripts/serve.js <folder> <port>` |
+| `scripts/cms-shared.js` | What `npm run dev:cms:shared` runs |
 | `scripts/build-pipeline.js`, `scripts/migrate-to-prod.js`, `scripts/clean-command.js` | Behind `build`, `migrate` and `clean` |
 | `scripts/css-analyzer.js`, `scripts/css-cleanup.js`, `scripts/unused-css-detector.js` | Behind the CSS tools |
 | `scripts/token-lint.js`, `scripts/contracts.js`, `scripts/build-diff.js`, `scripts/performance-test.js` | Behind the checks |
