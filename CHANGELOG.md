@@ -4,7 +4,7 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
-## [Unreleased]
+## [1.8.0] - 2026-12-29
 
 ### Added
 
