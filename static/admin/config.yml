@@ -552,6 +552,139 @@ collections:
             required: false
             hint: "Text shown in the status pill on the About page when availability_mode is 'away'. Pill colour also switches to amber."
 
+      - label: 'Social audiences'
+        name: 'social_audiences'
+        file: 'data/social_audiences.yaml'
+        fields:
+          - label: 'Audiences'
+            name: 'audiences'
+            widget: 'list'
+            label_singular: 'Audience'
+            min: 1
+            hint: 'Used by the social preview tool on the develop site. The first audience is the default; drag to reorder.'
+            summary: '{{fields.label}} · {{fields.platform}}'
+            fields:
+              - { label: 'Name', name: 'label', widget: 'string' }
+              - {
+                  label: 'ID',
+                  name: 'id',
+                  widget: 'string',
+                  pattern: ['^[a-z0-9-]+$', 'Lowercase letters, numbers and hyphens only'],
+                  hint: 'Short and unique. Leave it alone once set.'
+                }
+              - label: 'Platform'
+                name: 'platform'
+                widget: 'select'
+                default: 'instagram'
+                hint: 'Sets the caption limit and the campaign tags on links.'
+                options:
+                  - { label: 'Instagram', value: 'instagram' }
+                  - { label: 'LinkedIn', value: 'linkedin' }
+              - {
+                  label: 'Description',
+                  name: 'description',
+                  widget: 'text',
+                  required: false,
+                  hint: 'Who they are and how to speak to them. Shown in the tool.'
+                }
+              - {
+                  label: 'Warn when an employer is named',
+                  name: 'warn_employers',
+                  widget: 'boolean',
+                  default: true,
+                  required: false
+                }
+              - {
+                  label: 'Last slide heading',
+                  name: 'closing',
+                  widget: 'string',
+                  default: 'Read the case study',
+                  hint: 'Small heading above the project name and link.'
+                }
+              - {
+                  label: 'Default next step',
+                  name: 'next_step',
+                  widget: 'string',
+                  required: false,
+                  hint: 'Ends the caption of projects that have no post below.'
+                }
+              - {
+                  label: 'Default search phrase',
+                  name: 'keywords',
+                  widget: 'string',
+                  required: false
+                }
+              - {
+                  label: 'Default hashtags',
+                  name: 'hashtags',
+                  widget: 'list',
+                  required: false,
+                  hint: "Separate with commas, no #. Up to 5 are used. Leave empty to use the project's tags."
+                }
+              - { label: 'Profile name', name: 'profile_name', widget: 'string', required: false }
+              - {
+                  label: 'Profile bio',
+                  name: 'bio',
+                  widget: 'text',
+                  required: false,
+                  hint: 'Up to 150 characters.'
+                }
+              - label: 'Posts'
+                name: 'posts'
+                widget: 'list'
+                label_singular: 'Post'
+                required: false
+                collapsed: true
+                summary: '{{fields.project}} · {{fields.hook}}'
+                hint: 'Wording for one project and this audience. Use only claims already on the case study.'
+                fields:
+                  - {
+                      label: 'Project ID',
+                      name: 'project',
+                      widget: 'string',
+                      pattern: ['^IDD-[0-9]{3}$', 'Use the form IDD-005'],
+                      hint: 'Shown on the case study and in the tool, for example IDD-005.'
+                    }
+                  - {
+                      label: 'Hook',
+                      name: 'hook',
+                      widget: 'string',
+                      hint: 'The line on the first slide.'
+                    }
+                  - {
+                      label: 'Intro',
+                      name: 'intro',
+                      widget: 'string',
+                      required: false,
+                      hint: 'Under the hook when the post opens with an image cover.'
+                    }
+                  - {
+                      label: 'Caption',
+                      name: 'caption',
+                      widget: 'text',
+                      hint: 'No hashtags or project link: the tool adds them.'
+                    }
+                  - { label: 'Search phrase', name: 'keywords', widget: 'string', required: false }
+                  - {
+                      label: 'Hashtags',
+                      name: 'hashtags',
+                      widget: 'list',
+                      required: false,
+                      hint: 'Separate with commas, no #. Up to 5 are used.'
+                    }
+                  - label: 'Slides'
+                    name: 'slides'
+                    widget: 'list'
+                    label_singular: 'Slide'
+                    required: false
+                    collapsed: true
+                    summary: '{{fields.title}}'
+                    hint: 'Between the hook and the last slide. Case studies only: a series uses its own parts.'
+                    fields:
+                      - { label: 'Small heading', name: 'eyebrow', widget: 'string' }
+                      - { label: 'Headline', name: 'title', widget: 'string' }
+                      - { label: 'Body', name: 'text', widget: 'text', required: false }
+
   # ---------------------------------------------------------------------------
   # SITE PAGES
   # ---------------------------------------------------------------------------

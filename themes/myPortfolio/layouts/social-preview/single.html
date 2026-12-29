@@ -40,7 +40,7 @@
 {{- end }}
 
 <div class="social" data-social>
-  <script type="application/json" data-social-content>{{ dict "cases" $items "series" $series "studio" (dict "name" site.Data.site.studio.name "path" site.Data.site.studio.path "launched" site.Data.site.studio.launched "pillars" site.Data.site.studio.pillars) "studioShare" (site.Data.site.social.instagram_studio_share | default 50) | jsonify | safeJS }}</script>
+  <script type="application/json" data-social-content>{{ dict "cases" $items "series" $series "studio" (dict "name" site.Data.site.studio.name "path" site.Data.site.studio.path "launched" site.Data.site.studio.launched "pillars" site.Data.site.studio.pillars) "audiences" (site.Data.social_audiences.audiences | default slice) "studioShare" (site.Data.site.social.instagram_studio_share | default 50) | jsonify | safeJS }}</script>
 
   <header class="social__header">
     <p class="social__eyebrow">Development only · nothing is uploaded or posted</p>
@@ -50,6 +50,25 @@
 
   <div class="social__layout">
     <form class="social__editor" data-editor novalidate>
+      <fieldset class="social__group">
+        <legend>Audience</legend>
+        <label class="social__field">
+          <span>Who is this post for?</span>
+          <select data-audience></select>
+          <small data-audience-note></small>
+        </label>
+        <div role="alert">
+          <div data-audience-confirm hidden>
+            <p class="social__hint">You edited this post. Replace the caption and slides with the wording for the new audience?</p>
+            <div class="social__row">
+              <button type="button" class="btn-secondary" data-audience-replace>Replace</button>
+              <button type="button" class="btn-secondary" data-audience-keep>Keep my edits</button>
+            </div>
+          </div>
+        </div>
+        <small class="social__hint">Sets the wording, hashtags and link tags. Edit the defaults in the CMS: Site Settings → Social audiences.</small>
+      </fieldset>
+
       <fieldset class="social__group">
         <legend>Brand</legend>
         <div class="social__segmented" role="radiogroup" aria-label="Brand">
@@ -204,7 +223,7 @@
           <textarea rows="3" maxlength="150" data-bio placeholder="Up to 150 characters"></textarea>
         </label>
         <div class="social__row">
-          <button type="button" class="btn-secondary" data-bio-draft="professional">Professional bio draft</button>
+          <button type="button" class="btn-secondary" data-bio-draft="professional">Bio draft for this audience</button>
           <button type="button" class="btn-secondary" data-bio-draft="studio">Studio bio draft</button>
         </div>
         <small class="social__hint">The profile link is the tagged “Profile link” above. Check the Profile tab.</small>
@@ -238,6 +257,7 @@
         <button type="button" role="tab" id="tab-search" aria-selected="false" aria-controls="view-panel" data-view="search" tabindex="-1">Search</button>
       </div>
       <div class="social__phone" id="view-panel" role="tabpanel" aria-labelledby="tab-feed" data-phone></div>
+      <p class="social__note" data-platform-note hidden>This audience is set to LinkedIn. The preview still shows Instagram's layout and crops; the caption limit and link tags are LinkedIn's.</p>
       <p class="social__note">A simulation based on published 2026 crop sizes. Instagram changes its layout often: check the first upload of a new format in the app.</p>
     </section>
   </div>

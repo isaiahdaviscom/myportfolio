@@ -18,7 +18,14 @@ export const SPECS = {
   reelSafe: { top: 220, bottom: 440, right: 150, left: 40 },
   /** Areas a Story's top bar and reply bar cover (px of 1080 × 1920). Guides differ. */
   storySafe: { top: 250, bottom: 340 },
-  captionMax: 2200,
+  /**
+   * Post text limits per platform. LinkedIn publishes no "see more" cut-off; guides
+   * give about 140 to 210 characters, so this uses the lower figure.
+   */
+  platforms: {
+    instagram: { name: 'Instagram', captionMax: 2200, captionPreview: 125 },
+    linkedin: { name: 'LinkedIn', captionMax: 3000, captionPreview: 140 }
+  },
   captionPreview: 125,
   hashtagMax: 5,
   slideMax: 20
