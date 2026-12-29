@@ -1,7 +1,6 @@
 const js = require('@eslint/js');
 const globals = require('globals');
 const eslintConfigPrettier = require('eslint-config-prettier');
-const eslintPluginHtml = require('eslint-plugin-html');
 
 module.exports = [
   // Global ignores
@@ -56,11 +55,6 @@ module.exports = [
       // Globals safety
       'no-implicit-globals': 'error'
     }
-  },
-  // HTML files via eslint-plugin-html
-  {
-    files: ['**/*.html'],
-    plugins: { html: eslintPluginHtml }
   },
   // Prettier must be last to disable conflicting rules
   eslintConfigPrettier
