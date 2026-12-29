@@ -81,16 +81,6 @@
   {{- if and (eq hugo.Environment "production") (not (eq .Kind "term")) (not (eq .Kind "taxonomy")) }}
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   {{- end }}
-  {{- if .IsHome }}
-  {{- /* Preload the first portfolio image by weight — LCP element on the home page */}}
-  {{- $portfolioPages := where .Site.RegularPages "Section" "portfolio" }}
-  {{- $lcp := sort $portfolioPages ".Params.weight" | first 1 }}
-  {{- range $lcp }}
-    {{- with .Params.featured_image }}<link rel="preload" as="image" href="{{ . }}" fetchpriority="high">
-    {{- else }}{{- with .Params.cover }}<link rel="preload" as="image" href="{{ . }}" fetchpriority="high">
-    {{- end }}{{- end }}
-  {{- end }}
-  {{- end }}
   <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} Feed"
     href="{{ .Site.BaseURL }}index.xml">
   <meta name="author" content="{{ .Site.Params.author }}">
@@ -126,9 +116,18 @@
   })();
   </script>
 
-  <!-- Stylesheets with cache busting -->
+  {{- /* Netlify Identity e-mail links (invite, password reset) open the home page. Only
+       /admin/ loads the login widget, so pass them on with their token. */}}
+  {{- if eq hugo.Environment "production" }}
+  <script>
+  if (/^#\/?(invite|recovery|confirmation|email_change|access)_token=/.test(location.hash))
+    location.replace('/admin/' + location.hash);
+  </script>
+  {{- end }}
+
+  <!-- Stylesheets -->
   {{ if eq hugo.Environment "production" }}
-  <link rel="stylesheet" href="{{ partial "asset-url.html" "css/styles.min.css" }}">
+  {{ partialCached "inline-css.html" "css/styles.min.css" "css/styles.min.css" }}
   {{ else }}
   {{- /* Development: Add timestamp for cache busting */ -}}
   <link rel="stylesheet" href="/css/styles.css?v={{ now.Unix }}">
@@ -252,22 +251,6 @@
   {{ partialCached "foot/js.html" . }}
   {{ end }}
 
-  {{- /* Netlify Identity for CMS Authentication */ -}}
-  {{- if eq hugo.Environment "production" }}
-  <!-- Netlify Identity Widget -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-  <script>
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", user => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
-  </script>
-  {{ end }}
 
 </body>
 
