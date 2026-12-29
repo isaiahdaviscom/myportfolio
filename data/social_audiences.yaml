@@ -1,0 +1,195 @@
+# Audiences for the social preview tool (/social-preview/, development only).
+# Edit in the CMS: Site Settings → Social audiences. The first audience is the default.
+# Every claim here must already be on the case study or in the evidence register.
+audiences:
+  - id: business
+    label: 'Local businesses'
+    platform: instagram
+    description: 'Owners of small local businesses. Lead with their problem, in plain words, and end with one thing to try.'
+    warn_employers: true
+    closing: 'See how I did it'
+    next_step: 'Save this for your next website update.'
+    keywords: 'small business website'
+    hashtags: ['smallbusinesswebsite', 'chicagosmallbusiness', 'webdesign']
+    profile_name: 'Isaiah Davis | Web Designer'
+    bio: |-
+      Websites and branding, designed and built in Chicago
+      Practical tips for small businesses
+      Recent work ↓
+    posts:
+      - project: 'IDD-005'
+        hook: "Is your website slow on your customers' phones?"
+        intro: "What I learned rebuilding a barbershop's website."
+        caption: |-
+          Is your website slow on your customers' phones? I tested a barbershop site I built in 2023, and mine was.
+
+          So I rebuilt it with smaller images, less code, and services and prices the owner can edit without a developer.
+
+          In lab tests, the mobile speed score went from 51 to 87. The rebuild isn't live yet, so these aren't results from real visitors.
+
+          Save this and test your own site on mobile data today.
+        keywords: 'small business website'
+        hashtags: ['smallbusinesswebsite', 'chicagosmallbusiness', 'barbershopowner', 'webdesign']
+        slides:
+          - eyebrow: 'The problem'
+            title: 'My own first version was slow'
+            text: 'It worked, but the home page was 2.9 MB and slow on phones.'
+          - eyebrow: 'The fix'
+            title: 'Smaller images, less code'
+            text: 'The owner can also edit services and prices without a developer.'
+          - eyebrow: 'The test'
+            title: 'Mobile speed score: 51 to 87'
+            text: "The page is 76% smaller. These are lab tests; the rebuild isn't live yet."
+          - eyebrow: 'Try this today'
+            title: 'Open your site with Wi-Fi off'
+            text: 'Use your phone. Can you find your prices and book easily?'
+      - project: 'IDD-006'
+        hook: 'Does your brand look the same everywhere?'
+        intro: 'Brand and website design for an artisan candle maker.'
+        caption: |-
+          Does your brand look the same everywhere your customers find you?
+
+          For Love is Like a Candle, an artisan candle brand, I worked on both the brand and the website design.
+
+          Try this: put your packaging, your website and your latest post side by side. Do they look like one business?
+
+          Save this for the next time you update any of them.
+        keywords: 'small business brand'
+        hashtags:
+          ['smallbusinessbranding', 'chicagosmallbusiness', 'makersofinstagram', 'webdesign']
+        slides:
+          - eyebrow: 'The project'
+            title: 'An artisan candle brand'
+            text: 'I worked on both the brand and the website design.'
+          - eyebrow: 'Why it matters'
+            title: 'Customers meet you in many places'
+            text: 'Your packaging, website and posts should look like one business.'
+          - eyebrow: 'Try this today'
+            title: 'Put all three side by side'
+            text: 'Do the colors, lettering and logo match?'
+      - project: 'IDD-007'
+        hook: 'Can a hungry customer find your menu fast?'
+        intro: 'Brand and website design for a comfort food concept.'
+        caption: |-
+          Can a hungry customer find your menu fast? Open your website on your phone and time it.
+
+          Check three things: the menu, your hours, and how to order or visit.
+
+          I thought about food businesses like this when I worked on the brand and website design for Mac N Cheese Bar, a Chicago-area comfort food concept.
+
+          Save this and try it before your next busy weekend.
+        keywords: 'restaurant website'
+        hashtags: ['restaurantwebsite', 'chicagosmallbusiness', 'restaurantowner', 'webdesign']
+        slides:
+          - eyebrow: 'Try this today'
+            title: 'Open your site on your phone'
+            text: 'Time how long it takes to find the menu.'
+          - eyebrow: 'Then check'
+            title: 'Hours, and how to order'
+            text: 'A visitor should not have to search for either.'
+          - eyebrow: 'The project'
+            title: 'A Chicago-area food concept'
+            text: 'I worked on the brand and website design for Mac N Cheese Bar.'
+      - project: 'IDD-004'
+        hook: 'Does your website work on a slow connection?'
+        intro: 'My own site is where I practice what I recommend.'
+        caption: |-
+          Does your website work on a slow connection? That's often where your link gets opened.
+
+          My own site is where I practice what I recommend: optimized images, very little code, and automated checks for accessibility.
+
+          Try this: turn off Wi-Fi and open your home page. What appears first, and is it useful?
+
+          Save this for your next website update.
+        keywords: 'small business website'
+        hashtags: ['smallbusinesswebsite', 'chicagosmallbusiness', 'webdesign']
+        slides:
+          - eyebrow: 'Why it matters'
+            title: 'Not everyone has fast internet'
+            text: 'A fast site matters most on a slow connection.'
+          - eyebrow: 'What I do'
+            title: 'Optimized images, very little code'
+            text: 'I test these ideas on my own site first.'
+          - eyebrow: 'Try this today'
+            title: 'Turn off Wi-Fi, open your site'
+            text: 'What appears first, and is it useful?'
+  - id: peers
+    label: 'Employers and peers'
+    platform: linkedin
+    description: 'Hiring managers, designers and developers. Lead with a decision or a lesson, and say exactly what you did.'
+    warn_employers: false
+    closing: 'Read the case study'
+    next_step: 'What would you have done differently?'
+    keywords: 'frontend developer'
+    hashtags: []
+    profile_name: 'Isaiah Davis'
+    bio: |-
+      Frontend developer and designer · Chicago
+      Design systems, accessibility, performance
+      Case studies and writing ↓
+    posts:
+      - project: 'IDD-001'
+        hook: 'A design system needs an owner and a teacher'
+        intro: 'Lessons from my work as a Frontend Developer.'
+        caption: |-
+          A design system needs an owner and a teacher. Components alone don't create consistency.
+
+          At S&C Electric Company, I led our design system's design and governance and trained developers to use it. Governance settles what belongs. Training gets people using it the same way.
+
+          Who owns the design system on your team?
+        keywords: 'design system'
+        hashtags: ['designsystems', 'frontenddevelopment', 'webaccessibility', 'figma']
+        slides:
+          - eyebrow: 'The owner'
+            title: 'Someone decides what belongs'
+            text: "I led the system's design and governance: what goes in, how it's used and how changes are reviewed."
+          - eyebrow: 'The teacher'
+            title: 'Training gets it used'
+            text: 'I trained developers on the system and on working from Figma.'
+          - eyebrow: 'Beyond components'
+            title: 'Consent and accessibility are frontend work, too'
+            text: 'I led the consent management rollout and do accessibility work aligned with WCAG AA.'
+      - project: 'IDD-002'
+        hook: 'Migrations succeed through training'
+        intro: 'Lessons from my work as a Web Designer at IGA.'
+        caption: |-
+          Migrations succeed through training. Moving to new platforms was the easy part.
+
+          At IGA, I led a cloud migration and trained non-technical staff on SharePoint. I also built HubSpot templates and modules so marketing could create pages themselves.
+
+          What has helped your team adopt a new tool?
+        keywords: 'cloud migration'
+        hashtags: ['marketingtechnology', 'hubspot', 'webdesign']
+        slides:
+          - eyebrow: 'Migration'
+            title: 'The platform was the easy part'
+            text: 'I led the move to cloud platforms and trained non-technical staff on SharePoint.'
+          - eyebrow: 'Self-service'
+            title: 'Templates marketing could build with'
+            text: 'I built HubSpot templates and modules so the team could create pages themselves.'
+          - eyebrow: 'Measurement'
+            title: 'Reporting starts with the tag setup'
+            text: 'I integrated Google Analytics and Tag Manager on retailer e-commerce sites.'
+      - project: 'IDD-005'
+        hook: 'I audited my own site two years later'
+        intro: 'Why I rebuilt a Next.js site in Preact and Vite.'
+        caption: |-
+          I audited a site I built two years earlier. It scored 51 for mobile performance in Lighthouse.
+
+          I had used a full React framework for what is mostly a brochure site. I rebuilt it in Preact and Vite, converted the images to WebP and moved the content into a Git-based CMS.
+
+          The score rose to 87 and page weight fell 76%. These are lab results, a median of three runs; the rebuild isn't deployed yet.
+
+          When did you last measure something you shipped years ago?
+        keywords: 'web performance'
+        hashtags: ['webperformance', 'frontenddevelopment', 'preact', 'webaccessibility']
+        slides:
+          - eyebrow: 'Measure'
+            title: '51 for mobile performance'
+            text: 'My 2023 Next.js build had about five seconds of main-thread blocking and a 2.9 MB home page.'
+          - eyebrow: 'Decide'
+            title: 'Choose the stack for the site'
+            text: 'It is mostly a brochure site, so I moved to Preact, Vite and a Git-based CMS.'
+          - eyebrow: 'Verify'
+            title: '87, with 76% less page weight'
+            text: "Lighthouse lab data, median of three mobile runs. The rebuild isn't deployed yet."

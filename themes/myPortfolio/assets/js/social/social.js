@@ -31,7 +31,22 @@ const $ = sel => /** @type {any} */ (root.querySelector(sel));
 const content = JSON.parse($('[data-social-content]').textContent);
 const STORE = 'social-preview-draft';
 
+/**
+ * @typedef {{project:string, hook?:string, intro?:string, caption?:string, keywords?:string, hashtags?:string[], slides?:{eyebrow?:string, title?:string, text?:string}[]}} AudiencePost
+ * @typedef {{id:string, label:string, platform:string, description?:string, warn_employers?:boolean, closing?:string, next_step?:string, keywords?:string, hashtags?:string[], profile_name?:string, bio?:string, posts?:AudiencePost[]}} Audience
+ */
+
+/** From data/social_audiences.yaml, edited in the CMS. The first one is the default. */
+/** @type {Audience[]} */
+const audiences = content.audiences?.length
+  ? content.audiences
+  : [{ id: 'general', label: 'General', platform: 'instagram' }];
+
 const state = {
+  /** id of the chosen audience: wording, hashtags and platform */
+  audience: audiences[0].id,
+  /** the caption or slide text was edited since it was filled in */
+  edited: false,
   /** 'professional' or 'studio': slide colours, wordmark and which content is offered */
   brand: 'professional',
   format: 'post',
@@ -54,6 +69,18 @@ const PLAN_MAX = 9;
 
 const size = () =>
   SPECS.sizes[state.format === 'reel' || state.format === 'story' ? state.format : state.ratio];
+const audience = () => audiences.find(a => a.id === state.audience) || audiences[0];
+const platformId = () => (audience().platform === 'linkedin' ? 'linkedin' : 'instagram');
+const platform = () => SPECS.platforms[platformId()];
+/** The wording written for a project and the chosen audience, if there is any. */
+const postFor = item =>
+  item?.code ? (audience().posts || []).find(p => p.project === item.code) : undefined;
+/** The case study or series the post starts from. */
+function sourceItem() {
+  const [kind, index] = state.source.split(':');
+  if (kind === 'own') return undefined;
+  return (kind === 'case' ? content.cases : content.series)[Number(index)];
+}
 const bottomInset = () => (state.format === 'story' ? SPECS.storySafe.bottom : 0);
 
 /* ── Project ID ────────────────────────────────────────────────────────── */
@@ -95,16 +122,22 @@ function linkPath() {
 }
 
 /**
- * One link per place it is used. Captions can't hold clickable links, so the
+ * One link per place it is used. Instagram captions can't hold clickable links, so the
  * caption gets the short form to type; the profile link and the Story link
  * sticker get the full link with campaign tags (Netlify keeps the query string
  * through the short-link redirects).
  */
 function links() {
   const path = linkPath();
-  const campaign = slug($('[data-campaign]').value) || slug(project()?.title || '') || 'instagram';
+  const campaign = slug($('[data-campaign]').value) || slug(project()?.title || '') || platformId();
   const tagged = place =>
-    `${SITE}${path}?utm_source=instagram&utm_medium=social&utm_campaign=${campaign}&utm_content=${place}`;
+    `${SITE}${path}?utm_source=${platformId()}&utm_medium=social&utm_campaign=${campaign}&utm_content=${place}`;
+  if (platformId() === 'linkedin')
+    return [
+      { place: 'Slides (short form)', text: `isaiahdavis.com${path === '/' ? '' : path}` },
+      { place: 'Profile link', text: tagged('profile') },
+      { place: 'Post text or first comment', text: tagged('post') }
+    ];
   return [
     { place: 'Caption (not clickable)', text: `isaiahdavis.com${path === '/' ? '' : path}` },
     { place: 'Profile link', text: tagged('bio') },
@@ -286,12 +319,23 @@ function checks(v) {
     );
     return out;
   }
-  if (state.brand === 'studio') {
+  const item = sourceItem();
+  if (item && !postFor(item) && audience().warn_employers && item.studio === false)
+    add(
+      false,
+      `Not client work, so it is a poor fit for “${audience().label}”: choose a client project or switch audience`
+    );
+  else if (item && !postFor(item))
+    add(
+      false,
+      `No wording written for “${audience().label}” yet: this uses the case study's own text. Add a post in the CMS`
+    );
+  if (state.brand === 'studio' || audience().warn_employers) {
     const employers = v.caption.match(EMPLOYERS) || [];
     add(
       employers.length === 0,
       employers.length
-        ? `Employer named on a studio post (${[...new Set(employers)].join(', ')}): employers are never studio clients`
+        ? `Employer named (${[...new Set(employers)].join(', ')}): employers are not clients, so keep them out of posts meant to win clients`
         : 'No employer names in the caption'
     );
   }
@@ -305,12 +349,12 @@ function checks(v) {
     add(false, 'Studio pages are not live yet: the link will not work until the studio launches');
   const tags = v.caption.match(/#[\p{L}\p{N}_]+/gu) || [];
   add(
-    v.caption.length <= SPECS.captionMax,
-    `Caption ${v.caption.length} of ${SPECS.captionMax} characters`
+    v.caption.length <= platform().captionMax,
+    `Caption ${v.caption.length} of ${platform().captionMax} characters`
   );
   add(tags.length <= SPECS.hashtagMax, `${tags.length} of ${SPECS.hashtagMax} hashtags`);
   if (v.keywords) {
-    const opening = v.caption.slice(0, SPECS.captionPreview).toLowerCase();
+    const opening = v.caption.slice(0, platform().captionPreview).toLowerCase();
     const found = v.keywords
       .toLowerCase()
       .split(/\s+/)
@@ -319,7 +363,7 @@ function checks(v) {
       found,
       found
         ? 'Search phrase appears in the opening line'
-        : 'Put a word of your search phrase in the first 125 characters'
+        : `Put a word of your search phrase in the first ${platform().captionPreview} characters`
     );
   }
   return out;
@@ -335,7 +379,12 @@ function draw() {
     )
     .join('');
   const story = state.format === 'story';
-  $('[data-count]').textContent = `${v.caption.length}/${SPECS.captionMax}`;
+  $('[data-count]').textContent = `${v.caption.length}/${platform().captionMax}`;
+  $('[data-audience-note]').textContent =
+    `${platform().name}. ${audience().description || ''}`.trim();
+  $('[data-platform-note]').hidden = platformId() !== 'linkedin';
+  $('[data-caption]').placeholder =
+    `First line is the hook: about ${platform().captionPreview} characters show before “more”.`;
   $('[data-ratio-field]').hidden = state.format === 'reel' || story;
   $('[data-story-panel]').hidden = !story;
   $('[data-caption-field]').hidden = story;
@@ -350,7 +399,9 @@ function draw() {
   $('[data-opening-note]').textContent = series
     ? 'A series opens with a title cover or goes straight to part 1.'
     : state.opening === 'story' && state.source.startsWith('case')
-      ? 'Slides come from the case study’s highlight cards or process steps.'
+      ? postFor(sourceItem())?.slides?.length
+        ? `Slides come from the “${audience().label}” wording in the CMS.`
+        : 'Slides come from the case study’s highlight cards or process steps.'
       : '';
   $('[data-brand-note]').textContent =
     state.brand === 'studio'
@@ -485,9 +536,8 @@ function bioDraft(brand) {
         150
       );
   } else {
-    $('[data-name]').value = 'Isaiah Davis';
-    $('[data-bio]').value =
-      'Frontend developer and designer · Chicago\nDesign systems, accessibility, performance\nCase studies and writing ↓';
+    $('[data-name]').value = audience().profile_name || 'Isaiah Davis';
+    $('[data-bio]').value = (audience().bio || '').slice(0, 150);
   }
   save();
   selectView('profile');
@@ -568,6 +618,10 @@ function firstSentence(text) {
 
 /** Slides for a case study in the chosen opening style. */
 async function caseSlides(c, opening, hook) {
+  const post = postFor(c);
+  const intro = post?.intro || c.summary;
+  const cards = post?.slides?.length ? post.slides : c.cards;
+  const closing = audience().closing || 'Read the case study';
   const plain = async alt => {
     const slide = newSlide(await loadImage(c.image), { alt });
     await rerender(slide);
@@ -583,10 +637,10 @@ async function caseSlides(c, opening, hook) {
             kind: 'text',
             eyebrow: c.code ? `Case study · ${c.code}` : 'Case study',
             title: hook || c.title,
-            summary: c.summary,
+            summary: intro,
             image: c.image
           },
-          `Text slide: ${hook || c.title}. ${c.summary}`
+          `Text slide: ${hook || c.title}. ${intro}`
         )
       );
     }
@@ -600,22 +654,27 @@ async function caseSlides(c, opening, hook) {
       `${c.title}: ${hook || firstSentence(c.summary)}`
     )
   ];
-  for (const card of c.cards)
+  for (const card of cards)
     slides.push(
       await made(
-        { kind: 'text', eyebrow: card.eyebrow, title: card.title, summary: card.text },
-        `${card.eyebrow}: ${card.title}`
+        {
+          kind: 'text',
+          eyebrow: card.eyebrow || '',
+          title: card.title || '',
+          summary: card.text || ''
+        },
+        [card.eyebrow, card.title, card.text].filter(Boolean).join(': ')
       )
     );
   slides.push(
     await made(
       {
         kind: 'text',
-        eyebrow: 'Read the case study',
+        eyebrow: closing,
         title: c.title,
         summary: shortLink(c.short ? c : undefined)
       },
-      `Read the case study at ${shortLink(c.short ? c : undefined)}`
+      `${closing}: ${c.title}, ${shortLink(c.short ? c : undefined)}`
     )
   );
   return slides;
@@ -751,23 +810,32 @@ const hashtags = tags =>
 /** Start a draft from a case study or a blog series. */
 async function fromSource(value) {
   state.source = value || 'own';
+  state.edited = false;
   if (!value) return draw();
   const [kind, index] = value.split(':');
   const item = kind === 'case' ? content.cases[Number(index)] : content.series[Number(index)];
-  // default: a title cover for a series; image, then text, for a case study
-  state.opening = 'title';
+  const post = postFor(item);
+  // written slides open with their hook; otherwise a title cover (series) or image, then text
+  state.opening = kind === 'case' && post?.slides?.length ? 'story' : 'title';
   $('[data-opening]').value = state.opening;
-  $('[data-hook]').value = '';
+  $('[data-hook]').value = post?.hook || '';
   $('[data-project]').value = item.code || '';
-  if (kind === 'case') {
-    $('[data-caption]').value = `${item.title}: ${item.summary}\n\n${hashtags(item.tags)}`;
-    $('[data-keywords]').value = item.title.toLowerCase();
-  } else {
-    const tags = [...new Set(item.parts.flatMap(p => p.tags))];
-    $('[data-caption]').value =
-      `${item.title}: ${item.parts.length} posts on how I build and document a design system.\n\n${item.parts.map((p, i) => `${i + 1}. ${p.title}`).join('\n')}\n\n${hashtags(tags)}`;
-    $('[data-keywords]').value = 'design system';
-  }
+  const own = kind === 'case' ? item.tags : [...new Set(item.parts.flatMap(p => p.tags))];
+  const fallback =
+    kind === 'case'
+      ? `${item.title}: ${item.summary}`
+      : `${item.title}: ${item.parts.length} posts on how I build and document a design system.\n\n${item.parts.map((p, i) => `${i + 1}. ${p.title}`).join('\n')}`;
+  const tags = [post?.hashtags, audience().hashtags, own].find(t => t?.length) || [];
+  $('[data-caption]').value = [
+    post?.caption?.trim() || [fallback, audience().next_step].filter(Boolean).join('\n\n'),
+    hashtags(tags)
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+  $('[data-keywords]').value =
+    post?.keywords ||
+    audience().keywords ||
+    (kind === 'case' ? item.title.toLowerCase() : 'design system');
   setProjectLine();
   save();
   await applyOpening();
@@ -780,7 +848,7 @@ const status = text => ($('[data-status]').textContent = text);
 async function download() {
   const slides = state.format === 'reel' ? state.slides.slice(0, 1) : state.slides;
   if (!slides.length) return status('Add an image first.');
-  const name = { reel: 'reel-cover', story: 'story' }[state.format] || 'instagram';
+  const name = { reel: 'reel-cover', story: 'story' }[state.format] || platformId();
   const code = project()?.code.toLowerCase();
   for (const [i, s] of slides.entries()) {
     const a = document.createElement('a');
@@ -814,7 +882,9 @@ async function copy(what) {
     await navigator.clipboard.writeText(text);
     status(
       what === 'alt'
-        ? 'Alt text copied. In Instagram: Advanced settings → Write alt text.'
+        ? platformId() === 'linkedin'
+          ? 'Alt text copied. In LinkedIn, add it to each image before you post.'
+          : 'Alt text copied. In Instagram: Advanced settings → Write alt text.'
         : 'Caption copied.'
     );
   } catch {
@@ -840,7 +910,7 @@ function save() {
     const draft = Object.fromEntries(Object.entries(SAVED).map(([k, sel]) => [k, $(sel).value]));
     localStorage.setItem(
       STORE,
-      JSON.stringify({ ...draft, ratio: state.ratio, brand: state.brand })
+      JSON.stringify({ ...draft, ratio: state.ratio, brand: state.brand, audience: state.audience })
     );
   } catch {
     // storage unavailable (private window): the draft just isn't kept
@@ -851,6 +921,7 @@ function restore() {
   try {
     const d = JSON.parse(localStorage.getItem(STORE) || '{}');
     for (const [k, sel] of Object.entries(SAVED)) if (d[k]) $(sel).value = d[k];
+    if (audiences.some(a => a.id === d.audience)) state.audience = d.audience;
     if (d.brand === 'studio') state.brand = 'studio';
     if (d.ratio && SPECS.sizes[d.ratio]) state.ratio = d.ratio;
     $('[data-ratio]').value = state.ratio;
@@ -915,7 +986,25 @@ function crop(key, value) {
 
 const rebuildForHook = debounce(applyOpening, 400);
 
+/** Switch audience: refill the wording, but never over edits without asking. */
+async function applyAudience(id, replace = false) {
+  const filled = state.source !== 'own';
+  const ask = filled && state.edited && !replace && id !== state.audience;
+  $('[data-audience-confirm]').hidden = !ask;
+  if (ask || (id === state.audience && !replace)) return;
+  state.audience = id;
+  save();
+  if (filled) await fromSource(state.source);
+  else {
+    $('[data-sticker-text]').value = links()[0].text;
+    draw();
+  }
+}
+
 function bind() {
+  $('[data-audience]').addEventListener('change', e => applyAudience(e.target.value));
+  for (const sel of ['[data-caption]', '[data-hook]', '[data-alt]', '[data-slide-text]'])
+    $(sel).addEventListener('input', () => (state.edited = true));
   $('[data-source]').addEventListener('change', e => fromSource(e.target.value));
   $('[data-files]').addEventListener('change', e => {
     addFiles(e.target.files);
@@ -1002,7 +1091,14 @@ function bind() {
       state.active += Number(el.dataset.step);
       draw();
     } else if (el.dataset.move) move(state.active + Number(el.dataset.move));
-    else if (el.hasAttribute('data-first')) move(0);
+    else if (el.hasAttribute('data-audience-replace')) {
+      applyAudience($('[data-audience]').value, true);
+      $('[data-audience]').focus();
+    } else if (el.hasAttribute('data-audience-keep')) {
+      $('[data-audience]').value = state.audience;
+      $('[data-audience-confirm]').hidden = true;
+      $('[data-audience]').focus();
+    } else if (el.hasAttribute('data-first')) move(0);
     else if (el.hasAttribute('data-remove')) {
       state.slides.splice(state.active, 1);
       state.active = Math.max(state.active - 1, 0);
@@ -1110,7 +1206,9 @@ async function applyBrand(name) {
 }
 
 $('[data-opening]').value = state.opening;
+$('[data-audience]').append(...audiences.map(a => new Option(a.label, a.id)));
 restore();
+$('[data-audience]').value = state.audience;
 restorePlan();
 setBrand(state.brand);
 root.dataset.brand = state.brand;

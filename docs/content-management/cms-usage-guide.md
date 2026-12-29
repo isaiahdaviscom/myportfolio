@@ -36,6 +36,15 @@ For real edits while you develop locally.
 
 Nothing here reaches the live site until the next [release](../deployment/release-process.md).
 
+## Social audiences
+
+**Site Settings → Social audiences** holds the wording the [social preview tool](../commands.md) starts from.
+Each audience has a platform, defaults, and a post for each project you have written one for. The first
+audience is the default.
+
+The tool runs on the develop site only, so a published change shows there after the develop site
+rebuilds. It needs no release. Use only claims that are already on the case study.
+
 ## Drafts
 
 A new post has `draft: true`. Publishing in the editor merges the file but doesn't change that setting:
