@@ -748,11 +748,11 @@
         const clippedEnd = linkRect.right > listRect.right - overflowThreshold;
 
         if (clippedStart || clippedEnd) {
-          link.scrollIntoView({
-            block: 'nearest',
-            inline: 'nearest',
-            behavior
-          });
+          // Scroll the menu only: link.scrollIntoView() would also scroll the page to it.
+          const left = clippedStart
+            ? linkRect.left - listRect.left - overflowThreshold
+            : linkRect.right - listRect.right + overflowThreshold;
+          list.scrollBy({ left, behavior: /** @type {ScrollBehavior} */ (behavior) });
 
           window.requestAnimationFrame(syncOverflow);
         }

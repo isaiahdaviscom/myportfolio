@@ -111,6 +111,24 @@ test.describe('project ids', () => {
   });
 });
 
+test.describe('case study section menu', () => {
+  for (const path of ['/portfolio/sandc/', '/portfolio/customfades/'])
+    test(`${path} stays at the top when it loads`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('.jumplinks__link.is-active')).toHaveCount(1);
+      await page.waitForTimeout(1000); // a smooth scroll would have moved by now
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    });
+
+  test('the current section stays visible in the menu', async ({ page }) => {
+    await page.goto('/portfolio/sandc/');
+    const last = page.locator('.jumplinks__link').last();
+    await last.click();
+    await expect(last).toHaveClass(/is-active/);
+    await expect(last).toBeInViewport({ ratio: 0.9 });
+  });
+});
+
 test.describe('navigation', () => {
   test('main menu lists the approved sections, with Contact as the button', async ({
     page,
