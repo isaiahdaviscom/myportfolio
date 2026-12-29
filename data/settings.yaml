@@ -3,9 +3,9 @@
 #   auto      → business hours logic  (Mon–Fri 9 AM–6 PM CT)
 #   available → gradient ring on      (force green / colourised)
 #   away      → grey ring             (force closed / grey)
-# The footer and the /links/ pill show "available" wording only for
-# availability_mode: available. Otherwise the footer doesn't mention availability,
-# and the /links/ pill shows away_label.
+# Every page says "available" or "open to work" only for availability_mode: available.
+# Otherwise pages make no claim, and the /links/ pill shows away_label.
+# away_message shows in the stories panel only for availability_mode: away.
 availability_mode: auto
 away_message: 'Not taking new work right now — stay in touch.'
 # Status pill labels on the /about/ page hero — synced with availability_mode

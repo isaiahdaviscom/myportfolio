@@ -568,3 +568,13 @@ new SiteMonitoring();
 - Snyk: Unlimited public repositories
 
 This comprehensive enhancement plan will transform your Hugo portfolio into a **production-ready application** with enterprise-grade CI/CD practices! 🚀
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Automation status](implementation-status.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

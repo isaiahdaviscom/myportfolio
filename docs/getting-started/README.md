@@ -40,7 +40,7 @@ npm install
 ```
 **Start development server (auto-reloads on changes):**
 ```bash
-npm run start
+node cli.js serve
 ```
 
 ---
@@ -93,7 +93,7 @@ npm run start
 - **Keep theme and project customizations separate for easier upgrades.**
 - **Use shortcodes for reusable content blocks in Markdown.**
 - **Use partials for reusable layout components.**
-- **Keep the dev server running (`npm run start`) for rapid iteration.**
+- **Keep the dev server running (`node cli.js serve`) for rapid iteration.**
 - **Check the `public/` folder for build output, but do not edit it directly.**
 
 ---
@@ -105,6 +105,16 @@ npm run start
 ---
 
 **Tip:**
-For rapid iteration, keep the dev server running (`npm run start`) and edit content, layouts, or styles. Hugo and Tailwind will auto-reload your changes.
+For rapid iteration, keep the dev server running (`node cli.js serve`) and edit content, layouts, or styles. Hugo and Tailwind will auto-reload your changes.
 
 ---
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Project tool setup](cli-setup.md) · [CMS usage](../content-management/cms-usage-guide.md) · [CSS architecture](../development/css-architecture.md) · [Chrome DevTools setup](devtools-setup.md) · [Theme](../../themes/myPortfolio/README.md) · [Lessons learned](../project-management/knowledge-base.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

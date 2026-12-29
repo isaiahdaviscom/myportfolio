@@ -77,3 +77,13 @@ graph LR
 ---
 
 *For deployment-related documentation, see [Deployment Guides](../deployment/).*
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Automation status](implementation-status.md) · [Environments, pull requests and releases](../deployment/release-process.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

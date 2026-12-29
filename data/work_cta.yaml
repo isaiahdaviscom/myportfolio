@@ -6,7 +6,7 @@
 # Edit copy here; the card renders via partials/home-work-cta-card.html.
 # ─────────────────────────────────────────────────────────────────────────────
 
-badge: 'Available for New Work'
+badge: 'Get in Touch'
 headline: 'Got a project that deserves to stand out?'
 subline: >
   I work with brands and startups to ship fast, accessible, and beautifully

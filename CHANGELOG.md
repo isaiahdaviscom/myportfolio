@@ -4,6 +4,26 @@ What each release of isaiahdavis.com changed. Versions follow
 [semantic versioning](https://semver.org/); each one is a tag on `master`
 ([release process](docs/deployment/release-process.md)). Pull request numbers link the details.
 
+## [1.8.0] - 2026-12-29
+
+### Added
+
+- A command catalog, and guides that link to each other, with a check that keeps the links working (#131).
+- `npm run dev:cms:shared` edits shared content from the local site; a label on the local editor page
+  says whether edits go to local files or to GitHub (#132).
+
+### Changed
+
+- No page says "open to work" or "available" unless the availability setting is "available". The
+  About, Contact, Home and Links pages, the stories panel and the files for AI assistants are
+  neutral (#133).
+- The local editor uses `decap-server`, the maintained successor of the old helper. The CMS guides are
+  rewritten and no longer suggest pushing to `master` (#132).
+
+### Fixed
+
+- A post without categories no longer stops the site from building (#132).
+
 ## [1.7.1] - 2026-12-28
 
 ### Fixed

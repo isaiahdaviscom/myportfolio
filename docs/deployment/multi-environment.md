@@ -350,3 +350,13 @@ git push origin master                # Quick revert
 ```
 
 This multi-environment setup ensures you can safely test changes before they reach your live production site! 🚀
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Environments, pull requests and releases](release-process.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

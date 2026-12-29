@@ -253,3 +253,13 @@ Supply chain protection: Verify package integrity
 - **Reliability**: 99.9% uptime with blue-green deployments
 
 Your Hugo portfolio would have the **same level of sophistication as Fortune 500 company websites** with these implementations! 🚀
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Automation status](implementation-status.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

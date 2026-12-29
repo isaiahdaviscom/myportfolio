@@ -88,3 +88,13 @@ Each baseline is about 0.6 MB, so add pages sparingly.
 `.markdownlint.json`. Table column alignment (MD060) and list numbering (MD029) are off: tables are
 often edited in the CMS, and numbered steps continue across code blocks. `.markdownlintignore` skips
 build output, local-only folders and `styleguide.md` (a plain-text prompt, not Markdown).
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Automation status](../ci-cd/implementation-status.md) · [Environments, pull requests and releases](../deployment/release-process.md) · [Development overview](README.md) · [CSS architecture](css-architecture.md) · [Manual accessibility review](../accessibility/manual-wcag-review.md) · [Proposal: Lighthouse](../archive/setup-proposals/lighthouse-setup.md) · [Proposal: Percy screenshots](../archive/setup-proposals/percy-setup.md) · [Proposal: Playwright](../archive/setup-proposals/playwright-setup.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

@@ -53,7 +53,7 @@
               {{/* Category badges */}}
               {{- if or .Params.categories $labels.level }}
               <div class="blog-card__categories">
-                {{- range first 2 .Params.categories }}
+                {{- range first 2 (.Params.categories | default slice) }}
                 <span class="blog-card__category">{{ . }}</span>
                 {{- end }}
                 {{- with $labels.level }}

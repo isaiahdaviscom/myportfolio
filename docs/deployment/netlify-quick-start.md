@@ -115,3 +115,13 @@ After initial setup, deployments are automatic:
 - **Build Logs**: Available in Netlify Dashboard → Deploys
 
 **Your Hugo portfolio is ready to go live! 🎉**
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Environments, pull requests and releases](release-process.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

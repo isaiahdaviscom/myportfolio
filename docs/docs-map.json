@@ -1,0 +1,439 @@
+{
+  "hub": "docs/README.md",
+  "commands": "docs/commands.md",
+  "catalog": true,
+  "scan": "git",
+  "exclude": [
+    "content",
+    "archetypes",
+    "themes/myPortfolio/archetypes",
+    ".github/ISSUE_TEMPLATE",
+    ".github/PULL_REQUEST_TEMPLATE",
+    ".github/pull_request_template.md",
+    ".claude/skills/code-quality-governance"
+  ],
+  "groups": [
+    {
+      "title": "Start here",
+      "docs": [
+        {
+          "path": "docs/commands.md",
+          "title": "Commands",
+          "about": "every command, what it does and when to use it",
+          "related": ["docs/getting-started/README.md"]
+        },
+        {
+          "path": "docs/getting-started/README.md",
+          "title": "Getting started",
+          "about": "how the project is laid out and how to run it",
+          "related": [
+            "docs/getting-started/cli-setup.md",
+            "docs/content-management/cms-usage-guide.md",
+            "docs/development/css-architecture.md"
+          ]
+        },
+        {
+          "path": "docs/getting-started/cli-setup.md",
+          "title": "Project tool setup",
+          "about": "using `node cli.js`, and the shorter `pf`",
+          "related": ["docs/development/versioning.md"]
+        },
+        {
+          "path": "docs/getting-started/devtools-setup.md",
+          "title": "Chrome DevTools setup",
+          "about": "editing styles live from the browser",
+          "related": ["docs/getting-started/README.md"]
+        },
+        {
+          "path": "README.md",
+          "title": "Project README",
+          "about": "the front page on GitHub",
+          "nav": false
+        },
+        {
+          "path": "CHANGELOG.md",
+          "title": "Changelog",
+          "about": "what each release changed",
+          "related": ["docs/deployment/release-process.md"],
+          "nav": false
+        }
+      ]
+    },
+    {
+      "title": "Releasing and hosting",
+      "docs": [
+        {
+          "path": "docs/deployment/release-process.md",
+          "title": "Environments, pull requests and releases",
+          "about": "how a change reaches the live site, and how to undo one",
+          "related": [
+            "docs/deployment/netlify-credits.md",
+            "docs/development/versioning.md",
+            "docs/development/deterministic-gates.md"
+          ]
+        },
+        {
+          "path": "docs/deployment/README.md",
+          "title": "Deployment overview",
+          "about": "which deployment guide to read",
+          "related": ["docs/deployment/release-process.md"]
+        },
+        {
+          "path": "docs/deployment/netlify-credits.md",
+          "title": "Netlify credits",
+          "about": "what each deploy costs"
+        },
+        {
+          "path": "docs/deployment/build-optimization.md",
+          "title": "Build cleaning",
+          "about": "when to clean before a build",
+          "related": ["docs/development/css-optimization.md"]
+        },
+        {
+          "path": "docs/development/versioning.md",
+          "title": "Versioning",
+          "about": "where the version lives and how to raise it"
+        },
+        {
+          "path": "docs/development/seo-protection.md",
+          "title": "Search protection",
+          "about": "how test sites stay out of Google",
+          "related": ["docs/deployment/release-process.md"]
+        }
+      ]
+    },
+    {
+      "title": "Design and code",
+      "docs": [
+        {
+          "path": "docs/development/README.md",
+          "title": "Development overview",
+          "about": "which development guide to read",
+          "related": [
+            "docs/development/css-architecture.md",
+            "docs/development/deterministic-gates.md"
+          ]
+        },
+        {
+          "path": "docs/development/css-architecture.md",
+          "title": "CSS architecture",
+          "about": "how the styles are organized",
+          "related": [
+            "docs/development/css-optimization.md",
+            "stories/README.md",
+            "docs/development/deterministic-gates.md"
+          ]
+        },
+        {
+          "path": "docs/development/css-optimization.md",
+          "title": "CSS optimization",
+          "about": "keeping the style files small",
+          "related": ["docs/development/unused-css-analysis.md"]
+        },
+        {
+          "path": "docs/development/unused-css-analysis.md",
+          "title": "Unused CSS",
+          "about": "finding classes nothing uses"
+        },
+        {
+          "path": "stories/README.md",
+          "title": "Storybook",
+          "about": "the component library"
+        },
+        {
+          "path": "styleguide.md",
+          "title": "Grid and card specification",
+          "about": "a plain-text prompt for the grid and card styles",
+          "nav": false
+        },
+        {
+          "path": "themes/myPortfolio/README.md",
+          "title": "Theme",
+          "about": "what lives in the theme folder",
+          "related": ["docs/getting-started/README.md", "docs/content-management/shortcodes.md"]
+        }
+      ]
+    },
+    {
+      "title": "Quality checks",
+      "docs": [
+        {
+          "path": "docs/development/deterministic-gates.md",
+          "title": "Deterministic gates",
+          "about": "color, address, page-change and screenshot checks",
+          "related": ["docs/ci-cd/implementation-status.md"]
+        },
+        {
+          "path": "docs/accessibility/manual-wcag-review.md",
+          "title": "Manual accessibility review",
+          "about": "the checks a person has to do",
+          "related": ["docs/development/deterministic-gates.md"]
+        },
+        {
+          "path": "docs/ci-cd/README.md",
+          "title": "CI/CD overview",
+          "about": "which automation guide to read",
+          "related": ["docs/ci-cd/implementation-status.md", "docs/deployment/release-process.md"]
+        },
+        {
+          "path": "docs/ci-cd/implementation-status.md",
+          "title": "Automation status",
+          "about": "what runs on every pull request"
+        },
+        {
+          "path": "SECURITY.md",
+          "title": "Security policy",
+          "about": "how to report a problem",
+          "nav": false
+        }
+      ]
+    },
+    {
+      "title": "Content and data",
+      "docs": [
+        {
+          "path": "docs/content-management/README.md",
+          "title": "Content overview",
+          "about": "which content guide to read",
+          "related": ["docs/content-management/cms-usage-guide.md"]
+        },
+        {
+          "path": "docs/content-management/cms-usage-guide.md",
+          "title": "CMS usage",
+          "about": "writing and editing in the browser",
+          "related": ["docs/content-management/shortcodes.md", "docs/deployment/release-process.md"]
+        },
+        {
+          "path": "docs/content-management/cms-implementation.md",
+          "title": "CMS setup",
+          "about": "how the editor is wired in",
+          "related": ["docs/content-management/cms-usage-guide.md"]
+        },
+        {
+          "path": "docs/content-management/shortcodes.md",
+          "title": "Shortcode reference",
+          "about": "folds, questions and demos for posts"
+        },
+        {
+          "path": "docs/development/feedback-pull.md",
+          "title": "Site feedback",
+          "about": "downloading notes left with the Feedback button",
+          "related": ["docs/deployment/release-process.md"]
+        },
+        {
+          "path": "integrations/google-apps-script/README.md",
+          "title": "Studio intake script",
+          "about": "how form entries reach Google Workspace",
+          "related": ["docs/deployment/release-process.md"]
+        }
+      ]
+    },
+    {
+      "title": "Project and community",
+      "docs": [
+        {
+          "path": "docs/project-management/README.md",
+          "title": "Project overview",
+          "about": "where history and lessons are kept",
+          "related": [
+            "docs/project-management/journal.md",
+            "docs/project-management/knowledge-base.md"
+          ]
+        },
+        {
+          "path": "docs/project-management/knowledge-base.md",
+          "title": "Lessons learned",
+          "about": "what building this taught",
+          "related": ["docs/getting-started/README.md"]
+        },
+        {
+          "path": "docs/project-management/journal.md",
+          "title": "Project journal",
+          "about": "early history, before the changelog"
+        },
+        {
+          "path": "docs/community/README.md",
+          "title": "Community overview",
+          "about": "contributing and conduct",
+          "related": ["docs/community/contributing.md", "docs/community/code-of-conduct.md"]
+        },
+        {
+          "path": "docs/community/contributing.md",
+          "title": "Contributing",
+          "about": "how to suggest or send a change",
+          "related": ["docs/deployment/release-process.md"]
+        },
+        {
+          "path": "docs/community/code-of-conduct.md",
+          "title": "Code of conduct",
+          "about": "how people are expected to behave"
+        }
+      ]
+    },
+    {
+      "title": "Instructions for AI assistants",
+      "about": "Read by coding assistants, and useful as short summaries of the project's rules.",
+      "docs": [
+        {
+          "path": ".github/copilot-instructions.md",
+          "title": "Project guidelines",
+          "about": "the rules that apply everywhere",
+          "nav": false
+        },
+        {
+          "path": ".github/instructions/content.instructions.md",
+          "title": "Content rules",
+          "about": "editing pages and posts",
+          "nav": false
+        },
+        {
+          "path": ".github/instructions/css.instructions.md",
+          "title": "CSS rules",
+          "about": "editing styles",
+          "nav": false
+        },
+        {
+          "path": ".github/instructions/hugo-templates.instructions.md",
+          "title": "Template rules",
+          "about": "editing Hugo templates",
+          "nav": false
+        },
+        {
+          "path": ".github/instructions/javascript.instructions.md",
+          "title": "JavaScript rules",
+          "about": "editing scripts",
+          "nav": false
+        },
+        {
+          "path": ".github/skills/editorial-portfolio/SKILL.md",
+          "title": "Skill: editorial design",
+          "about": "the site's visual direction",
+          "nav": false
+        },
+        {
+          "path": ".github/skills/frontend-accessibility/SKILL.md",
+          "title": "Skill: accessibility",
+          "about": "accessible components",
+          "nav": false
+        },
+        {
+          "path": ".github/skills/hugo-site-development/SKILL.md",
+          "title": "Skill: Hugo development",
+          "about": "building features",
+          "nav": false
+        },
+        {
+          "path": ".github/skills/site-build-verification/SKILL.md",
+          "title": "Skill: build verification",
+          "about": "proving a build works",
+          "nav": false
+        },
+        {
+          "path": ".github/skills/skill-authoring/SKILL.md",
+          "title": "Skill: writing skills",
+          "about": "adding another skill",
+          "nav": false
+        },
+        {
+          "path": ".github/skills/usage-reporting/SKILL.md",
+          "title": "Skill: usage reporting",
+          "about": "reporting assistant usage",
+          "nav": false
+        },
+        {
+          "path": ".claude/skills/apple-ux-design/SKILL.md",
+          "title": "Skill: Apple-style interaction",
+          "about": "motion and gesture guidance",
+          "nav": false
+        }
+      ]
+    },
+    {
+      "title": "Older material",
+      "about": "Kept for history. The commands and settings in these may no longer exist.",
+      "docs": [
+        {
+          "path": "docs/deployment/netlify-quick-start.md",
+          "title": "First Netlify deploy",
+          "about": "replaced by the release guide",
+          "related": ["docs/deployment/release-process.md"],
+          "archived": true
+        },
+        {
+          "path": "docs/deployment/github-integration.md",
+          "title": "GitHub and Netlify setup",
+          "about": "replaced by the release guide",
+          "related": ["docs/deployment/release-process.md"],
+          "archived": true
+        },
+        {
+          "path": "docs/deployment/multi-environment.md",
+          "title": "Multi-environment strategy",
+          "about": "replaced by the release guide",
+          "related": ["docs/deployment/release-process.md"],
+          "archived": true
+        },
+        {
+          "path": "docs/ci-cd/advanced-features.md",
+          "title": "Advanced testing ideas",
+          "about": "proposals, not all built",
+          "related": ["docs/ci-cd/implementation-status.md"],
+          "archived": true
+        },
+        {
+          "path": "docs/ci-cd/future-enhancements.md",
+          "title": "Future automation ideas",
+          "about": "proposals, not all built",
+          "related": ["docs/ci-cd/implementation-status.md"],
+          "archived": true
+        },
+        {
+          "path": "docs/archive/setup-proposals/README.md",
+          "title": "Archived setup proposals",
+          "about": "plans that were replaced or never built",
+          "related": [
+            "docs/archive/setup-proposals/blue-green-setup.md",
+            "docs/archive/setup-proposals/lighthouse-setup.md",
+            "docs/archive/setup-proposals/percy-setup.md",
+            "docs/archive/setup-proposals/playwright-setup.md",
+            "docs/archive/setup-proposals/rum-setup.md"
+          ],
+          "archived": true
+        },
+        {
+          "path": "docs/archive/setup-proposals/blue-green-setup.md",
+          "title": "Proposal: blue-green deploys",
+          "about": "not built",
+          "archived": true
+        },
+        {
+          "path": "docs/archive/setup-proposals/lighthouse-setup.md",
+          "title": "Proposal: Lighthouse",
+          "about": "built differently",
+          "related": ["docs/development/deterministic-gates.md"],
+          "archived": true
+        },
+        {
+          "path": "docs/archive/setup-proposals/percy-setup.md",
+          "title": "Proposal: Percy screenshots",
+          "about": "Playwright is used instead",
+          "related": ["docs/development/deterministic-gates.md"],
+          "archived": true
+        },
+        {
+          "path": "docs/archive/setup-proposals/playwright-setup.md",
+          "title": "Proposal: Playwright",
+          "about": "built differently",
+          "related": ["docs/development/deterministic-gates.md"],
+          "archived": true
+        },
+        {
+          "path": "docs/archive/setup-proposals/rum-setup.md",
+          "title": "Proposal: visitor speed tracking",
+          "about": "not built",
+          "archived": true
+        }
+      ]
+    }
+  ]
+}

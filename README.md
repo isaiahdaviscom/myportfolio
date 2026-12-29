@@ -9,7 +9,8 @@ A modern, performance-optimized Hugo portfolio with comprehensive documentation 
 
 ## 📖 **Documentation Hub**
 
-This project features comprehensive documentation organized by topic and workflow:
+- **[Documentation home](docs/README.md)**: every guide, by task
+- **[Command catalog](docs/commands.md)**: every command and what it does
 
 ### 🚀 **[Getting Started](docs/getting-started/)**
 - **[Project Overview](docs/getting-started/README.md)** - Main project documentation and setup
@@ -54,11 +55,10 @@ This project features comprehensive documentation organized by topic and workflo
 # 1. Install dependencies
 npm install
 
-# 2. Start development server
-npm run start
+# 2. Start the site and its styles
+node cli.js serve
 
-# 3. Access your site
-open http://localhost:1313
+# 3. Open http://localhost:1313
 ```
 
 ## 🎯 **Key Features**
@@ -130,7 +130,7 @@ open http://localhost:1313
 - **Keep theme and project customizations separate for easier upgrades.**
 - **Use shortcodes for reusable content blocks in Markdown.**
 - **Use partials for reusable layout components.**
-- **Keep the dev server running (`npm run start`) for rapid iteration.**
+- **Keep the dev server running (`node cli.js serve`) for rapid iteration.**
 - **Check the `public/` folder for build output, but do not edit it directly.**
 
 ---
@@ -142,6 +142,6 @@ open http://localhost:1313
 ---
 
 **Tip:**
-For rapid iteration, keep the dev server running (`npm run start`) and edit content, layouts, or styles. Hugo and Tailwind will auto-reload your changes.
+For rapid iteration, keep the dev server running (`node cli.js serve`) and edit content, layouts, or styles. Hugo and Tailwind will auto-reload your changes.
 
 ---

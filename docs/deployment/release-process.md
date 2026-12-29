@@ -404,7 +404,7 @@ and the changelog says what happened.
 
 | Change | Route | Notes |
 |---|---|---|
-| **Posts and case studies in the CMS** | `/admin/` on either site → commits to `develop` → normal release | The CMS backend is set to `develop` (`static/admin/config.yml`), so edits never bypass a release. CMS commits go straight to `develop` without a pull request, so check the develop site afterwards. |
+| **Posts and case studies in the CMS** | `/admin/` on any site → draft pull request → Publish merges into `develop` → normal release | The CMS backend is set to `develop` (`static/admin/config.yml`), so edits never bypass a release. Publishing merges without waiting for checks, so check the develop site afterwards. |
 | **Dependabot updates** | Monthly pull requests into `develop` | Review each; major versions need testing. Grouped minor/patch updates are usually safe once checks pass. |
 | **Netlify settings** (headers, redirects, build) | Edit `netlify.toml` in a feature pull request | The deploy preview's "Header rules" and "Redirect rules" checks parse it. |
 | **Environment variables / secrets** | Netlify UI or your local environment only | Never in the repository. `npm run feedback:pull` reads `NETLIFY_AUTH_TOKEN` from your environment. |
@@ -452,7 +452,7 @@ and release deliberately. Details: [Netlify credits](netlify-credits.md).
 | Merge methods | merge, squash and rebase allowed; the `master` ruleset accepts merge commits only | keep |
 | Delete branch on merge | on (30 November 2026) | keep |
 | Ruleset **master: release pull requests only** | pull request required (no approvals), required checks: build-test (development, production), Code Quality Checks, Security Checks, Performance Budget, Accessibility Tests, e2e, lighthouse, Analyze (javascript); merge commits only; no force pushes or deletion | keep |
-| Ruleset **develop: no force pushes or deletion** | blocks force pushes and deletion only; direct pushes allowed because the CMS and version bumps commit to `develop` | add required checks only if CMS edits move to pull requests |
+| Ruleset **develop: no force pushes or deletion** | blocks force pushes and deletion only; no required checks, so the CMS can publish and version bumps can be pushed | adding required checks would stop the CMS publishing until they pass |
 | Dependabot | monthly, into `develop` (`.github/dependabot.yml`) | keep |
 
 ---
@@ -478,7 +478,7 @@ and release deliberately. Details: [Netlify credits](netlify-credits.md).
 | Gap | Risk | Recommendation | Owner |
 |---|---|---|---|
 | **Old deploy previews stay public** | Superseded content (for example retired figures) remains at old preview links | Set Netlify Automatic Deletion to a retention you're comfortable with; delete specific old preview deploys | You (Netlify) |
-| **CMS commits skip pull requests** | A bad edit lands on `develop` unchecked (CI still runs on the push) | Check the develop site after CMS edits; the release pull request is the safety net | You |
+| **CMS publishing does not wait for checks** | A bad edit can land on `develop` before its checks finish | Look at the draft's preview before publishing and the develop site after; the release pull request is the safety net | You |
 | **No release notes before v1.4.0** | History hard to follow | `CHANGELOG.md` now covers 1.2.0–1.4.0; keep it current each release | Both |
 | **Deploy-preview check can stay pending** | Confusing merge status | Accept for docs-only changes ([§7](#7-checks)) | — |
 | **Single maintainer, no reviewer** | Mistakes ship unreviewed | Rely on the checks and deploy-preview review; ask for a second pair of eyes on large releases | You |
@@ -496,3 +496,13 @@ and release deliberately. Details: [Netlify credits](netlify-credits.md).
 - [Build optimization](build-optimization.md): cleaning and build performance
 - [`CHANGELOG.md`](../../CHANGELOG.md): what each release changed
 - `netlify.toml`, `scripts/build-pipeline.js`, `scripts/verify-deploy.js`, `.github/workflows/`: the setup itself
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Netlify credits](netlify-credits.md) · [Versioning](../development/versioning.md) · [Deterministic gates](../development/deterministic-gates.md) · [Changelog](../../CHANGELOG.md) · [Deployment overview](README.md) · [Search protection](../development/seo-protection.md) · [CI/CD overview](../ci-cd/README.md) · [CMS usage](../content-management/cms-usage-guide.md) · [Site feedback](../development/feedback-pull.md) · [Studio intake script](../../integrations/google-apps-script/README.md) · [Contributing](../community/contributing.md) · [First Netlify deploy](netlify-quick-start.md) · [GitHub and Netlify setup](github-integration.md) · [Multi-environment strategy](multi-environment.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

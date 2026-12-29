@@ -953,3 +953,13 @@ async function processRealTimeMetrics(data) {
 - **Mobile Experience**: Monitor mobile-specific performance and usability issues
 
 This comprehensive RUM setup provides deep insights into your real user experience and helps optimize your portfolio for actual visitor conditions! 📊
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Archived setup proposals](README.md)
+
+[Documentation home](../../README.md) · [Commands](../../commands.md)
+
+<!-- docs-map:end -->

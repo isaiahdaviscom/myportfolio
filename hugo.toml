@@ -5,7 +5,7 @@ theme = 'myPortfolio'
 
 [params]
   author = "Isaiah Davis"
-  description = "Isaiah Davis is a Chicago-based Frontend Developer building fast, accessible, design-system-driven websites. Open to full-time, contract and freelance work; remote-friendly."
+  description = "Isaiah Davis is a Chicago-based Frontend Developer building fast, accessible, design-system-driven websites. Remote-friendly."
   homeTitle = "Isaiah Davis | Frontend Developer in Chicago"
   storybookBaseURL = ""
   keywords = ["Isaiah Davis", "frontend developer", "Chicago", "design systems", "web accessibility", "web performance", "freelance web developer", "portfolio"]
@@ -14,7 +14,7 @@ theme = 'myPortfolio'
   theme = "system"
   themeColor = "#4a90e2"
   title = "Isaiah Davis - My Portfolio"
-  version = "1.7.1"
+  version = "1.8.0"
   # Google Tag Manager container ID — override per environment in config.*.toml
   gtmId = "GTM-W3VQVDR"
   

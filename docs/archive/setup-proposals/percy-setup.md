@@ -265,3 +265,13 @@ const snapshots = [
 ```
 
 This Percy setup will automatically catch visual regressions across your entire portfolio site, ensuring your design stays consistent as you make updates! 🎨
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Deterministic gates](../../development/deterministic-gates.md) · [Archived setup proposals](README.md)
+
+[Documentation home](../../README.md) · [Commands](../../commands.md)
+
+<!-- docs-map:end -->
