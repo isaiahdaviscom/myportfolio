@@ -28,8 +28,8 @@ module.exports = {
     },
     assert: {
       assertions: {
-        // Performance is a regression floor: lab scores were 74-85 (simulated slow 4G mobile).
-        'categories:performance': ['error', { minScore: 0.7, aggregationMethod: 'median-run' }],
+        // Performance is a regression floor: median lab scores were 87-100 (simulated slow 4G mobile).
+        'categories:performance': ['error', { minScore: 0.85, aggregationMethod: 'median-run' }],
         'categories:accessibility': ['error', { minScore: 0.95, aggregationMethod: 'median-run' }],
         'categories:best-practices': ['error', { minScore: 0.9, aggregationMethod: 'median-run' }],
         'categories:seo': ['error', { minScore: 0.9, aggregationMethod: 'median-run' }],

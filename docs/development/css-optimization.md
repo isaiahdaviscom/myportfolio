@@ -59,7 +59,7 @@ npm run build:prod
 The system automatically detects the environment and serves the appropriate CSS:
 
 **Development**: Uses `styles.css` (full, unoptimized)
-**Production**: Uses `styles.min.css` (optimized, minified)
+**Production**: Uses `styles.min.css` (optimized, minified), written into each page by `partials/inline-css.html` so the first paint waits for no extra request
 
 ## 📁 Files Created/Modified
 
