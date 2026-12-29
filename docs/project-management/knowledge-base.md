@@ -165,3 +165,13 @@
 - Use Journal.md to document all significant actions and lessons for future reference.
 - Periodically review and update documentation to keep onboarding and best practices current.
 - Test your site in production to verify caching, navigation, accessibility, and performance improvements are working as intended.
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Getting started](../getting-started/README.md) · [Project overview](README.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

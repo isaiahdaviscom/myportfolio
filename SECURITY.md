@@ -1,21 +1,16 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## What is supported
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Only the version now live on [isaiahdavis.com](https://isaiahdavis.com) gets security fixes. The
+[changelog](CHANGELOG.md) lists the releases.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Report a problem
 
-## Reporting a Vulnerability
+Please don't open a public issue. Use GitHub's private form:
+[report a vulnerability](https://github.com/isaiahdaviscom/myportfolio/security/advisories/new).
 
-Use this section to tell people how to report a vulnerability.
+Say which page or file is affected, how to reproduce it, and what someone could do with it. Please don't test
+in a way that sends spam through the forms or slows the site for visitors.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+For anything that isn't a security problem, see [contributing](docs/community/contributing.md).

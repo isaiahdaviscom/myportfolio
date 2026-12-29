@@ -58,3 +58,13 @@ This file logs all requests, actions, and significant changes made to the projec
 - Maintained accessibility improvements: aria-labelledby, focus-visible outlines, and color contrast in overlays.
 
 - Confirmed that all navigation and gallery features are now working as intended and are production-ready.
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Project overview](README.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

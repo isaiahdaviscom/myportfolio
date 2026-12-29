@@ -1,7 +1,23 @@
-# Theme Name
+# Theme: myPortfolio
 
-## Features
+The reusable half of the site: page layouts, components and scripts. Files in the project's own `layouts/`
+folder override the ones here.
 
-## Installation
+| Folder | What's in it |
+|---|---|
+| `layouts/_default/` | Base, list and single page layouts |
+| `layouts/partials/` | Components such as the header, footer and cards |
+| `layouts/shortcodes/` | [Shortcodes](layouts/shortcodes/REFERENCE_SHORTCODES.md) for posts |
+| `assets/js/` | JavaScript source, bundled by `npm run build:js` |
 
-## Configuration
+Styles live outside the theme, in `src/css/`. See [CSS architecture](../../docs/development/css-architecture.md).
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Getting started](../../docs/getting-started/README.md) · [Shortcode reference](layouts/shortcodes/REFERENCE_SHORTCODES.md)
+
+[Documentation home](../../docs/README.md) · [Commands](../../docs/commands.md)
+
+<!-- docs-map:end -->

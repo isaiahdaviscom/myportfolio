@@ -152,3 +152,13 @@ The new modular structure makes it easy to:
 - **Tailwind Integration**: Seamless blend of utility-first with custom components
 
 This modular CSS architecture provides a solid foundation for scalable, maintainable styling while preserving all the advanced features that make the portfolio unique.
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [CSS optimization](css-optimization.md) · [Storybook](../../stories/README.md) · [Deterministic gates](deterministic-gates.md) · [Getting started](../getting-started/README.md) · [Development overview](README.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

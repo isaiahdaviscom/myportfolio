@@ -331,3 +331,13 @@ hugo server -D --port=1313
 ---
 
 Your NetlifyCMS integration is now complete and ready for content management across both development and production environments! 🎉
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Shortcode reference](../../themes/myPortfolio/layouts/shortcodes/REFERENCE_SHORTCODES.md) · [Environments, pull requests and releases](../deployment/release-process.md) · [Getting started](../getting-started/README.md) · [Content overview](README.md) · [CMS setup](cms-implementation.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

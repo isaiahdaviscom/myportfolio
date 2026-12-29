@@ -105,3 +105,13 @@ git commit -m "chore: bump version to $(node -e "process.stdout.write(require('.
 
 # 4. Deploy / merge to master
 ```
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Project tool setup](../getting-started/cli-setup.md) · [Environments, pull requests and releases](../deployment/release-process.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

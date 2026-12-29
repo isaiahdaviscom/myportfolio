@@ -174,3 +174,13 @@ npm run build:prod       # Production build verification
 
 *For detailed contribution process, see [Contributing Guidelines](contributing.md).*  
 *For community behavior standards, see [Code of Conduct](code-of-conduct.md).*
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Contributing](contributing.md) · [Code of conduct](code-of-conduct.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

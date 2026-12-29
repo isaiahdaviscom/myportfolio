@@ -188,3 +188,13 @@ Your development environment is now **100% protected** from search engine crawli
 - ⚡ **Zero maintenance** (automatic protection for all new content)
 
 **Search engines cannot and will not index your development site!** 🎯
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [Environments, pull requests and releases](../deployment/release-process.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

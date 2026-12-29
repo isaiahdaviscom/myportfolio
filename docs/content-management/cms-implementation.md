@@ -160,3 +160,13 @@ Your Hugo portfolio now has full NetlifyCMS integration that works seamlessly be
 Your NetlifyCMS integration is now complete and ready for content management across both environments! 🎉
 
 **Ready to ship content between development and production!** ✅
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [CMS usage](cms-usage-guide.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

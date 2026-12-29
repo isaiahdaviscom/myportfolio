@@ -147,3 +147,13 @@ npm run css:optimize      # CSS optimization
 ---
 
 *For deployment and CI/CD information, see [CI/CD Documentation](../ci-cd/).*
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [CSS architecture](css-architecture.md) · [Deterministic gates](deterministic-gates.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

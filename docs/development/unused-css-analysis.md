@@ -176,3 +176,13 @@ The unused CSS detection integrates seamlessly with your existing optimization p
 5. **Automate**: Consider adding to CI/CD pipeline for ongoing maintenance
 
 Your CSS is now thoroughly analyzed with actionable insights for optimization! 🚀
+
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
+
+---
+
+**Keep reading:** [CSS optimization](css-optimization.md)
+
+[Documentation home](../README.md) · [Commands](../commands.md)
+
+<!-- docs-map:end -->

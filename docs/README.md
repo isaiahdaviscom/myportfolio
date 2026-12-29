@@ -1,102 +1,121 @@
-# Portfolio Documentation Hub
+# Documentation home
 
-Welcome to the comprehensive documentation for the Hugo Portfolio project. This documentation is organized by workflow and topic to help you quickly find what you need.
+Everything written down about this project, in one place. Each guide links to related guides and back
+to this page.
 
-## 📖 **Documentation Structure**
+**Looking for a command?** Go to the [command catalog](commands.md).
 
-### 🚀 **[Getting Started](getting-started/README.md)**
-New to the project? Start here for setup and configuration.
+## Find it by task
 
-- **[Project Overview](getting-started/README.md)** - Main project documentation and quick setup
-- **[CLI Tools Setup](getting-started/cli-setup.md)** - Custom CLI tool configuration and usage
-- **[Development Environment](getting-started/devtools-setup.md)** - VS Code + Chrome DevTools integration
+| I want to… | Read |
+|---|---|
+| Run the site on my computer | [Getting started](getting-started/README.md) |
+| Look up a command | [Commands](commands.md) |
+| Write or edit a post | [CMS usage](content-management/cms-usage-guide.md) and the [shortcode reference](../themes/myPortfolio/layouts/shortcodes/REFERENCE_SHORTCODES.md) |
+| Change how something looks | [CSS architecture](development/css-architecture.md) and [Storybook](../stories/README.md) |
+| Get a change onto the live site | [Making a change](deployment/release-process.md#8-making-a-change), then [releasing](deployment/release-process.md#9-releasing-to-production) |
+| Undo a release | [Rolling back](deployment/release-process.md#12-rolling-back) |
+| Understand a failed check | [Checks](deployment/release-process.md#7-checks) and [deterministic gates](development/deterministic-gates.md) |
+| Fix a deploy problem | [Troubleshooting](deployment/release-process.md#16-troubleshooting) |
+| See what changed, and when | [Changelog](../CHANGELOG.md) |
 
-### 🚀 **[Deployment](deployment/README.md)**
-Everything you need to deploy and manage your site across environments.
+## All documents
 
-- **[Environments, pull requests and releases](deployment/release-process.md)** - The current release process (start here)
-- **[Quick Start Guide](deployment/netlify-quick-start.md)** - Basic Netlify deployment (5-minute setup)
-- **[GitHub Integration](deployment/github-integration.md)** - Complete GitHub → Netlify automation
-- **[Multi-Environment Strategy](deployment/multi-environment.md)** - Dev/staging/production workflow
-- **[Build Optimization](deployment/build-optimization.md)** - Performance and caching strategies
+<!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
 
-### ⚙️ **[CI/CD Pipeline](ci-cd/README.md)**
-Continuous integration and deployment automation.
+### Start here
 
-- **[Implementation Status](ci-cd/implementation-status.md)** - Current CI/CD setup and QA integration
-- **[Advanced Features](ci-cd/advanced-features.md)** - Complete CI/CD guide with testing
-- **[Future Enhancements](ci-cd/future-enhancements.md)** - Blue/green deployments and advanced monitoring
+- [Commands](commands.md): every command, what it does and when to use it
+- [Getting started](getting-started/README.md): how the project is laid out and how to run it
+- [Project tool setup](getting-started/cli-setup.md): using `node cli.js`, and the shorter `pf`
+- [Chrome DevTools setup](getting-started/devtools-setup.md): editing styles live from the browser
+- [Project README](../README.md): the front page on GitHub
+- [Changelog](../CHANGELOG.md): what each release changed
 
-### 🛠️ **[Development](development/README.md)**
-Technical implementation guides and optimization strategies.
+### Releasing and hosting
 
-- **[CSS Architecture](development/css-architecture.md)** - Modular CSS with Tailwind integration
-- **[CSS Optimization](development/css-optimization.md)** - Tree-shaking and performance optimization
-- **[Unused CSS Analysis](development/unused-css-analysis.md)** - CSS cleanup and analysis tools
-- **[SEO Protection](development/seo-protection.md)** - Development environment SEO safeguards
+- [Environments, pull requests and releases](deployment/release-process.md): how a change reaches the live site, and how to undo one
+- [Deployment overview](deployment/README.md): which deployment guide to read
+- [Netlify credits](deployment/netlify-credits.md): what each deploy costs
+- [Build cleaning](deployment/build-optimization.md): when to clean before a build
+- [Versioning](development/versioning.md): where the version lives and how to raise it
+- [Search protection](development/seo-protection.md): how test sites stay out of Google
 
-### 📝 **[Content Management](content-management/README.md)**
-NetlifyCMS integration and content workflow.
+### Design and code
 
-- **[CMS Implementation](content-management/cms-implementation.md)** - NetlifyCMS integration summary
-- **[CMS Usage Guide](content-management/cms-usage-guide.md)** - Complete content management workflow
+- [Development overview](development/README.md): which development guide to read
+- [CSS architecture](development/css-architecture.md): how the styles are organized
+- [CSS optimization](development/css-optimization.md): keeping the style files small
+- [Unused CSS](development/unused-css-analysis.md): finding classes nothing uses
+- [Storybook](../stories/README.md): the component library
+- [Grid and card specification](../styleguide.md): a plain-text prompt for the grid and card styles
+- [Theme](../themes/myPortfolio/README.md): what lives in the theme folder
 
-### 📋 **[Project Management](project-management/README.md)**
-Project tracking and knowledge management.
+### Quality checks
 
-- **[Development Journal](project-management/journal.md)** - Change log and project history
-- **[Knowledge Base](project-management/knowledge-base.md)** - Technical lessons and best practices
+- [Deterministic gates](development/deterministic-gates.md): color, address, page-change and screenshot checks
+- [Manual accessibility review](accessibility/manual-wcag-review.md): the checks a person has to do
+- [CI/CD overview](ci-cd/README.md): which automation guide to read
+- [Automation status](ci-cd/implementation-status.md): what runs on every pull request
+- [Security policy](../SECURITY.md): how to report a problem
 
-### 👥 **[Community](community/README.md)**
-Guidelines for contributors and community standards.
+### Content and data
 
-- **[Contributing Guidelines](community/contributing.md)** - How to contribute to the project
-- **[Code of Conduct](community/code-of-conduct.md)** - Community standards and behavior
+- [Content overview](content-management/README.md): which content guide to read
+- [CMS usage](content-management/cms-usage-guide.md): writing and editing in the browser
+- [CMS setup](content-management/cms-implementation.md): how the editor is wired in
+- [Shortcode reference](../themes/myPortfolio/layouts/shortcodes/REFERENCE_SHORTCODES.md): folds, questions and demos for posts
+- [Site feedback](development/feedback-pull.md): downloading notes left with the Feedback button
+- [Studio intake script](../integrations/google-apps-script/README.md): how form entries reach Google Workspace
 
----
+### Project and community
 
-## 🔍 **Quick Navigation**
+- [Project overview](project-management/README.md): where history and lessons are kept
+- [Lessons learned](project-management/knowledge-base.md): what building this taught
+- [Project journal](project-management/journal.md): early history, before the changelog
+- [Community overview](community/README.md): contributing and conduct
+- [Contributing](community/contributing.md): how to suggest or send a change
+- [Code of conduct](community/code-of-conduct.md): how people are expected to behave
 
-### By Role
-- **🆕 New Developer**: Start with [Getting Started](getting-started/) → [Development](development/)
-- **🚀 DevOps/Deployment**: Go to [Deployment](deployment/) → [CI/CD](ci-cd/)
-- **📝 Content Creator**: Check out [Content Management](content-management/)
-- **👥 Contributor**: Read [Community](community/) guidelines
+### Instructions for AI assistants
 
-### By Task
-- **First-time setup**: [Project Overview](getting-started/README.md)
-- **Deploy to production**: [GitHub Integration](deployment/github-integration.md)
-- **CSS modifications**: [CSS Architecture](development/css-architecture.md)
-- **Content editing**: [CMS Usage Guide](content-management/cms-usage-guide.md)
-- **Performance optimization**: [Build Optimization](deployment/build-optimization.md)
+Read by coding assistants, and useful as short summaries of the project's rules.
 
-### By Environment
-- **Local Development**: [Development Environment](getting-started/devtools-setup.md)
-- **Staging/Testing**: [Multi-Environment Strategy](deployment/multi-environment.md)
-- **Production Deployment**: [Quick Start Guide](deployment/netlify-quick-start.md)
+- [Project guidelines](../.github/copilot-instructions.md): the rules that apply everywhere
+- [Content rules](../.github/instructions/content.instructions.md): editing pages and posts
+- [CSS rules](../.github/instructions/css.instructions.md): editing styles
+- [Template rules](../.github/instructions/hugo-templates.instructions.md): editing Hugo templates
+- [JavaScript rules](../.github/instructions/javascript.instructions.md): editing scripts
+- [Skill: editorial design](../.github/skills/editorial-portfolio/SKILL.md): the site's visual direction
+- [Skill: accessibility](../.github/skills/frontend-accessibility/SKILL.md): accessible components
+- [Skill: Hugo development](../.github/skills/hugo-site-development/SKILL.md): building features
+- [Skill: build verification](../.github/skills/site-build-verification/SKILL.md): proving a build works
+- [Skill: writing skills](../.github/skills/skill-authoring/SKILL.md): adding another skill
+- [Skill: usage reporting](../.github/skills/usage-reporting/SKILL.md): reporting assistant usage
+- [Skill: Apple-style interaction](../.claude/skills/apple-ux-design/SKILL.md): motion and gesture guidance
 
----
+### Older material
 
-## 📊 **Project Status**
+Kept for history. The commands and settings in these may no longer exist.
 
-| Component | Status | Documentation |
-|-----------|--------|---------------|
-| 🎨 **CSS Architecture** | ✅ Complete | [CSS Architecture](development/css-architecture.md) |
-| 🚀 **Deployment** | ✅ Complete | [Deployment Guide](deployment/) |
-| 📝 **Content Management** | ✅ Complete | [CMS Integration](content-management/) |
-| ⚙️ **CI/CD Pipeline** | ✅ Complete | [CI/CD Status](ci-cd/implementation-status.md) |
-| 🔒 **Security** | ✅ Complete | [SEO Protection](development/seo-protection.md) |
-| 📱 **Performance** | ✅ Complete | [Optimization Guide](development/css-optimization.md) |
+- [First Netlify deploy](deployment/netlify-quick-start.md): replaced by the release guide
+- [GitHub and Netlify setup](deployment/github-integration.md): replaced by the release guide
+- [Multi-environment strategy](deployment/multi-environment.md): replaced by the release guide
+- [Advanced testing ideas](ci-cd/advanced-features.md): proposals, not all built
+- [Future automation ideas](ci-cd/future-enhancements.md): proposals, not all built
+- [Archived setup proposals](archive/setup-proposals/README.md): plans that were replaced or never built
+- [Proposal: blue-green deploys](archive/setup-proposals/blue-green-setup.md): not built
+- [Proposal: Lighthouse](archive/setup-proposals/lighthouse-setup.md): built differently
+- [Proposal: Percy screenshots](archive/setup-proposals/percy-setup.md): Playwright is used instead
+- [Proposal: Playwright](archive/setup-proposals/playwright-setup.md): built differently
+- [Proposal: visitor speed tracking](archive/setup-proposals/rum-setup.md): not built
 
----
+<!-- docs-map:end -->
 
-## 🆘 **Need Help?**
+## Keep it healthy
 
-1. **Can't find what you're looking for?** Check the [Knowledge Base](project-management/knowledge-base.md)
-2. **Found an issue?** See [Contributing Guidelines](community/contributing.md)
-3. **Need to track changes?** Review the [Development Journal](project-management/journal.md)
+1. Add a new guide to [`docs-map.json`](docs-map.json) with a one-line summary and its related guides.
+2. Add a new command to the [catalog](commands.md).
+3. Run `npm run docs:build`. It writes the links and reports anything broken or missing.
 
----
-
-*Last Updated: February 2026*  
-*This documentation hub provides organized access to all project documentation with cross-references and topic-based navigation.*
+The unit tests run the same check, so a pull request can't break a link or leave out a command.
