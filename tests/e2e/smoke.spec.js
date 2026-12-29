@@ -189,6 +189,13 @@ test.describe('articles', () => {
   });
 });
 
+test('the footer never says both open and not open to work', async ({ page }) => {
+  await page.goto('/posts/');
+  const text = await page.locator('footer').innerText();
+  expect(/open to/i.test(text) && /not taking|heads down/i.test(text)).toBe(false);
+  expect(text).toMatch(/typical response/i);
+});
+
 test.describe('keyboard', () => {
   test('first Tab reaches the skip link, and it moves focus to the content', async ({
     page,

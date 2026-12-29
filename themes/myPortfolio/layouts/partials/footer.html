@@ -7,7 +7,8 @@
 
 {{/* ═══════════════  PRE-FOOTER CTA STRIP  ═══════════════ */}}
 {{- $avail := site.Data.settings.availability_mode | default "auto" -}}
-{{- /* Only an explicit "available" shows available wording. Static HTML can't follow the
+{{- /* The banner and the lines below it follow this one setting. Only an explicit "available"
+     mentions availability; otherwise the footer makes no claim either way. Static HTML can't follow the
      visitor's clock, and the build server's hour froze whichever wording matched the last deploy. */ -}}
 {{- $isAvailable := eq $avail "available" -}}
 {{- /* studio pages carry their own call to action; availability wording waits on S4 */}}
@@ -19,12 +20,12 @@
       <p class="site-footer__cta-eyebrow">Currently available</p>
       <h2 class="site-footer__cta-heading">Open to new work — let's build something.</h2>
       {{- else }}
-      <p class="site-footer__cta-eyebrow">Heads down on projects</p>
-      <h2 class="site-footer__cta-heading">Not taking new work right now — stay in touch.</h2>
+      <p class="site-footer__cta-eyebrow">Get in touch</p>
+      <h2 class="site-footer__cta-heading">Have a question or an idea? I'd like to hear it.</h2>
       {{- end }}
     </div>
     <a href="/contact/" class="site-footer__cta-btn">
-      Get in touch
+      {{ cond $isAvailable "Get in touch" "Send me a message" }}
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="5" y1="12" x2="19" y2="12"/>
@@ -47,12 +48,16 @@
           <a href="/" class="site-footer__brand-name">Isaiah Davis</a>
           <p class="site-footer__brand-tagline">
             Frontend Developer<br>
-            Chicago, IL &middot; Open to full-time, contract &amp; freelance work
+            Chicago, IL{{ if $isAvailable }} &middot; Open to full-time, contract &amp; freelance work{{ end }}
           </p>
         </div>
         <div class="site-footer__availability">
+          {{- if $isAvailable }}
           <span class="site-footer__availability-dot" aria-hidden="true"></span>
           <span>Open to work — typical response: 1 business day</span>
+          {{- else }}
+          <span>Typical response: 1 business day</span>
+          {{- end }}
         </div>
         <nav aria-label="Social profiles (footer)" class="site-footer__social-nav">
           <a href="https://www.linkedin.com/in/isaiahdavis/" target="_blank" rel="noopener noreferrer"

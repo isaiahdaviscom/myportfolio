@@ -56,12 +56,6 @@ async function settle(page, path) {
       const [range] = (el.textContent || '').split(' · ');
       el.textContent = `${range} · 9 yrs 9 mos`;
     });
-    // The footer banner depends on the build clock (business hours, server time): pin the
-    // out-of-hours wording so a build at 10:00 and one at 20:00 render the same.
-    const eyebrow = document.querySelector('.site-footer__cta-eyebrow');
-    const heading = document.querySelector('.site-footer__cta-heading');
-    if (eyebrow) eyebrow.textContent = 'Heads down on projects';
-    if (heading) heading.textContent = 'Not taking new work right now — stay in touch.';
     // Wait for every image to load or fail, at most 5 s each.
     await Promise.all(
       [...document.images].map(img =>
