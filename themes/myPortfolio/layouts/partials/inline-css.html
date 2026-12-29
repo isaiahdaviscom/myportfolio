@@ -2,11 +2,18 @@
   A built stylesheet from static/, written into the page so the first paint waits
   for no extra request (production only).
   Input : the path under static/, for example "css/styles.min.css".
+  Only `npm run build:prod` makes the .min.css file. Without it, use the plain file;
+  with neither (a Hugo-only build), link to it so the build still works.
   Use root-relative or data: addresses in url(): relative ones would break here.
 */ -}}
-{{- $file := printf "static/%s" . -}}
-{{- if not (fileExists $file) -}}
-  {{- errorf "inline-css: %s is missing; run npm run build:prod" $file -}}
+{{- $path := . -}}
+{{- if not (fileExists (printf "static/%s" $path)) -}}
+  {{- $path = replace $path ".min.css" ".css" -}}
 {{- end -}}
-{{- $css := resources.FromString (printf "inline/%s" .) (readFile $file) | minify -}}
-<style>{{ $css.Content | safeCSS }}</style>
+{{- $file := printf "static/%s" $path -}}
+{{- if fileExists $file -}}
+  {{- $css := resources.FromString (printf "inline/%s" $path) (readFile $file) | minify -}}
+  <style>{{ $css.Content | safeCSS }}</style>
+{{- else -}}
+  <link rel="stylesheet" href="{{ partial "asset-url.html" . }}">
+{{- end }}
