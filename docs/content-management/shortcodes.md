@@ -33,7 +33,7 @@ Not always. It is the minimum.
 
 ## storybook-link
 
-A card pointing to a component in [Storybook](../../../../stories/README.md). It links only where Storybook is
+A card pointing to a component in [Storybook](../../stories/README.md). It links only where Storybook is
 available, such as the develop site.
 
 ```text
@@ -42,15 +42,16 @@ available, such as the develop site.
 
 ## Add another
 
-Put `my-shortcode.html` in this folder, describe its use in a comment at the top, and add it here and to the
-[command catalog](../../../../docs/commands.md#shortcodes-for-posts).
+Put `my-shortcode.html` in `themes/myPortfolio/layouts/shortcodes/`, describe its use in a comment at the top, and
+add it here and to the
+[command catalog](../commands.md#shortcodes-for-posts).
 
 <!-- docs-map:start (generated: edit the map, then npm run docs:build) -->
 
 ---
 
-**Keep reading:** [Theme](../../README.md) · [CMS usage](../../../../docs/content-management/cms-usage-guide.md)
+**Keep reading:** [Theme](../../themes/myPortfolio/README.md) · [CMS usage](cms-usage-guide.md)
 
-[Documentation home](../../../../docs/README.md) · [Commands](../../../../docs/commands.md)
+[Documentation home](../README.md) · [Commands](../commands.md)
 
 <!-- docs-map:end -->

@@ -268,7 +268,7 @@ Rarely needed; most run behind the commands above.
 
 ## Shortcodes for posts
 
-Use these inside Markdown. Details: [shortcode reference](../themes/myPortfolio/layouts/shortcodes/REFERENCE_SHORTCODES.md).
+Use these inside Markdown. Details: [shortcode reference](content-management/shortcodes.md).
 
 | Shortcode | What readers see |
 |---|---|

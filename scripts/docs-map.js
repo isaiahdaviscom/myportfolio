@@ -11,7 +11,8 @@
  * come the index on the hub page and the "Keep reading" line at the end of each guide. A link is
  * two-way: if A lists B, B links back to A. Only the text between the docs-map comments is written.
  *
- * --check fails on: a document missing from the map, a broken link or heading anchor, a link
+ * --check fails on: a document in a layouts folder (Hugo runs every file there as a template, so an
+ * example would break the build), a document missing from the map, a broken link or heading anchor, a link
  * section that is out of date, a command in the docs that no longer exists, and a command,
  * script or project-tool command that the catalog (`commands` in the map) leaves out.
  */
@@ -143,6 +144,10 @@ function check(root, map) {
   for (const doc of docs)
     for (const other of doc.related ?? [])
       if (!known.has(other)) problems.push(`${doc.path}: related document ${other} is not in the map`);
+
+  for (const file of known)
+    if (/(^|\/)layouts\//.test(file))
+      problems.push(`${file}: move it out of layouts/, where Hugo reads it as a template`);
 
   const real = commandSources(root);
   for (const [file, section] of sections(map))

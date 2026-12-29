@@ -150,10 +150,7 @@
           "path": "themes/myPortfolio/README.md",
           "title": "Theme",
           "about": "what lives in the theme folder",
-          "related": [
-            "docs/getting-started/README.md",
-            "themes/myPortfolio/layouts/shortcodes/REFERENCE_SHORTCODES.md"
-          ]
+          "related": ["docs/getting-started/README.md", "docs/content-management/shortcodes.md"]
         }
       ]
     },
@@ -204,10 +201,7 @@
           "path": "docs/content-management/cms-usage-guide.md",
           "title": "CMS usage",
           "about": "writing and editing in the browser",
-          "related": [
-            "themes/myPortfolio/layouts/shortcodes/REFERENCE_SHORTCODES.md",
-            "docs/deployment/release-process.md"
-          ]
+          "related": ["docs/content-management/shortcodes.md", "docs/deployment/release-process.md"]
         },
         {
           "path": "docs/content-management/cms-implementation.md",
@@ -216,7 +210,7 @@
           "related": ["docs/content-management/cms-usage-guide.md"]
         },
         {
-          "path": "themes/myPortfolio/layouts/shortcodes/REFERENCE_SHORTCODES.md",
+          "path": "docs/content-management/shortcodes.md",
           "title": "Shortcode reference",
           "about": "folds, questions and demos for posts"
         },

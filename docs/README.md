@@ -11,7 +11,7 @@ to this page.
 |---|---|
 | Run the site on my computer | [Getting started](getting-started/README.md) |
 | Look up a command | [Commands](commands.md) |
-| Write or edit a post | [CMS usage](content-management/cms-usage-guide.md) and the [shortcode reference](../themes/myPortfolio/layouts/shortcodes/REFERENCE_SHORTCODES.md) |
+| Write or edit a post | [CMS usage](content-management/cms-usage-guide.md) and the [shortcode reference](content-management/shortcodes.md) |
 | Change how something looks | [CSS architecture](development/css-architecture.md) and [Storybook](../stories/README.md) |
 | Get a change onto the live site | [Making a change](deployment/release-process.md#8-making-a-change), then [releasing](deployment/release-process.md#9-releasing-to-production) |
 | Undo a release | [Rolling back](deployment/release-process.md#12-rolling-back) |
@@ -64,7 +64,7 @@ to this page.
 - [Content overview](content-management/README.md): which content guide to read
 - [CMS usage](content-management/cms-usage-guide.md): writing and editing in the browser
 - [CMS setup](content-management/cms-implementation.md): how the editor is wired in
-- [Shortcode reference](../themes/myPortfolio/layouts/shortcodes/REFERENCE_SHORTCODES.md): folds, questions and demos for posts
+- [Shortcode reference](content-management/shortcodes.md): folds, questions and demos for posts
 - [Site feedback](development/feedback-pull.md): downloading notes left with the Feedback button
 - [Studio intake script](../integrations/google-apps-script/README.md): how form entries reach Google Workspace
 

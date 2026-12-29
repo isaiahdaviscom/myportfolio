@@ -53,3 +53,10 @@ test('writing the section twice changes nothing, and keeps the text around it', 
 test('the documentation has no broken links, lost pages or missing commands', () => {
   assert.deepEqual(check(root, require('../../docs/docs-map.json')), []);
 });
+
+test('a guide kept in a layouts folder is reported, because Hugo would run it', () => {
+  const file = 'themes/x/layouts/shortcodes/README.md';
+  const doc = { path: file, title: 'X', about: 'x' };
+  const bad = { ...map, exclude: ['docs'], groups: [{ title: 'G', docs: [doc] }] };
+  assert.ok(check(root, bad).some(p => p.startsWith(file) && p.includes('layouts/')));
+});
