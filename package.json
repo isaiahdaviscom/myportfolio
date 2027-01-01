@@ -73,7 +73,7 @@
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^9.1.0",
     "@playwright/test": "^1.65.1",
-    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-a11y": "^11.1.2",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/html": "^10.6.9",
     "@storybook/html-vite": "^10.6.9",
